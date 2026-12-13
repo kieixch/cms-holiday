@@ -58,6 +58,7 @@ export const PACKAGE_SCALARS = [
   "heroTitle",
   "heroAccent",
   "heroSuffix",
+  "heroSticker",
   "heroDescription",
   "heroImage",
   "heroImageAlt",

@@ -7,7 +7,9 @@ import { flattenSections, type FieldSection } from "./sections";
  * Halaman ini menampung kolom `SiteSettings` yang bukan isi halaman mana pun:
  * identitas situs, kontak/sosial, teks footer, dan tombol WhatsApp yang tampil
  * di seluruh situs. Editor Beranda sengaja tidak memuat field di sini supaya
- * pengaturan global tidak tertukar dengan isi beranda.
+ * pengaturan global tidak tertukar dengan isi beranda. Satu pengecualian adalah
+ * stiker hero `/private-trip-banyuwangi`, karena halaman gabungan itu tidak
+ * punya editor sendiri.
  */
 export const settingsSections: FieldSection[] = [
   {
@@ -93,6 +95,20 @@ export const settingsSections: FieldSection[] = [
         label: "Teks lokasi",
         width: "third",
         placeholder: "in Banyuwangi",
+      },
+    ],
+  },
+  {
+    id: "private-trip",
+    title: "Halaman Private Trip",
+    help: "Halaman /private-trip-banyuwangi tidak punya editor sendiri. Isian kosong memakai jumlah paket otomatis.",
+    fields: [
+      {
+        kind: "text",
+        name: "privateHeroSticker",
+        label: "Stiker foto hero",
+        width: "half",
+        help: "Teks badge di kanan foto hero. Kosong = jumlah paket otomatis.",
       },
     ],
   },

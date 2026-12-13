@@ -80,6 +80,13 @@ export function buildPackageSections(categories: PackageCategoryOption[]): Field
         { kind: "text", name: "heroTitle", label: "Judul hero", required: true, width: "half" },
         { kind: "text", name: "heroAccent", label: "Kata aksen", width: "half" },
         { kind: "text", name: "heroSuffix", label: "Kata akhiran", width: "half" },
+        {
+          kind: "text",
+          name: "heroSticker",
+          label: "Stiker foto",
+          width: "half",
+          help: "Teks badge di kanan foto hero. Kosong = durasi atau tipe trip otomatis.",
+        },
         { kind: "textarea", name: "heroDescription", label: "Deskripsi", rows: 3, width: "full" },
         {
           kind: "image",
@@ -693,6 +700,7 @@ export function emptyPackage(categorySlug: string, kind: "OPEN_TRIP" | "PRIVATE"
     heroTitle: "",
     heroAccent: "",
     heroSuffix: "",
+    heroSticker: "",
     heroDescription: "",
     heroDecos: [],
     heroImage: null,

@@ -8,11 +8,12 @@ import { saveSettingsAction } from "./actions";
 export const dynamic = "force-dynamic";
 
 /**
- * Pengaturan global yang bukan isi halaman mana pun.
+ * Pengaturan global, plus isi halaman yang tidak punya editor sendiri.
  *
  * Mencakup identitas situs, kontak/sosial, teks footer, dan tombol WhatsApp
- * yang muncul di seluruh situs. Tanpa halaman ini, bagian tersebut hanya ada
- * hard-coded di komponen dan mustahil disunting dari panel.
+ * yang muncul di seluruh situs, serta stiker hero `/private-trip-banyuwangi`.
+ * Tanpa halaman ini, bagian tersebut hanya ada hard-coded di komponen dan
+ * mustahil disunting dari panel.
  */
 export default async function SettingsPage({
   searchParams,
@@ -37,6 +38,7 @@ export default async function SettingsPage({
     footerMadeWith: settings.footerMadeWith,
     footerHeart: settings.footerHeart,
     footerLocation: settings.footerLocation,
+    privateHeroSticker: settings.privateHeroSticker,
     waNumber: settings.waNumber,
     waGreeting: settings.waGreeting,
     waMessage: settings.waMessage,

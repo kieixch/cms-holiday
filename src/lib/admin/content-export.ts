@@ -65,6 +65,7 @@ type HeroRow = {
   heroDecos: string[];
   heroImage: string | null;
   heroImageAlt: string | null;
+  heroSticker: string;
   heroWaLink: string;
   ctaPrimaryLabel: string;
   ctaSecondaryLabel: string;
@@ -96,6 +97,7 @@ function buildHero(row: HeroRow): Hero {
     hero.image = row.heroImage;
     hero.imageAlt = row.heroImageAlt ?? null;
   }
+  if (row.heroSticker) hero.sticker = row.heroSticker;
   if (row.heroWaLink) hero.primaryLink = row.heroWaLink;
   return hero;
 }
@@ -280,6 +282,9 @@ export async function buildContentFile(): Promise<ContentFile> {
     waNumber: settingsRow.waNumber,
     ...(settingsRow.waMessage ? { waMessage: settingsRow.waMessage } : {}),
     ...(settingsRow.waGreeting ? { waGreeting: settingsRow.waGreeting } : {}),
+    ...(settingsRow.privateHeroSticker
+      ? { privateHeroSticker: settingsRow.privateHeroSticker }
+      : {}),
     ...(settingsRow.stickyWaLabel && settingsRow.stickyWaLabel !== "Chat Sekarang"
       ? { stickyWaLabel: settingsRow.stickyWaLabel }
       : {}),

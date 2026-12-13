@@ -146,7 +146,7 @@ export default async function PrivateListingPage() {
           secondaryLabel="LIHAT PAKET"
           secondaryAnchor="paket-private"
           stickerLabel="PRIVATE"
-          stickerValue={`${totalPackages} PAKET`}
+          stickerValue={settings.privateHeroSticker.trim() || `${totalPackages} PAKET`}
           stickerNote="FLEXIBLE"
           priceLabel="MULAI DARI"
           priceValue={minPrice}

@@ -175,6 +175,7 @@ async function seedCategories() {
         heroTitle: hero?.title ?? cat.navLabel,
         heroAccent: hero?.accent ?? "",
         heroSuffix: hero?.suffix ?? "",
+        heroSticker: hero?.sticker ?? "",
         heroDescription: hero?.description ?? "",
         heroDecos: hero?.decos ?? [],
         // `content.json` hasil `pnpm extract` tidak memuat gambar hero kategori;
@@ -323,6 +324,7 @@ async function seedPackages(categoryIds: Map<string, string>) {
         heroTitle: hero?.title ?? pkg.name,
         heroAccent: hero?.accent ?? "",
         heroSuffix: hero?.suffix ?? "",
+        heroSticker: hero?.sticker ?? "",
         heroDescription: hero?.description ?? "",
         heroDecos: hero?.decos ?? [],
         // Hanya diisi kalau file export memang membawa gambar hero; `pnpm

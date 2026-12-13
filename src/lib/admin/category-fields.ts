@@ -68,6 +68,13 @@ export const categorySections: FieldSection[] = [
       { kind: "text", name: "heroTitle", label: "Judul", required: true, width: "half" },
       { kind: "text", name: "heroAccent", label: "Kata aksen", width: "half" },
       { kind: "text", name: "heroSuffix", label: "Kata akhiran", width: "half" },
+      {
+        kind: "text",
+        name: "heroSticker",
+        label: "Stiker foto",
+        width: "half",
+        help: "Teks badge di kanan foto hero. Kosong = jumlah rute/paket otomatis.",
+      },
       { kind: "textarea", name: "heroDescription", label: "Deskripsi", rows: 3, width: "full" },
       {
         kind: "image",
@@ -313,6 +320,7 @@ export function emptyCategory(): Record<string, unknown> {
     heroTitle: "",
     heroAccent: "",
     heroSuffix: "",
+    heroSticker: "",
     heroDescription: "",
     heroDecos: [],
     heroImage: null,

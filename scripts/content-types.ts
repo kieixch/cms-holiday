@@ -29,6 +29,8 @@ export type Hero = {
    */
   image?: string | null;
   imageAlt?: string | null;
+  /** Stiker foto hero opsional; kosong = nilai otomatis halaman. */
+  sticker?: string;
   ctaPrimaryLabel: string;
   ctaPrimaryHref: string;
   /**
@@ -308,6 +310,8 @@ export type SiteSettingsOut = {
   waMessage?: string;
   /** Sapaan otomatis global; kosong = tanpa sapaan. */
   waGreeting?: string;
+  /** Stiker hero /private-trip-banyuwangi; kosong = jumlah paket otomatis. */
+  privateHeroSticker?: string;
   email: string;
   instagram: string;
   tiktok: string;

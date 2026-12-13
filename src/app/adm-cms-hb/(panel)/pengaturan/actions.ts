@@ -21,7 +21,8 @@ const validator = buildValidator(settingsFields);
  *
  * Sama seperti di editor beranda, daftarnya disalin eksplisit: `SiteSettings`
  * juga menyimpan isi beranda dan isi CTA, yang tidak boleh bisa ditimpa lewat
- * halaman ini.
+ * halaman ini. Pengecualiannya adalah `privateHeroSticker` untuk halaman
+ * Private Trip yang tidak punya editor sendiri.
  */
 const SETTINGS_KEYS = [
   "siteName",
@@ -34,6 +35,7 @@ const SETTINGS_KEYS = [
   "footerMadeWith",
   "footerHeart",
   "footerLocation",
+  "privateHeroSticker",
   "waNumber",
   "waGreeting",
   "waMessage",

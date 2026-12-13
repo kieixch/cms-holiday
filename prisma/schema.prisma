@@ -49,6 +49,10 @@ model SiteSettings {
   /// Link rotator tombol WhatsApp navbar. Kosong = wa.me seperti biasa.
   headerWaLink     String @default("")
 
+  /// Stiker pada foto hero halaman /private-trip-banyuwangi.
+  /// Kosong = memakai jumlah paket otomatis.
+  privateHeroSticker String @default("")
+
   email     String @default("banyuwangiholliday@gmail.com")
   instagram String @default("https://www.instagram.com/holiday.banyuwangi/")
   tiktok    String @default("https://www.tiktok.com/@holiday.banyuwangi_")
@@ -331,6 +335,8 @@ model Category {
   heroTitle          String
   heroAccent         String   @default("")
   heroSuffix         String   @default("")
+  /// Stiker pada foto hero. Kosong = jumlah rute/paket otomatis.
+  heroSticker        String   @default("")
   heroDescription    String
   heroDecos          String[]
   /// Latar cinematic belakang hero kategori.
@@ -484,6 +490,8 @@ model Package {
   heroTitle          String
   heroAccent         String   @default("")
   heroSuffix         String   @default("")
+  /// Stiker pada foto hero. Kosong = durasi/tipe trip otomatis.
+  heroSticker        String   @default("")
   heroDescription    String
   heroDecos          String[]
   /// Latar cinematic belakang hero paket.

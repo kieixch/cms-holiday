@@ -533,6 +533,8 @@ export type CategoryBodyData = {
   heroTitle: string;
   heroAccent: string;
   heroSuffix: string;
+  /// Stiker pada foto hero. Kosong = jumlah rute/paket otomatis.
+  heroSticker: string;
   heroDescription: string;
   heroDecos: string[];
   /// Foto latar cinematic kategori. Kosong berarti pakai foto paket pertama.
@@ -683,7 +685,10 @@ export function CategoryBody({
           secondaryLabel={cleanLabel(category.ctaSecondaryLabel)}
           secondaryAnchor={secondaryAnchor}
           stickerLabel={isOpenTrip ? "OPEN TRIP" : "PRIVATE"}
-          stickerValue={`${category.packages.length} ${isOpenTrip ? "RUTE" : "PAKET"}`}
+          stickerValue={
+            cleanLabel(category.heroSticker) ||
+            `${category.packages.length} ${isOpenTrip ? "RUTE" : "PAKET"}`
+          }
           stickerNote={isOpenTrip ? "FLEXIBLE" : "PRIVATE"}
           priceLabel="MULAI DARI"
           priceValue={minPrice}
@@ -766,6 +771,8 @@ export type PackageBodyData = {
   heroTitle: string;
   heroAccent: string;
   heroSuffix: string;
+  /// Stiker pada foto hero. Kosong = durasi/tipe trip otomatis.
+  heroSticker: string;
   heroDescription: string;
   heroDecos: string[];
   /// Foto latar cinematic paket. Kosong berarti pakai foto galeri pertama.
@@ -920,7 +927,7 @@ export function PackageBody({
           secondaryLabel={cleanLabel(pkg.ctaSecondaryLabel)}
           secondaryAnchor={secondaryAnchor}
           stickerLabel={duration ? "DURASI" : "TIPE TRIP"}
-          stickerValue={duration ?? kind}
+          stickerValue={cleanLabel(pkg.heroSticker) || duration || kind}
           stickerNote={`${countSpots(pkg)} SPOT`}
           priceLabel="MULAI DARI"
           priceValue={minPrice || undefined}
