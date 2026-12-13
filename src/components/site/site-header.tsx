@@ -1,4 +1,4 @@
-import { BrandLogoSvg } from "./logo";
+import { BrandLogoImage } from "./logo";
 import { MenuToggle } from "./menu-toggle";
 
 type SiteHeaderProps = {
@@ -15,7 +15,7 @@ export function SiteHeader({ nav }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <BrandLogoSvg href="/" tone="dark" />
+        <BrandLogoImage href="/" />
         <nav className="main-nav" id="hbNav">
           {nav.map((item) => (
             <a key={item.slug} href={`/${item.slug}/`}>

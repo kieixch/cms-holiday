@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { waButtonHref } from "@/lib/wa";
+import { CtaPhoto } from "./cta-photo";
 
 /**
  * Menampilkan teks dengan penanda tebal `**teks**`.
@@ -77,32 +78,86 @@ export function CtaBanner({
   link,
 }: CtaBannerProps) {
   if (!title && !text && !label && !background) return null;
+  const words = title.split(/\s+/).filter(Boolean);
+  const lines =
+    words.length > 3
+      ? words.reduce<string[]>((acc, word, index) => {
+          if (index % 2 === 0) acc.push(word);
+          else acc[acc.length - 1] += ` ${word}`;
+          return acc;
+        }, [])
+      : words;
+  const compactTitle = lines.some((line) => line.length > 12);
+  const photo = background || "/v3/design/cta-photo.webp";
+  const mobileText = text
+    .replace(/\s+sekarang\b/i, "")
+    .replace(/\s*Balasan cepat, tanpa drama\.\s*$/i, "")
+    .trim();
+  const mobileLabel =
+    label
+      .replace(/\s+SEKARANG$/i, "")
+      .trim() || label.trim();
   return (
-    <section className="container" data-reveal>
-      <div className="cta-banner">
-        {background ? (
-          <div className="hbgl-cta-media" aria-hidden="true">
-            <Image
-              src={background}
-              alt=""
-              fill
-              sizes="(max-width: 1100px) 100vw, 1100px"
-              className="hbgl-cta-img"
-            />
-          </div>
-        ) : null}
-        {title ? <h2>{title}</h2> : null}
-        {text ? <p>{text}</p> : null}
-        {label ? (
-          <a
-            className="btn btn-primary"
-            href={waButtonHref(link, waNumber, waMessage)}
-            target="_blank"
-            rel="noopener"
-          >
-            {label}
-          </a>
-        ) : null}
+    <section className="container v3-cta-section" data-reveal>
+      <div className="v3-cta" data-parallax="10">
+        <span className="v3-cta__blob" aria-hidden="true" />
+        <div className="v3-cta__copy">
+          <p className="v3-cta__tag">07 / SIAP BERANGKAT?</p>
+          {title ? (
+            <h2 className={`v3-cta__title${compactTitle ? " is-compact" : ""}`}>
+              {lines.map((line, index) => (
+                <span
+                  className={index === lines.length - 1 ? "is-orange" : undefined}
+                  key={`${line}-${index}`}
+                >
+                  {line}
+                </span>
+              ))}
+            </h2>
+          ) : null}
+          {text ? (
+            <p className="v3-cta__text">
+              <span className="v3-cta__text-desktop">{text}</span>
+              <span className="v3-cta__text-mobile">{mobileText}</span>
+            </p>
+          ) : null}
+          {label ? (
+            <a
+              className="v3-cta__button"
+              href={waButtonHref(link, waNumber, waMessage)}
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="v3-cta__label-desktop">{label}</span>
+              <span className="v3-cta__label-mobile">{mobileLabel}</span>
+              <i aria-hidden="true">{"\u2192"}</i>
+            </a>
+          ) : null}
+          <p className="v3-cta__meta">WA {waNumber} / @HOLIDAY.BANYUWANGI</p>
+          <span className="v3-cta__star" aria-hidden="true">
+            ★
+          </span>
+        </div>
+        <div className="v3-cta__photo">
+          <CtaPhoto key={photo} src={photo} />
+        </div>
+        <div className="v3-cta__sticker">
+          <strong>NO DRAMA</strong>
+          <span>JUST GO</span>
+        </div>
+        <div className="v3-cta__polaroid">
+          <Image
+            src="/v3/design/cta-polaroid.webp"
+            alt=""
+            width={174}
+            height={108}
+            sizes="174px"
+          />
+          <span className="v3-cta__polaroid-caption">gas ke Ijen</span>
+          <span className="v3-cta__polaroid-star" aria-hidden="true">
+            ★
+          </span>
+        </div>
       </div>
     </section>
   );

@@ -109,11 +109,17 @@ export default async function SlugPage({ params }: PageProps) {
         <JsonLd data={itemList(category.listingTitle || category.navLabel, items)} />
         <PublicShell
           variant={category.kind === "OPEN_TRIP" ? "opentrip" : "category"}
+          path={`/${slug}`}
           waNumber={settings.waNumber}
           waMessage={settings.waMessage}
           waGreeting={settings.waGreeting}
           stickyWaLabel={settings.stickyWaLabel}
           stickyWaLink={settings.stickyWaLink}
+          headerWaLabel={settings.headerWaLabel}
+          headerWaNumber={settings.headerWaNumber}
+          headerWaGreeting={settings.headerWaGreeting}
+          headerWaMessage={settings.headerWaMessage}
+          headerWaLink={settings.headerWaLink}
           nav={nav}
           footer={footer}
         >
@@ -152,11 +158,17 @@ export default async function SlugPage({ params }: PageProps) {
         />
         <PublicShell
           variant="package"
+          path={`/${slug}`}
           waNumber={settings.waNumber}
           waMessage={settings.waMessage}
           waGreeting={settings.waGreeting}
           stickyWaLabel={settings.stickyWaLabel}
           stickyWaLink={settings.stickyWaLink}
+          headerWaLabel={settings.headerWaLabel}
+          headerWaNumber={settings.headerWaNumber}
+          headerWaGreeting={settings.headerWaGreeting}
+          headerWaMessage={settings.headerWaMessage}
+          headerWaLink={settings.headerWaLink}
           nav={nav}
           footer={footer}
         >
@@ -183,11 +195,17 @@ export default async function SlugPage({ params }: PageProps) {
     return (
       <PublicShell
         variant="category"
+        path={`/${slug}`}
         waNumber={settings.waNumber}
         waMessage={settings.waMessage}
         waGreeting={settings.waGreeting}
         stickyWaLabel={settings.stickyWaLabel}
         stickyWaLink={settings.stickyWaLink}
+        headerWaLabel={settings.headerWaLabel}
+        headerWaNumber={settings.headerWaNumber}
+        headerWaGreeting={settings.headerWaGreeting}
+        headerWaMessage={settings.headerWaMessage}
+        headerWaLink={settings.headerWaLink}
         nav={nav}
         footer={footer}
       >

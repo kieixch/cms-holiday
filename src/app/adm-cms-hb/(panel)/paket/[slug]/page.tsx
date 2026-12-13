@@ -7,6 +7,8 @@ import { buildPackageSections } from "@/lib/admin/package-fields";
 import { packagePreviewBase } from "@/lib/admin/preview-base";
 import { omit } from "@/lib/admin/values";
 import { requireSessionUser } from "@/lib/auth";
+import { scheduleDateLabel } from "@/lib/schedule-date";
+import { DEFAULT_TRIP_NOTES } from "@/lib/trip-notes";
 import { prisma } from "@/lib/db";
 
 import { deletePackageAction, savePackageAction } from "../actions";
@@ -125,14 +127,32 @@ export default async function EditPackagePage({
     waMessage: scalars.waMessage || settings?.waMessage || "",
     ctaWaNumber: scalars.ctaWaNumber || scalars.waNumber || settings?.waNumber || "",
     ctaWaGreeting: scalars.ctaWaGreeting || scalars.waGreeting || settings?.waGreeting || "",
+    pricingWaNumber: scalars.pricingWaNumber || scalars.waNumber || settings?.waNumber || "",
+    pricingWaGreeting:
+      scalars.pricingWaGreeting || scalars.waGreeting || settings?.waGreeting || "",
+    pricingWaMessage: scalars.pricingWaMessage || scalars.waMessage || settings?.waMessage || "",
     categorySlug: pkg.category.slug,
     cardDays: pkg.cardDays,
     cardPrices: pkg.cardPrices,
     cardFacilities: pkg.cardFacilities,
-    schedule: pkg.schedule,
+    // Data lama memisahkan tanggal/bulan/tahun; form sekarang hanya punya
+    // satu isian, jadi gabungkan saat dimuat.
+    schedule: pkg.schedule.map((item) => ({
+      ...item,
+      day: scheduleDateLabel(item),
+      month: "",
+      year: "",
+    })),
     itinerary: pkg.itinerary,
     facilities: pkg.facilities,
-    notes: pkg.notes,
+    notes:
+      pkg.notes.length > 0
+        ? pkg.notes
+        : DEFAULT_TRIP_NOTES.map((note, index) => ({
+            id: `default-note-${index}`,
+            icon: note.label,
+            text: note.text,
+          })),
     gallery: pkg.gallery,
     ...(pricing ?? {
       pricingKind: "TABLE",

@@ -54,10 +54,11 @@
 .admin-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 4px 8px 8px;
 }
 
-.admin-brand svg {
+.admin-brand img {
   display: block;
   height: 42px;
   width: auto;
@@ -883,9 +884,9 @@
     align-items: center;
   }
 
-  .admin-topbar__brand svg {
+  .admin-topbar__brand img {
     display: block;
-    height: 34px;
+    height: 36px;
     width: auto;
   }
 
@@ -1022,7 +1023,7 @@
   margin-bottom: 22px;
 }
 
-.login-brand svg {
+.login-brand img {
   display: block;
   height: 44px;
   width: auto;
@@ -1215,6 +1216,7 @@
 
 .admin-dash-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
@@ -2743,11 +2745,44 @@
 }
 
 .live-preview__frame.is-desktop .live-preview__surface {
-  min-width: 68rem;
+  /*
+   * Pratinjau desktop memakai lebar viewport peramban, sama seperti halaman
+   * publik dibuka di jendela ini. Dengan begitu breakpoint, lebar kontainer,
+   * dan tinggi tiap seksi identik dengan situs aslinya; tombol Fit yang
+   * mengecilkan tampilan agar muat di kolom kanan.
+   */
+  width: 100vw;
+  min-width: 0;
 }
 
-.live-preview__frame.is-mobile .live-preview__surface {
-  max-width: 24rem;
+.live-preview__frame.is-mobile {
+  display: flex;
+  justify-content: center;
+  height: min(844px, calc(100dvh - 150px));
+  max-height: none;
+  overflow: hidden;
+}
+
+.live-preview__iframe {
+  display: block;
+  width: 390px;
+  max-width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 50px -30px rgb(22 60 50 / 45%);
+}
+
+.live-editor__preview.is-full .live-preview__frame.is-mobile {
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.live-editor__preview.is-full .live-preview__iframe {
+  height: 100%;
+  border-radius: 14px;
 }
 
 .live-preview__surface {
@@ -2760,10 +2795,23 @@
    * di situs aslinya, hanya tidak lagi keluar dari panel.
    */
   position: relative;
+  display: flow-root;
   background: #fff;
 }
 
-.live-preview__surface .hb2d1n .sticky-wa {
+.live-preview__frame.is-desktop .live-preview__surface .hb2d1n .site-header {
+  /*
+   * Header publik memakai `position: fixed`, jadi di preview ia menempel ke
+   * viewport admin dan melebar keluar kolom pratinjau. Permukaan preview sudah
+   * `position: relative`; jadikan itu acuan agar header tetap di dalamnya.
+   *
+   * Di mode Ponsel, isi dirender di iframe dengan viewport sendiri, jadi
+   * `position: fixed` asli justru yang benar dan tidak boleh ditimpa.
+   */
+  position: absolute;
+}
+
+.live-preview__frame.is-desktop .live-preview__surface .hb2d1n .sticky-wa {
   position: absolute;
 }
 
@@ -2893,6 +2941,26 @@
   padding: 14px 16px;
 }
 
+/*
+ * Kartu ringkas di preview kategori/paket bukan bagian halaman publik; ia
+ * ditempel di atas body agar field kartu beranda bisa dinilai. Header publik
+ * fixed menutupinya dan hero di bawahnya jadi menempel, jadi beri jarak khusus
+ * pada blok preview itu saja - bukan padding seluruh halaman.
+ */
+.live-preview__surface .hb-page {
+  display: flow-root;
+}
+
+.live-preview__surface .hb-page > .live-section[data-section="card"] {
+  margin-top: 144px;
+  margin-bottom: 36px;
+}
+
+.live-preview__doc .live-preview__surface .hb-page > .live-section[data-section="card"] {
+  margin-top: 112px;
+  margin-bottom: 28px;
+}
+
 /* Penanda section yang bisa diklik di preview */
 
 .live-section {
@@ -3011,10 +3079,17 @@
 
 /* Matriks harga */
 
+.admin-matrix__scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
 .admin-matrix__row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
+  min-width: min-content;
+  align-items: start;
 }
 
 .admin-matrix__cell {
@@ -3022,6 +3097,11 @@
   gap: 4px;
   font-size: 12px;
   color: var(--hb-ink-2);
+}
+
+.admin-matrix__cell .admin-textarea {
+  min-height: 40px;
+  resize: none;
 }
 
 /* Daftar paket */
@@ -3076,5 +3156,591 @@
 
   .live-preview__frame.is-desktop .live-preview__surface {
     min-width: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * V3 brand layer
+ *
+ * The panel was built on the old green palette. Instead of rewriting ~3000
+ * lines of functional styles, remap the legacy tokens to the final V3 palette
+ * and restyle the structural pieces (sidebar, topbar, cards, buttons, forms).
+ * Everything below is scoped to `.admin`, so public pages are untouched.
+ * ------------------------------------------------------------------------- */
+
+.admin {
+  --hb-primary: var(--v3-teal);
+  --hb-forest: var(--v3-deep);
+  --hb-natural: #b85f1f;
+  --hb-sage: #dbe8e5;
+  --hb-light: #f4efe1;
+  --hb-soft-green: #e7f0ee;
+  --hb-bg: var(--v3-ivory);
+  --hb-white: #fffdf8;
+  --hb-ink: var(--v3-ink);
+  --hb-ink-2: #5c6662;
+  --hb-border: #ddd5c1;
+  --hb-rating: var(--v3-orange);
+  background: var(--v3-ivory);
+  color: var(--v3-ink);
+  font-family: var(--font-v3-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.admin h1,
+.admin h2,
+.admin h3,
+.admin .admin-brand,
+.admin .admin-head h1,
+.admin .admin-page-head h1,
+.admin .admin-card-title,
+.admin .login-title,
+.admin .admin-stat-value,
+.admin .admin-stat-label,
+.admin .admin-nav a {
+  font-family: var(--font-v3-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.admin-shell {
+  background:
+    radial-gradient(circle at 92% 4%, rgb(244 162 97 / 12%), transparent 28rem),
+    var(--v3-ivory);
+}
+
+.admin-main {
+  padding: 36px 40px 72px;
+  background: transparent;
+}
+
+.admin-sidebar {
+  background:
+    radial-gradient(circle at 20% 0%, rgb(244 162 97 / 20%), transparent 20rem),
+    linear-gradient(180deg, #0b4144 0%, var(--v3-teal) 100%);
+  border-right: 0;
+  box-shadow: 8px 0 28px rgb(14 76 78 / 14%);
+}
+
+.admin-brand {
+  padding: 8px 10px 16px;
+}
+
+.admin-brand img {
+  height: 52px;
+}
+
+.admin-nav {
+  gap: 5px;
+}
+
+.admin-nav a {
+  border-radius: 10px;
+  color: rgb(248 245 233 / 82%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.admin-nav a:hover {
+  background: rgb(255 255 255 / 9%);
+  color: var(--v3-ivory);
+}
+
+.admin-nav a.is-active,
+.admin-nav a[aria-current="page"] {
+  background: var(--v3-butter);
+  color: var(--v3-ink);
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 32%);
+}
+
+.admin-nav a.is-active:hover,
+.admin-nav a[aria-current="page"]:hover {
+  background: #ffe89a;
+  color: var(--v3-ink);
+}
+
+.admin-nav a.is-active .admin-nav__icon,
+.admin-nav a[aria-current="page"] .admin-nav__icon {
+  opacity: 1;
+}
+
+.admin-nav__icon {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
+
+.admin-user span {
+  color: rgb(248 245 233 / 68%);
+}
+
+.admin-sidebar-foot {
+  border-top-color: rgb(248 245 233 / 16%);
+}
+
+.admin-sidebar-foot .admin-btn--ghost {
+  border-color: rgb(248 245 233 / 30%);
+  color: var(--v3-ivory);
+}
+
+.admin-sidebar-foot .admin-btn--ghost:hover {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(248 245 233 / 55%);
+  color: #fff;
+}
+
+.admin-topbar {
+  background: var(--v3-teal);
+  border-bottom: 2px solid var(--v3-deep);
+}
+
+.admin-card,
+.admin-panel,
+.admin-table-wrap {
+  background: #fffdf8;
+  border: 1px solid var(--hb-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgb(14 76 78 / 6%);
+}
+
+.admin-card {
+  padding: 22px;
+}
+
+.admin-stat-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c9dedb;
+  border-radius: 13px;
+  background: #e7f1ef;
+  color: var(--v3-teal);
+}
+
+.admin-stat-value {
+  color: var(--v3-deep);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.admin-stat-label {
+  color: var(--v3-teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-stat-sub,
+.admin-card-text,
+.admin-field__help,
+.admin-hint {
+  color: var(--hb-ink-2);
+}
+
+.admin-stat-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: #ece6d5;
+}
+
+.admin-stat-bar > span {
+  background: var(--v3-orange);
+}
+
+.admin-stat--link:hover,
+.admin-media-card:hover {
+  border-color: var(--v3-teal);
+  box-shadow: 0 14px 32px rgb(14 76 78 / 12%);
+}
+
+.admin-head h1,
+.admin-page-head h1 {
+  color: var(--v3-deep);
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.admin-head p,
+.admin-page-head p,
+.admin-backlink {
+  color: var(--hb-ink-2);
+}
+
+.admin-btn {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--v3-ink);
+  border-radius: 8px;
+  background: var(--v3-orange);
+  color: var(--v3-ink);
+  font-family: var(--font-v3-display), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--v3-ink);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background 0.14s ease;
+}
+
+.admin-btn:hover {
+  background: #f7b27b;
+  box-shadow: 1px 1px 0 var(--v3-ink);
+  transform: translate(1px, 1px);
+}
+
+.admin-btn:active {
+  box-shadow: 0 0 0 var(--v3-ink);
+  transform: translate(2px, 2px);
+}
+
+.admin-btn--ghost {
+  background: #fffdf8;
+  border-color: var(--hb-border);
+  box-shadow: none;
+  color: var(--v3-teal);
+}
+
+.admin-btn--ghost:hover {
+  background: #eef5f3;
+  border-color: var(--v3-teal);
+  box-shadow: none;
+  transform: none;
+}
+
+.admin-btn--danger {
+  background: #b9443a;
+  border-color: #7d2b25;
+  color: #fff;
+  box-shadow: 2px 2px 0 #7d2b25;
+}
+
+.admin-btn--danger:hover {
+  background: #a13830;
+}
+
+.admin-btn--small {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+
+.admin-input,
+.admin-textarea,
+.admin-select {
+  border: 1.5px solid #d4ccb8;
+  border-radius: 9px;
+  background: #fffdf8;
+  color: var(--v3-ink);
+  font-family: var(--font-v3-body), system-ui, sans-serif;
+}
+
+.admin-input::placeholder,
+.admin-textarea::placeholder {
+  color: #98a09a;
+}
+
+.admin-input:focus-visible,
+.admin-textarea:focus-visible,
+.admin-select:focus-visible,
+.admin-multicheck__btn:focus-visible {
+  outline: 3px solid rgb(244 162 97 / 40%);
+  outline-offset: 1px;
+  border-color: var(--v3-teal);
+}
+
+.admin-field > label,
+.admin-field__label {
+  color: var(--v3-ink);
+  font-family: var(--font-v3-display), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-multicheck__btn,
+.admin-multicheck__menu,
+.admin-repeater,
+.admin-repeater__item,
+.admin-list__row,
+.admin-picker__item,
+.admin-notice,
+.admin-modal__panel,
+.admin-picker__panel {
+  border-color: var(--hb-border);
+  background: #fffdf8;
+}
+
+.admin-multicheck__btn {
+  border-radius: 9px;
+}
+
+.admin-alert {
+  border-radius: 10px;
+}
+
+.admin-alert--error {
+  border-color: #e3b2ac;
+  background: #fdf0ee;
+  color: #8d3029;
+}
+
+.admin-alert--ok {
+  border-color: #b3d7d2;
+  background: #edf7f5;
+  color: #0e5b50;
+}
+
+.admin-flag {
+  border-radius: 99px;
+  background: #efe9d9;
+  color: var(--hb-ink-2);
+}
+
+.admin-flag--ok {
+  background: #d9eeea;
+  color: #0b534b;
+}
+
+.admin-table th {
+  color: var(--v3-teal);
+  font-family: var(--font-v3-display), system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-table tbody tr:hover {
+  background: #f8f4e8;
+}
+
+.admin-table td,
+.admin-table th {
+  border-bottom-color: #ebe5d7;
+}
+
+.admin-thumb,
+.admin-media-card__thumb,
+.admin-stat-strip img {
+  background: #e9eeea;
+}
+
+.admin-dash-row__title,
+.admin-list__title,
+.admin-linkbtn {
+  color: var(--v3-teal);
+}
+
+.admin-dash-row__bar,
+.admin-progress,
+.admin-save__track {
+  background: #ece6d6;
+}
+
+.admin-dash-row__bar > span,
+.admin-progress__bar,
+.admin-save__bar {
+  background: var(--v3-orange);
+}
+
+.admin-repeater {
+  border-radius: 14px;
+}
+
+.admin-repeater__item {
+  background: #fffdf8;
+  border-radius: 10px;
+}
+
+.admin-form__footer,
+.live-editor .admin-form__footer {
+  border-top-color: var(--hb-border);
+  background: rgb(248 245 233 / 92%);
+}
+
+.admin-modal,
+.admin-picker__modal {
+  background: rgb(26 26 26 / 52%);
+  backdrop-filter: blur(2px);
+}
+
+.admin-modal__panel,
+.admin-picker__panel {
+  border: 1.5px solid var(--v3-ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--v3-ink);
+}
+
+.admin-picker__cell.is-chosen {
+  border-color: var(--v3-orange);
+  box-shadow: 0 0 0 2px var(--v3-orange);
+}
+
+.admin-picker__badge,
+.admin-media-card__badge {
+  background: var(--v3-teal);
+  color: var(--v3-butter);
+}
+
+/* Login ---------------------------------------------------------------- */
+
+.login-page {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 15% 12%, rgb(244 162 97 / 28%), transparent 19rem),
+    radial-gradient(circle at 88% 82%, rgb(255 240 181 / 65%), transparent 22rem),
+    var(--v3-ivory);
+}
+
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(20 103 105 / 16%) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+}
+
+.login-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--v3-ink);
+  border-radius: 16px;
+  background: var(--v3-teal);
+  box-shadow: 4px 4px 0 var(--v3-ink);
+}
+
+.login-brand img {
+  height: 52px;
+}
+
+.login-title {
+  margin: 0;
+  color: var(--v3-deep);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.login-sub {
+  margin: 6px 0 22px;
+  color: var(--hb-ink-2);
+  font-size: 14px;
+}
+
+.login-card {
+  max-width: 400px;
+  padding: 26px;
+  border: 1.5px solid var(--v3-ink);
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 7px 7px 0 var(--v3-ink);
+}
+
+.login-card .admin-input {
+  min-height: 44px;
+}
+
+.login-card .admin-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 2px;
+}
+
+.login-back {
+  margin-top: 22px;
+}
+
+.login-back a {
+  color: var(--v3-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-back a:hover {
+  text-decoration: underline;
+}
+
+/* Live editor ---------------------------------------------------------- */
+
+.live-editor__panel > .admin-card,
+.live-editor__preview .admin-card {
+  border-radius: 14px;
+}
+
+.live-preview__toolbar,
+.live-preview__frame {
+  border-color: var(--hb-border);
+}
+
+.live-preview__surface {
+  background: var(--v3-ivory);
+}
+
+.live-preview__frame.is-desktop {
+  border-radius: 14px;
+}
+
+.admin-section-toggle[aria-expanded="true"] {
+  background: #eef5f3;
+}
+
+.admin-section-toggle__num {
+  background: var(--v3-teal);
+  color: var(--v3-butter);
+}
+
+/* Scrollbars ------------------------------------------------------------ */
+
+.admin * {
+  scrollbar-color: #bfd3cf transparent;
+}
+
+.admin *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.admin *::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background: #bfd3cf;
+  background-clip: content-box;
+}
+
+@media (max-width: 900px) {
+  .admin-main {
+    padding: 84px 20px 56px;
+  }
+
+  .admin-topbar {
+    padding: 12px 16px;
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-main {
+    padding: 80px 14px 44px;
+  }
+
+  .login-card {
+    padding: 22px 18px;
+    box-shadow: 4px 4px 0 var(--v3-ink);
   }
 }

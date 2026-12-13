@@ -20,15 +20,62 @@ import { useEffect } from "react";
 export function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
-
-    const isScroll = () => root.classList.toggle("hbgl-scrolled", window.scrollY > 8);
-    isScroll();
-    window.addEventListener("scroll", isScroll, { passive: true });
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const instant = reduce || typeof IntersectionObserver === "undefined";
 
+    let frame = 0;
+    const parallax = new Map<HTMLElement, number>();
+
+    const addParallax = (el: HTMLElement) => {
+      if (reduce || parallax.has(el)) return;
+      const value = Number.parseFloat(el.dataset.parallax ?? "");
+      parallax.set(el, Number.isFinite(value) ? value : 14);
+    };
+
+    const collectParallax = (scope: ParentNode) => {
+      scope.querySelectorAll<HTMLElement>("[data-parallax]").forEach(addParallax);
+    };
+
+    const updateParallax = () => {
+      frame = 0;
+      const viewport = window.innerHeight;
+      const factor = window.innerWidth < 760 ? 0.6 : 1;
+
+      parallax.forEach((speed, el) => {
+        if (!el.isConnected) {
+          parallax.delete(el);
+          return;
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > viewport + 120) return;
+
+        const center = rect.top + rect.height / 2;
+        const progress = Math.max(
+          -1,
+          Math.min(1, (center - viewport / 2) / (viewport / 2 + rect.height / 2)),
+        );
+        el.style.setProperty(
+          "--hb-parallax-y",
+          `${(-progress * speed * factor).toFixed(2)}px`,
+        );
+      });
+    };
+
+    const scheduleParallax = () => {
+      if (reduce || frame) return;
+      frame = window.requestAnimationFrame(updateParallax);
+    };
+
+    const onScroll = () => {
+      root.classList.toggle("hbgl-scrolled", window.scrollY > 8);
+      scheduleParallax();
+    };
+
     root.classList.add("hbgl-js");
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleParallax);
 
     const show = (el: Element) => el.classList.add("hbgl-inview");
 
@@ -42,9 +89,6 @@ export function ScrollReveal() {
               io!.unobserve(entry.target);
             }
           },
-          // Threshold 0 (bukan 0.12): seksi yang tinggi — mis. listing Open Trip —
-          // di viewport sempit tidak pernah mencapai 12% rasio intersection, jadi
-          // elemennya tidak pernah dapat `hbgl-inview` dan tetap tersembunyi.
           { threshold: 0, rootMargin: "0px 0px -8% 0px" },
         );
 
@@ -54,8 +98,11 @@ export function ScrollReveal() {
       else show(el);
     };
 
-    const scan = (scope: ParentNode) =>
+    const scan = (scope: ParentNode) => {
       scope.querySelectorAll("[data-reveal]").forEach((el) => observe(el));
+      collectParallax(scope);
+      scheduleParallax();
+    };
 
     scan(document);
 
@@ -64,6 +111,9 @@ export function ScrollReveal() {
         mutation.addedNodes.forEach((node) => {
           if (!(node instanceof Element)) return;
           if (node.matches("[data-reveal]")) observe(node);
+          if (node instanceof HTMLElement && node.matches("[data-parallax]")) {
+            addParallax(node);
+          }
           scan(node);
         });
       }
@@ -73,7 +123,9 @@ export function ScrollReveal() {
     return () => {
       io?.disconnect();
       mo.disconnect();
-      window.removeEventListener("scroll", isScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", scheduleParallax);
     };
   }, []);
 

@@ -9,34 +9,34 @@
     "instagram": "https://www.instagram.com/holiday.banyuwangi/",
     "tiktok": "https://www.tiktok.com/@holiday.banyuwangi_",
     "footerText": "Follow & DM kami buat info trip terbaru, promo seru, dan keseruan lainnya seputar Banyuwangi.",
-    "footerHeading": "Yuk, Mulai Petualanganmu! 🌴",
-    "copyrightText": "© 2026 Holiday Banyuwangi. All Rights Reserved.",
-    "footerMadeWith": "Made with",
-    "footerLocation": "in Banyuwangi",
-    "footerHeart": "🌴",
+    "footerHeading": "SEE YOU\r\nIN BANYUWANGI.",
+    "copyrightText": "© 2026 HOLIDAY BANYUWANGI / ALL RIGHTS RESERVED",
+    "footerMadeWith": "MADE WITH",
+    "footerLocation": "IN BANYUWANGI",
+    "footerHeart": "LOVE",
     "homeHeroBadges": [
-      "📍 Local Trip Banyuwangi",
-      "🚗 Open Trip & Private Trip",
-      "⭐ 4.8 / 5 Rating"
+      "OPEN TRIP & PRIVATE TRIP"
     ],
-    "homeHeroTitle": "Jelajahi Keindahan",
-    "homeHeroAccent": "Banyuwangi",
-    "homeHeroSuffix": "Bareng Kami!",
-    "homeHeroText": "Dari Blue Fire Kawah Ijen, savana TN Baluran, hutan negeri dongeng Djawatan, sampai pantai-pantai estetik — semua bisa kamu eksplor dengan paket Open Trip atau Private Trip sesuai waktu liburanmu. 🌅🌴",
+    "homeHeroTitle": "JELAJAHI\r\nBANYUWANGI",
+    "homeHeroAccent": "Bareng Squad!",
+    "homeHeroSuffix": "",
+    "homeHeroText": "Blue fire Kawah Ijen, savana Baluran, Djawatan, sampai pantai estetik. Pilih open trip atau private trip sesuai waktu liburanmu.",
     "homeHeroDecos": [
       "🌴",
       "🌋",
       "🏖️",
       "🚙"
     ],
-    "homeHeroPrimaryLabel": "💬 Tanya via WhatsApp",
-    "homeHeroSecondaryLabel": "📦 Lihat Pilihan Trip",
+    "homeHeroPrimaryLabel": "TANYA VIA WHATSAPP",
+    "homeHeroImage": "/v3/design/hero.webp",
+    "homeHeroImageAlt": "Kawah Ijen Holiday Banyuwangi",
+    "homeHeroSecondaryLabel": "LIHAT PILIHAN TRIP",
     "homeHeroSecondaryAnchor": "#tipe-trip",
-    "homeTypesTag": "Pilihan Trip",
-    "homeTypesTitle": "Mau Liburan yang",
-    "homeTypesAccent": "Mana",
-    "homeTypesSuffix": "Hari Ini?",
-    "homeTypesDesc": "Sesuaikan sama waktu & budget liburanmu — mulai dari open trip hemat sampai private trip lengkap berhari-hari. 🗺️",
+    "homeTypesTag": "02 / PILIH TRIP",
+    "homeTypesTitle": "PILIH SESUAI",
+    "homeTypesAccent": "VIBE.",
+    "homeTypesSuffix": "",
+    "homeTypesDesc": "Enam cara explore Banyuwangi. Semua harga per pax, semua rute bisa kamu tanya dulu sebelum booking.",
     "homeTypesAnchor": "tipe-trip",
     "homeTypesEnabled": true,
     "homeGridColumns": 3,
@@ -53,23 +53,23 @@
     "homePgDesc": "Sebuah campaign dari Holiday Banyuwangi",
     "homePgAnchor": "halaman",
     "homePgEnabled": true,
-    "homeBenefitsTag": "Keunggulan",
-    "homeBenefitsTitle": "Kenapa Pilih",
-    "homeBenefitsAccent": "Holiday Banyuwangi?",
+    "homeBenefitsTag": "04 / KENAPA KAMI",
+    "homeBenefitsTitle": "BUKAN",
+    "homeBenefitsAccent": "TOUR BIASA.",
     "homeBenefitsSuffix": "",
-    "homeBenefitsDesc": "Kami lokal asli Banyuwangi, jadi tahu spot-spot terbaik & rute paling efisien buat liburanmu. 🌿",
+    "homeBenefitsDesc": "Kami bukan reseller. Kami orang Banyuwangi yang mengantar kamu ke tempat yang kami sendiri sering datangi.",
     "homeBenefitsEnabled": true,
-    "homeTestiTag": "Testimoni",
-    "homeTestiTitle": "Apa Kata",
-    "homeTestiAccent": "Mereka?",
+    "homeTestiTag": "05 / KATA MEREKA",
+    "homeTestiTitle": "KATA",
+    "homeTestiAccent": "MEREKA.",
     "homeTestiSuffix": "",
-    "homeTestiDesc": "Cerita seru dari traveler yang sudah eksplor Banyuwangi bareng kami. 💬",
+    "homeTestiDesc": "Bukan kata kami. Ini cerita traveler yang sudah bangun pagi, naik jeep, dan pulang bawa cerita.",
     "homeTestiEnabled": true,
-    "homeIgTag": "Instagram",
-    "homeIgTitle": "Follow kami di",
-    "homeIgAccent": "Instagram",
+    "homeIgTag": "06 / INSTAGRAM",
+    "homeIgTitle": "FEED",
+    "homeIgAccent": "Holiday Banyuwangi",
     "homeIgSuffix": "",
-    "homeIgDesc": "Intip keseruan trip, promo, dan cerita traveler lainnya langsung dari Instagram kami.",
+    "homeIgDesc": "Keseruan trip, promo, dan cerita traveler. Follow biar nggak ketinggalan jadwal berikutnya.",
     "homeIgEnabled": true,
     "homeGalleryTag": "Galeri",
     "homeGalleryTitle": "Momen",
@@ -79,11 +79,10 @@
     "homeGalleryAnchor": "galeri",
     "homeGalleryColumns": 4,
     "homeGalleryEnabled": false,
-    "ctaTitle": "Yuk, Rencanakan Liburanmu ke Banyuwangi! 🌴🔥",
-    "ctaText": "Chat kami sekarang buat rekomendasi paket sesuai waktu & budget kamu!",
-    "ctaLabel": "💬 Chat & Konsultasi Sekarang",
-    "ctaMessage": "Hai Holiday Banyuwangi, aku mau tanya rekomendasi paket trip",
-    "ctaBackground": "/uploads/2026/10/kawah-ijen-768x464-41d8fcce.webp"
+    "ctaTitle": "YUK, RENCANAKAN LIBURANMU!",
+    "ctaText": "Chat kami sekarang buat rekomendasi paket sesuai waktu dan budget kamu. Balasan cepat, tanpa drama.",
+    "ctaLabel": "CHAT KAMI SEKARANG",
+    "ctaMessage": "Hai Holiday Banyuwangi, aku mau tanya rekomendasi paket trip"
   },
   "homeStats": [
     {
@@ -105,42 +104,42 @@
   ],
   "homeBenefits": [
     {
-      "icon": "🚗",
-      "title": "Armada Private AC",
-      "description": "Mobil nyaman & terawat, khusus untuk rombonganmu sendiri."
+      "icon": "armada",
+      "title": "ARMADA PRIVATE AC",
+      "description": "Mobil nyaman, khusus rombonganmu. Bukan angkutan umum."
     },
     {
-      "icon": "🧑‍🤝‍🧑",
-      "title": "Guide Lokal Berpengalaman",
-      "description": "Tahu cerita & spot tersembunyi di tiap destinasi."
+      "icon": "guide",
+      "title": "GUIDE LOKAL",
+      "description": "Tahu cerita, spot tersembunyi, dan warung paling enak."
     },
     {
-      "icon": "💰",
-      "title": "Harga Transparan",
-      "description": "Tanpa biaya tersembunyi, semua fasilitas jelas dari awal."
+      "icon": "harga",
+      "title": "HARGA TRANSPARAN",
+      "description": "Tanpa biaya tersembunyi. Fasilitas jelas dari awal."
     },
     {
-      "icon": "⭐",
-      "title": "Rating 4.8 / 5",
-      "description": "Dipercaya ribuan traveler dari berbagai city."
+      "icon": "rating",
+      "title": "RATING 4.8 / 5",
+      "description": "Dipercaya 1000+ traveler dari berbagai kota."
     }
   ],
   "testimonials": [
     {
       "stars": 5,
-      "quote": "\"Trip ke Kawah Ijen seru banget! Guide-nya ramah dan jelasin detail soal Blue Fire. Worth it banget buat bangun pagi-pagi.\"",
+      "quote": "Trip ke Kawah Ijen seru banget. Guide-nya ramah dan jelasin detail soal Blue Fire. Worth it banget buat bangun pagi-pagi.",
       "author": "Dimas R.",
       "location": "Jakarta"
     },
     {
       "stars": 5,
-      "quote": "\"Paket 2D1N-nya lengkap, mobil nyaman, itinerary pas banget nggak buru-buru. Pasti booking lagi buat trip berikutnya!\"",
+      "quote": "Paket 2D1N-nya lengkap, mobil nyaman, itinerary pas banget nggak buru-buru. Pasti booking lagi buat trip berikutnya.",
       "author": "Sarah A.",
       "location": "Surabaya"
     },
     {
       "stars": 5,
-      "quote": "\"Open trip Djawatan & Baluran murah meriah, dapet temen baru juga. Recommended banget buat solo traveler kayak aku!\"",
+      "quote": "Open trip Djawatan & Baluran murah meriah, dapet temen baru juga. Recommended banget buat solo traveler kayak aku.",
       "author": "Andre P.",
       "location": "Malang"
     }
@@ -158,20 +157,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "👫",
-      "cardDescription": "Liburan hemat patungan bareng traveler lain, cocok buat solo traveler.",
-      "cardPrice": "Mulai dari Rp200.000",
+      "cardDescription": "Patungan hemat, ketemu teman baru, semua rute diurus.",
+      "cardPrice": "Rp225.000",
       "cardLinkLabel": "Lihat Rute →",
       "hero": {
         "badges": [
-          "👫 Open Trip",
-          "💰 Mulai Rp200.000",
-          "📦 13 Pilihan Rute",
-          "⭐ 4.8 / 5 Rating"
+          "OPEN TRIP / 13 RUTE",
+          "1 HARI",
+          "GUIDE LOKAL",
+          "OPEN / PRIVATE"
         ],
-        "title": "Open Trip",
-        "accent": "Banyuwangi",
-        "suffix": "",
-        "description": "Liburan hemat ala backpacker bareng traveler lain! Gabung jadwal open trip kami ke Djawatan, TN Baluran, Kawah Wurung, Kawah Ijen, Pulau Merah, Green Island, dan masih banyak lagi. 🌴🔥",
+        "title": "OPEN TRIP",
+        "accent": "BANYUWANGI",
+        "suffix": "TANPA RIBET.",
+        "description": "Pilih rute, ikut jadwal, sisanya kami urus. Cocok buat solo, couple, atau squad.",
         "decos": [
           "👫",
           "🚙",
@@ -192,11 +191,11 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20tanya%20jadwal%20Open%20Trip"
       },
       "listing": {
-        "tag": "Daftar Rute",
-        "title": "Pilih",
-        "accent": "Rute Open Trip",
-        "suffix": "Favoritmu",
-        "description": "Harga per orang, sudah termasuk fasilitas yang tercantum. Jadwal keberangkatan menyesuaikan kuota peserta — chat kami buat info tanggal terdekat. 🗺️",
+        "tag": "02 / PILIH RUTE",
+        "title": "PILIH RUTE.",
+        "accent": "",
+        "suffix": "",
+        "description": "Semua harga per pax. Pilih yang paling pas, atau chat kami buat rute custom.",
         "anchor": "paket",
         "gridColumns": 3,
         "cardVariant": "opentrip"
@@ -235,7 +234,37 @@
           }
         ]
       },
-      "cardImage": "/uploads/2026/10/kawah-ijen-768x464-41d8fcce.webp",
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "whatsapp": {
+        "number": "628133111543",
+        "greeting": "",
+        "message": "Hai Holiday Banyuwangi, aku mau tanya jadwal Open Trip",
+        "ctaNumber": "628133111543"
+      },
+      "cardImage": "/uploads/2026/10/6-yuk-intip-fakta-unik-kawah-wurung-wisata-bukit-savana-ekso-d7dc1d59.webp",
       "cardImageAlt": null
     },
     {
@@ -249,20 +278,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "🌇",
-      "cardDescription": "Eksplor 1 destinasi favorit dalam beberapa jam, mobil private sendiri.",
-      "cardPrice": "Mulai dari Rp145.000",
+      "cardDescription": "Satu destinasi, beberapa jam, mobil private sendiri.",
+      "cardPrice": "Rp145.000",
       "cardLinkLabel": "Lihat Paket →",
       "hero": {
         "badges": [
-          "🌇 Half Day Trip",
-          "🚗 Private Trip",
-          "📦 5 Pilihan Paket",
-          "⭐ 4.8 / 5 Rating"
+          "PRIVATE TRIP / 5 PAKET",
+          "MOBIL AC",
+          "FLEXIBLE",
+          "DRIVER GUIDE"
         ],
-        "title": "Private Trip",
-        "accent": "Half Day",
-        "suffix": "Banyuwangi",
-        "description": "Nggak punya waktu banyak? Tetap bisa eksplor spot favorit Banyuwangi dalam beberapa jam saja — mulai dari sunrise di gunung sampai sunset di pantai. Pilih destinasi favoritmu! 🌅🌇",
+        "title": "HALF DAY.",
+        "accent": "SETENGAH HARI.",
+        "suffix": "MAU KEMANA?",
+        "description": "Setengah hari, satu destinasi. Cocok buat sunrise, sunset, atau trip singkat di Banyuwangi.",
         "decos": [
           "🌇",
           "🌅",
@@ -283,11 +312,11 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20booking%20Private%20Trip%20Half%20Day"
       },
       "listing": {
-        "tag": "Pilihan Paket",
-        "title": "Pilih",
-        "accent": "Destinasi",
-        "suffix": "Favoritmu",
-        "description": "Lima rute Half Day yang sudah dirancang biar tetap seru meski waktu liburanmu terbatas — dari savana, sunrise gunung, Blue Fire, sampai pantai dan hutan negeri dongeng. 🗺️",
+        "tag": "04 / HALF DAY",
+        "title": "HALF DAY / 5 PAKET.",
+        "accent": "",
+        "suffix": "",
+        "description": "Setengah hari, satu destinasi, mobil private. Cocok buat sunrise, sunset, atau trip singkat.",
         "anchor": "paket",
         "gridColumns": 3,
         "cardVariant": "default"
@@ -323,8 +352,32 @@
           }
         ]
       },
-      "cardImage": "/uploads/2026/10/6-yuk-intip-fakta-unik-kawah-wurung-wisata-bukit-savana-ekso-d7dc1d59.webp",
-      "cardImageAlt": null
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "cardImage": "/v3/design/category-half-day.webp",
+      "cardImageAlt": "Private Half Day Banyuwangi"
     },
     {
       "key": "fullDay",
@@ -337,20 +390,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "☀️",
-      "cardDescription": "Kombinasi 2-3 destinasi sekaligus dalam satu hari penuh.",
-      "cardPrice": "Mulai dari Rp250.000",
+      "cardDescription": "2-3 destinasi dalam sehari penuh. Efisien, tetap santai.",
+      "cardPrice": "Rp250.000",
       "cardLinkLabel": "Lihat Paket →",
       "hero": {
         "badges": [
-          "☀️ Full Day Trip",
-          "🚗 Private Trip",
-          "📦 9 Pilihan Paket",
-          "⭐ 4.8 / 5 Rating"
+          "PRIVATE TRIP / 9 PAKET",
+          "MOBIL AC",
+          "FLEXIBLE",
+          "DRIVER GUIDE"
         ],
-        "title": "Private Trip",
-        "accent": "Full Day",
-        "suffix": "Banyuwangi",
-        "description": "Punya waktu seharian penuh? Gas eksplor 2-3 destinasi favorit Banyuwangi sekaligus — dari savana, Blue Fire, hutan negeri dongeng, sampai pantai sunset, semua dalam satu hari! 🌅🌴",
+        "title": "FULL DAY.",
+        "accent": "SEHARI PENUH.",
+        "suffix": "MAU KEMANA?",
+        "description": "Sehari penuh, 2-3 destinasi. Rute disusun biar waktu nggak habis di jalan.",
         "decos": [
           "☀️",
           "🌋",
@@ -371,11 +424,11 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20booking%20Private%20Trip%20Full%20Day"
       },
       "listing": {
-        "tag": "Pilihan Paket",
-        "title": "Pilih",
-        "accent": "Kombinasi",
-        "suffix": "Destinasi Favoritmu",
-        "description": "Sembilan rute Full Day yang menggabungkan 2-3 destinasi sekaligus dalam satu hari — dari savana TN Baluran, Blue Fire Kawah Ijen, hutan Djawatan, pulau-pulau cantik, sampai sunset pantai. 🗺️",
+        "tag": "05 / FULL DAY",
+        "title": "FULL DAY / 9 PAKET.",
+        "accent": "",
+        "suffix": "",
+        "description": "Sehari penuh, dua sampai tiga destinasi. Semua harga per pax, mobil private.",
         "anchor": "paket",
         "gridColumns": 3,
         "cardVariant": "default"
@@ -411,8 +464,32 @@
           }
         ]
       },
-      "cardImage": "/uploads/2026/10/green-island-banyuwangi-1024x568-da724d67.webp",
-      "cardImageAlt": null
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "cardImage": "/v3/design/category-full-day.webp",
+      "cardImageAlt": "Private Full Day Banyuwangi"
     },
     {
       "key": "2d1n",
@@ -425,20 +502,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "🌴",
-      "cardDescription": "2 hari 1 malam, explore lebih banyak spot plus nginap nyaman.",
-      "cardPrice": "Mulai dari Rp533.000",
+      "cardDescription": "2 hari 1 malam. Spot lebih banyak, nginap nyaman.",
+      "cardPrice": "Rp533.000",
       "cardLinkLabel": "Lihat Paket →",
       "hero": {
         "badges": [
-          "🌴 2D1N Trip",
-          "🚗 Private Trip",
-          "📦 3 Pilihan Paket",
-          "⭐ 4.8 / 5 Rating"
+          "PRIVATE TRIP / 3 PAKET",
+          "HOTEL",
+          "FLEXIBLE",
+          "DRIVER GUIDE"
         ],
-        "title": "Private Trip",
-        "accent": "2D1N",
-        "suffix": "Banyuwangi",
-        "description": "Liburan singkat tapi maksimal! 2 hari 1 malam jelajahi spot favorit Banyuwangi bareng rombongan sendiri — itinerary fleksibel, mobil private full AC, dan akomodasi nyaman. Tinggal pilih paket favoritmu! 🌴✨",
+        "title": "2D1N.",
+        "accent": "SATU MALAM.",
+        "suffix": "MAU KEMANA?",
+        "description": "Dua hari satu malam. Hotel, transport, dan itinerary sudah kami siapkan.",
         "decos": [
           "🌴",
           "🏝️",
@@ -459,11 +536,11 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20booking%20Private%20Trip%202D1N"
       },
       "listing": {
-        "tag": "Pilihan Paket",
-        "title": "Pilih",
-        "accent": "Itinerary",
-        "suffix": "Favoritmu",
-        "description": "Tiga rute 2D1N yang sudah dirancang biar liburanmu maksimal — mulai dari pantai, gunung, sampai spot foto kekinian. Klik buat lihat itinerary lengkap & fasilitasnya. 🗺️",
+        "tag": "06 / 2D1N",
+        "title": "2D1N / 3 PAKET.",
+        "accent": "",
+        "suffix": "",
+        "description": "Dua hari satu malam. Hotel, transport, dan itinerary sudah kami siapkan.",
         "anchor": "paket",
         "gridColumns": 3,
         "cardVariant": "default"
@@ -499,8 +576,38 @@
           }
         ]
       },
-      "cardImage": "/uploads/2026/10/menjangan-island-diving-f72bb7b6.webp",
-      "cardImageAlt": null
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "whatsapp": {
+        "number": "628133111543",
+        "greeting": "",
+        "message": "Hai Holiday Banyuwangi, aku mau booking Private Trip 2D1N",
+        "ctaNumber": "628133111543"
+      },
+      "cardImage": "/v3/design/category-2d1n.webp",
+      "cardImageAlt": "Private Trip 2D1N Banyuwangi"
     },
     {
       "key": "3d2n",
@@ -513,20 +620,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "🏝️",
-      "cardDescription": "3 hari 2 malam, paket lengkap keliling destinasi utama Banyuwangi.",
-      "cardPrice": "Mulai dari Rp952.800",
+      "cardDescription": "3 hari 2 malam. Rute lengkap tanpa buru-buru.",
+      "cardPrice": "Rp952.800",
       "cardLinkLabel": "Lihat Paket →",
       "hero": {
         "badges": [
-          "🌴 3D2N Trip",
-          "🚗 Private Trip",
-          "📦 2 Pilihan Paket",
-          "⭐ 4.8 / 5 Rating"
+          "PRIVATE TRIP / 2 PAKET",
+          "HOTEL",
+          "FLEXIBLE",
+          "DRIVER GUIDE"
         ],
-        "title": "Private Trip",
-        "accent": "3D2N",
-        "suffix": "Banyuwangi",
-        "description": "Jelajahi sisi terbaik Banyuwangi selama 3 hari 2 malam bareng rombongan sendiri — itinerary fleksibel, mobil private full AC, dan akomodasi nyaman. Tinggal pilih paket favoritmu! 🌴✨",
+        "title": "3D2N.",
+        "accent": "DUA MALAM.",
+        "suffix": "MAU KEMANA?",
+        "description": "Tiga hari dua malam. Kombinasi pantai, savana, dan kawah dalam satu rute.",
         "decos": [
           "🌴",
           "🏝️",
@@ -547,11 +654,11 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20booking%20Private%20Trip%203D2N"
       },
       "listing": {
-        "tag": "Pilihan Paket",
-        "title": "Pilih",
-        "accent": "Itinerary",
-        "suffix": "Favoritmu",
-        "description": "Dua rute 3D2N yang sudah dirancang biar liburanmu maksimal — mulai dari pantai, gunung, sampai spot foto kekinian. Klik buat lihat itinerary lengkap & fasilitasnya. 🗺️",
+        "tag": "07 / 3D2N",
+        "title": "3D2N / 2 PAKET.",
+        "accent": "",
+        "suffix": "",
+        "description": "Tiga hari dua malam. Kombinasi pantai, savana, dan kawah dalam satu rute.",
         "anchor": "paket",
         "gridColumns": 2,
         "cardVariant": "default"
@@ -587,8 +694,32 @@
           }
         ]
       },
-      "cardImage": "/uploads/2026/10/de-djawatan-c6dd4269.webp",
-      "cardImageAlt": null
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "cardImage": "/v3/design/category-3d2n.webp",
+      "cardImageAlt": "Private Trip 3D2N Banyuwangi"
     },
     {
       "key": "4d3n",
@@ -601,22 +732,20 @@
       "isPublished": true,
       "showInNav": true,
       "cardIcon": "🌅",
-      "cardDescription": "4 hari 3 malam, jelajah semua destinasi utama tanpa terburu-buru.",
-      "cardPrice": "Mulai dari Rp1.462.800",
+      "cardDescription": "4 hari 3 malam. Jelajah Banyuwangi tanpa FOMO.",
+      "cardPrice": "Rp1.462.800",
       "cardLinkLabel": "Lihat Paket →",
       "hero": {
         "badges": [
-          "🌴 4 Hari 3 Malam",
-          "⛵ Green Island & Djawatan",
-          "🐠 Menjangan & Tabuhan",
-          "🔥 Kawah Ijen Blue Fire",
-          "🌄 Kawah Wurung",
-          "🏛️ City Tour"
+          "PRIVATE TRIP / 1 PAKET",
+          "HOTEL",
+          "FLEXIBLE",
+          "DRIVER GUIDE"
         ],
-        "title": "Paket Trip",
-        "accent": "4D3N",
-        "suffix": "",
-        "description": "4 hari super lengkap menjelajah Banyuwangi dari ujung ke ujung! Mulai dari hutan magis Djawatan & sunset Pulau Merah, snorkeling di Menjangan & Tabuhan, savana Baluran, sunrise Blue Fire Kawah Ijen + savana Kawah Wurung, sampai city tour seru menikmati kuliner & oleh-oleh khas Banyuwangi. Liburan paling worth it, dijamin nggak ada waktu kosong! ✨",
+        "title": "4D3N.",
+        "accent": "TIGA MALAM.",
+        "suffix": "MAU KEMANA?",
+        "description": "Empat hari tiga malam. Rute lengkap Banyuwangi tanpa buru-buru.",
         "decos": [
           "🌴",
           "🐠",
@@ -637,19 +766,43 @@
         "href": "https://wa.me/628133111543?text=Hai%20Holiday%20Banyuwangi%2C%20aku%20mau%20booking%20Paket%20Trip%204D3N"
       },
       "listing": {
-        "tag": "",
-        "title": "",
+        "tag": "08 / 4D3N",
+        "title": "4D3N / 1 PAKET.",
         "accent": "",
         "suffix": "",
-        "description": "",
+        "description": "Empat hari tiga malam. Rute lengkap Banyuwangi tanpa buru-buru.",
         "anchor": "paket",
         "gridColumns": 3,
         "cardVariant": "default"
       },
       "note": null,
       "benefits": null,
-      "cardImage": "/uploads/2026/10/ov0cdurlffdhv8s2m4vnjkspmcuz31bf1ay8hhwx-c2e6a34d.webp",
-      "cardImageAlt": null
+      "flagship": {
+        "tag": "FLAGSHIP ROUTE",
+        "fallbackLabel": "FLAGSHIP TRIP"
+      },
+      "steps": {
+        "tag": "03 / CARA BOOKING",
+        "title": "3 LANGKAH,",
+        "accent": "LANGSUNG JALAN.",
+        "description": "Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.",
+        "items": [
+          {
+            "title": "PILIH RUTE",
+            "text": "Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp."
+          },
+          {
+            "title": "KONFIRMASI",
+            "text": "Kami kirim detail meeting point, itinerary, dan total biaya."
+          },
+          {
+            "title": "BERANGKAT",
+            "text": "Duduk manis, guide lokal antar ke spot paling estetik."
+          }
+        ]
+      },
+      "cardImage": "/v3/design/category-4d3n.webp",
+      "cardImageAlt": "Private Trip 4D3N Banyuwangi"
     }
   ],
   "packages": [
@@ -714,8 +867,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -724,8 +877,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -735,8 +888,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -807,8 +960,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -817,8 +970,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -828,8 +981,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -906,8 +1059,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -916,8 +1069,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -927,8 +1080,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1005,8 +1158,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1015,8 +1168,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1026,8 +1179,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1099,8 +1252,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1109,8 +1262,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1120,8 +1273,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1193,8 +1346,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1203,8 +1356,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1214,8 +1367,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1287,8 +1440,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1297,8 +1450,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1308,8 +1461,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1389,8 +1542,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1399,8 +1552,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1410,8 +1563,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1484,8 +1637,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1494,8 +1647,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1505,8 +1658,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1541,12 +1694,12 @@
         ],
         "days": [],
         "priceLabel": "Harga",
-        "priceValue": "Rp200.000",
+        "priceValue": "Rp225.000",
         "priceUnit": "/ pax",
         "prices": [
           {
             "label": "Harga",
-            "value": "Rp200.000",
+            "value": "Rp225.000",
             "unit": "/ pax"
           }
         ],
@@ -1578,6 +1731,7 @@
       "cta": null,
       "note": null,
       "schedule": {
+        "enabled": true,
         "tag": "Jadwal",
         "title": "Jadwal",
         "accent": "Keberangkatan",
@@ -1586,16 +1740,16 @@
         "anchor": "jadwal",
         "items": [
           {
-            "day": "-",
-            "month": "Oktober",
-            "year": "-",
+            "day": "- Oktober -",
+            "month": "",
+            "year": "",
             "description": "uji cross"
           }
         ]
       },
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1604,8 +1758,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1615,8 +1769,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1695,8 +1849,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1705,8 +1859,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1716,8 +1870,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1789,8 +1943,8 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "",
-        "title": "",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1799,8 +1953,8 @@
         "days": []
       },
       "facilities": {
-        "tag": "",
-        "title": "",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1810,8 +1964,8 @@
       },
       "pricing": null,
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -1909,9 +2063,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day, ",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 3 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -2085,9 +2239,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": " Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "fasilitas",
@@ -2180,9 +2334,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Harga ",
-        "accent": "Paket 3H2M",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "",
         "anchor": "harga",
@@ -2209,8 +2363,8 @@
         ]
       },
       "gallery": {
-        "tag": "",
-        "title": "",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
         "accent": "",
         "suffix": "",
         "description": "",
@@ -2297,9 +2451,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Pendakian",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Berangkat tengah malam, sampai puncak sebelum subuh, dan turun dengan kepuasan tak terhingga. Siapkan fisik & mental! 🌋",
         "anchor": "itinerary",
@@ -2347,9 +2501,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -2410,9 +2564,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -2564,9 +2718,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -2660,9 +2814,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Trip Singkat",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Trip kilat tapi maksimal — pas buat yang waktunya terbatas tapi tetap mau eksplor spot hits Banyuwangi. 🌳",
         "anchor": "itinerary",
@@ -2698,9 +2852,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -2753,9 +2907,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -2907,9 +3061,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -3007,9 +3161,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Trip Pagi",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Berangkat dini hari biar nggak kelewatan momen sunrise paling kece. Siap-siap bangun pagi demi konten estetik! 🌄",
         "anchor": "itinerary",
@@ -3049,9 +3203,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -3104,9 +3258,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -3258,9 +3412,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -3354,9 +3508,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Trip Sore",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Singkat, padat, dan pas buat ngabuburit sore hari menuju sunset di TN Baluran. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -3392,9 +3546,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -3447,9 +3601,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -3601,9 +3755,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -3697,9 +3851,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Trip Sore",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Berangkat siang, sampai sore, pulang setelah puas menikmati sunset. Simpel, santai, tapi tetap berkesan! 🏖️",
         "anchor": "itinerary",
@@ -3735,9 +3889,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -3790,9 +3944,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -3944,9 +4098,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -4040,9 +4194,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -4090,9 +4244,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -4149,9 +4303,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -4303,9 +4457,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -4399,9 +4553,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -4445,9 +4599,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -4500,9 +4654,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -4654,9 +4808,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -4750,9 +4904,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -4796,9 +4950,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -4847,9 +5001,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -5001,9 +5155,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -5097,9 +5251,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -5139,9 +5293,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -5202,9 +5356,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -5356,9 +5510,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -5453,9 +5607,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -5511,9 +5665,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -5578,9 +5732,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -5732,9 +5886,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -5828,9 +5982,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -5874,9 +6028,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -5937,9 +6091,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -6091,9 +6245,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -6187,9 +6341,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -6237,9 +6391,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -6296,9 +6450,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -6450,9 +6604,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -6546,9 +6700,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -6600,9 +6754,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -6663,9 +6817,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -6817,9 +6971,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -6913,9 +7067,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Rundown",
-        "accent": "Seharian Penuh",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Padat tapi nggak bikin lelah — semua sudah diatur biar perjalanan lancar dan momennya maksimal. Siapkan baterai HP dan stok kuota! 📸",
         "anchor": "itinerary",
@@ -6955,9 +7109,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Campur Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -7022,9 +7176,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -7176,9 +7330,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -7252,16 +7406,14 @@
       "galleryMoreLabel": "Lihat Selengkapnya",
       "hero": {
         "badges": [
-          "🌴 2 Hari 1 Malam",
-          "⛵ Green Island",
-          "🌳 Djawatan",
-          "🔥 Kawah Ijen Blue Fire",
-          "🦌 TN Baluran"
+          "GREEN ISLAND",
+          "DJAWATAN",
+          "PULAU MERAH"
         ],
         "title": "Paket Trip 2D1N",
         "accent": "A",
         "suffix": "",
-        "description": "Petualangan estetik ujung timur Jawa — dari hutan magis Djawatan, surga tersembunyi Green Island, sunset gold di Pulau Merah, sampai hunting blue fire di Kawah Ijen dan savana ala Afrika di Baluran. Semua dalam satu trip seru! ✨",
+        "description": "Petualangan ujung timur Jawa: hutan magis Djawatan, Green Island, sunset Pulau Merah, blue fire Ijen, dan savana Baluran...",
         "decos": [
           "🌴",
           "🏖️",
@@ -7282,11 +7434,11 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
-        "description": "Rundown lengkap 2 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
+        "description": "Rundown lengkap dua hari. Baterai penuh, kuota aman, spot foto sudah kami urutkan.",
         "anchor": "itinerary",
         "gridColumns": 2,
         "days": [
@@ -7375,11 +7527,11 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
-        "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
+        "description": "Semua yang masuk paket ditulis jelas. Nggak ada biaya kejutan di jalan.",
         "anchor": "",
         "gridColumns": 3,
         "groups": [
@@ -7458,11 +7610,11 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
-        "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
+        "description": "Pilih jumlah peserta dan opsi fotografer. Harga otomatis menyesuaikan tier.",
         "anchor": "",
         "gridColumns": 3,
         "note": "*Harga per orang, sudah termasuk fasilitas sesuai keterangan di atas. Hubungi kami untuk info lebih lanjut & ketersediaan tanggal.",
@@ -7612,11 +7764,11 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
-        "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
+        "description": "Foto real trip, bukan stok. Feed kamu aman.",
         "anchor": "",
         "gridColumns": 3,
         "images": [
@@ -7726,9 +7878,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 2 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -7803,9 +7955,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -7862,9 +8014,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -8016,9 +8168,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -8131,9 +8283,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 2 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -8208,9 +8360,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -8283,9 +8435,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -8437,9 +8589,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -8560,9 +8712,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 3 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -8676,9 +8828,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -8767,9 +8919,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -8921,9 +9073,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -9039,9 +9191,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 3 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -9143,9 +9295,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -9218,9 +9370,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -9372,9 +9524,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",
@@ -9478,9 +9630,9 @@
       "note": null,
       "schedule": null,
       "itinerary": {
-        "tag": "Itinerary",
-        "title": "Day by Day,",
-        "accent": "No Boring Moments",
+        "tag": "01 / ITINERARY",
+        "title": "DAY BY DAY.",
+        "accent": "",
         "suffix": "",
         "description": "Rundown lengkap 4 hari penuh konten — siapkan baterai HP dan stok kuota, soalnya spot fotonya bakal bikin feed Instagram kamu makin estetik. 📸",
         "anchor": "itinerary",
@@ -9609,9 +9761,9 @@
         ]
       },
       "facilities": {
-        "tag": "Fasilitas",
-        "title": "Udah Termasuk",
-        "accent": "Apa Aja?",
+        "tag": "02 / INCLUDE & EXCLUDE",
+        "title": "TRANSPARAN.",
+        "accent": "",
         "suffix": "",
         "description": "Biar nggak bingung pas packing & budgeting, ini rincian yang udah termasuk dan belum termasuk dalam paket. Transparan, tanpa drama! 🙌",
         "anchor": "",
@@ -9700,9 +9852,9 @@
         ]
       },
       "pricing": {
-        "tag": "Harga Paket",
-        "title": "Pilih Sesuai",
-        "accent": "Jumlah Squad",
+        "tag": "03 / PRICE CALCULATOR",
+        "title": "HITUNG DULU.",
+        "accent": "",
         "suffix": "",
         "description": "Harga per orang, makin banyak squad makin hemat! Tersedia opsi tanpa fotografer atau dengan fotografer profesional untuk konten kamu makin estetik. 💸",
         "anchor": "",
@@ -9854,9 +10006,9 @@
         ]
       },
       "gallery": {
-        "tag": "Galeri",
-        "title": "Intip",
-        "accent": "Keseruannya",
+        "tag": "04 / GALLERY",
+        "title": "INTIP KESERUANNYA.",
+        "accent": "",
         "suffix": "",
         "description": "Real view dari trip Holiday Banyuwangi — siap-siap kena racun pengen liburan juga! 👀",
         "anchor": "",

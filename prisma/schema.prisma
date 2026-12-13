@@ -30,8 +30,8 @@ model SiteSettings {
   siteUrl     String @default("https://holidaybanyuwangi.com")
   logoVariant String @default("svg") // "svg" | "emoji"
 
-  waNumber  String @default("628133111543")
-  waMessage String @default("Hai Holiday Banyuwangi, aku mau tanya paket trip")
+  waNumber   String @default("628133111543")
+  waMessage  String @default("Hai Holiday Banyuwangi, aku mau tanya paket trip")
   /// Sapaan yang ditempel di depan pesan WhatsApp otomatis. Kosong = tanpa sapaan.
   waGreeting String @default("")
 
@@ -39,7 +39,15 @@ model SiteSettings {
   stickyWaLabel String @default("Chat Sekarang")
   /// Link rotator (link alternatif Bitly dkk.) untuk tombol melayang.
   /// Kosong = tetap memakai waNumber/waMessage seperti biasa.
-  stickyWaLink String @default("")
+  stickyWaLink  String @default("")
+
+  /// Tombol WhatsApp di navbar. Kosong = memakai waNumber/waGreeting/waMessage global.
+  headerWaLabel    String @default("TANYA WHATSAPP")
+  headerWaNumber   String @default("")
+  headerWaGreeting String @default("")
+  headerWaMessage  String @default("")
+  /// Link rotator tombol WhatsApp navbar. Kosong = wa.me seperti biasa.
+  headerWaLink     String @default("")
 
   email     String @default("banyuwangiholliday@gmail.com")
   instagram String @default("https://www.instagram.com/holiday.banyuwangi/")
@@ -59,6 +67,10 @@ model SiteSettings {
   homeHeroSuffix          String   @default("Bareng Kami!")
   homeHeroText            String   @default("")
   homeHeroDecos           String[]
+  /// Catatan kecil di samping badge utama hero (desain V3).
+  homeHeroNote            String   @default("Lokal asli Banyuwangi")
+  /// Stiker rating di kanan atas hero (desain V3).
+  homeHeroSticker         String   @default("4.8/5 · 1000+ TRAVELER SENANG")
   /// Foto latar hero beranda. Kosong = memakai foto paket favorit pertama.
   homeHeroImage           String?
   homeHeroImageAlt        String?
@@ -68,90 +80,135 @@ model SiteSettings {
   homeHeroSecondaryLabel  String   @default("📦 Lihat Pilihan Trip")
   homeHeroSecondaryAnchor String   @default("#tipe-trip")
 
+  // Seksi pengalaman (desain V3)
+  homeExpTag             String  @default("THE HOLIDAY EXPERIENCE")
+  homeExpTitle           String  @default("TRIP SERU. VIBES LOKAL.")
+  homeExpAccent          String  @default("SQUAD-FRIENDLY.")
+  homeExpDesc            String  @default("Berburu blue fire Kawah Ijen sebelum subuh. Kejar sunrise di savana Baluran. Foto-foto di Djawatan dan pulang bawa cerita yang nggak habis.")
+  homeExpImage           String?
+  homeExpImageAlt        String?
+  homeExpPrimaryLabel    String  @default("GAS BOOKING")
+  homeExpPrimaryAnchor   String  @default("")
+  homeExpSecondaryLabel  String  @default("LIHAT RUTE")
+  homeExpSecondaryAnchor String  @default("#tipe-trip")
+  homeExpEnabled         Boolean @default(true)
+
+  // Statement besar + foto (desain V3)
+  homeStatementText     String  @default("15+ DESTINASI, DARI API BIRU KAWAH IJEN SAMPAI SAVANA BALURAN, SEMUA BISA KAMU EKSPLOR BARENG SQUAD.")
+  homeStatementPhoto    String?
+  homeStatementPhotoAlt String?
+  homeStatementEnabled  Boolean @default(true)
+
+  // Ticker berjalan (desain V3)
+  homeTickerText    String  @default("OPEN TRIP / NO DRAMA / BRING YOUR SQUAD / EXPLORE MORE BANYUWANGI")
+  homeTickerEnabled Boolean @default(true)
+
   // Seksi "pilihan tipe trip"
-  homeTypesTag    String @default("Pilihan Trip")
-  homeTypesTitle  String @default("Mau Liburan yang")
-  homeTypesAccent String @default("Mana")
-  homeTypesSuffix String @default("Hari Ini?")
-  homeTypesDesc   String @default("")
-  homeTypesAnchor String @default("tipe-trip")
+  homeTypesTag     String  @default("Pilihan Trip")
+  homeTypesTitle   String  @default("Mau Liburan yang")
+  homeTypesAccent  String  @default("Mana")
+  homeTypesSuffix  String  @default("Hari Ini?")
+  homeTypesDesc    String  @default("")
+  homeTypesAnchor  String  @default("tipe-trip")
   /// Tampilkan seksi pilihan tipe trip di beranda.
   homeTypesEnabled Boolean @default(true)
+  /// Stiker kecil di kepala seksi kategori.
+  homeTypesSticker String  @default("6 CARA / EXPLORE")
+  /// Catatan kecil di bawah grid kategori.
+  homeTypesNote    String  @default("SEMUA HARGA PER PAX / ITINERARY BISA DISESUAIKAN / TANYA JADWAL TERDEKAT")
+
+  // Seksi vibe check (desain V3)
+  homeVibeTag     String  @default("03 / VIBE CHECK")
+  homeVibeTitle   String  @default("LAGI MOOD")
+  homeVibeAccent  String  @default("APA?")
+  homeVibeDesc    String  @default("Pilih satu rasa, kami siapkan rute yang paling pas. Nggak perlu bingung mulai dari mana.")
+  homeVibeSticker String  @default("NO DRAMA / JUST PICK A VIBE")
+  homeVibeEnabled Boolean @default(true)
 
   /// Jumlah kolom grid paket favorit di desktop. Nilai ini ikut diambil dari
   /// CSS asli tiap halaman, bukan dihitung dari jumlah kartu.
   homeGridColumns Int @default(3)
 
   // Seksi paket favorit
-  homeFavTag    String @default("Paling Laris")
-  homeFavTitle  String @default("Paket")
-  homeFavAccent String @default("Favorit")
-  homeFavSuffix String @default("Traveler")
-  homeFavDesc   String @default("")
+  homeFavTag     String  @default("Paling Laris")
+  homeFavTitle   String  @default("Paket")
+  homeFavAccent  String  @default("Favorit")
+  homeFavSuffix  String  @default("Traveler")
+  homeFavDesc    String  @default("")
   /// Tampilkan seksi paket favorit di beranda.
   homeFavEnabled Boolean @default(true)
 
   // Seksi kartu tautan halaman HTML (di bawah pilihan tipe trip)
-  homePgTag    String @default("Info & Panduan")
-  homePgTitle  String @default("Halaman")
-  homePgAccent String @default("Penting")
-  homePgSuffix String @default("")
-  homePgDesc   String @default("")
-  homePgAnchor String @default("halaman")
+  homePgTag     String  @default("Info & Panduan")
+  homePgTitle   String  @default("Halaman")
+  homePgAccent  String  @default("Penting")
+  homePgSuffix  String  @default("")
+  homePgDesc    String  @default("")
+  homePgAnchor  String  @default("halaman")
   /// Tampilkan seksi kartu halaman HTML di beranda.
   homePgEnabled Boolean @default(true)
 
   // Seksi keunggulan
-  homeBenefitsTag    String @default("Keunggulan")
-  homeBenefitsTitle  String @default("Kenapa Pilih")
-  homeBenefitsAccent String @default("Holiday Banyuwangi?")
-  homeBenefitsSuffix String @default("")
-  homeBenefitsDesc   String @default("")
+  homeBenefitsTag     String  @default("Keunggulan")
+  homeBenefitsTitle   String  @default("Kenapa Pilih")
+  homeBenefitsAccent  String  @default("Holiday Banyuwangi?")
+  homeBenefitsSuffix  String  @default("")
+  homeBenefitsDesc    String  @default("")
   /// Tampilkan seksi keunggulan di beranda.
   homeBenefitsEnabled Boolean @default(true)
+  /// Foto besar di seksi "Bukan tour biasa" (desain V3).
+  homeWhyImage        String?
+  homeWhyImageAlt     String?
+  homeWhySticker      String  @default("1000+ TRAVELER SENANG")
+  homeWhyOverline     String  @default("GUIDE LOKAL / BUKAN GOOGLE MAPS")
+  homeWhyOverlayTitle String  @default("KAMI TINGGAL DI SINI.")
+  homeWhyOverlayText  String  @default("Jadi kami tahu jam paling sepi, spot paling cantik, dan warung paling enak.")
 
   // Seksi galeri pengunjung (opsional, dikelola dari editor Beranda)
-  homeGalleryTag    String  @default("Galeri")
-  homeGalleryTitle  String  @default("Momen")
-  homeGalleryAccent String  @default("Pengunjung")
-  homeGallerySuffix String  @default("")
-  homeGalleryDesc   String  @default("")
-  homeGalleryAnchor String  @default("galeri")
+  homeGalleryTag     String  @default("Galeri")
+  homeGalleryTitle   String  @default("Momen")
+  homeGalleryAccent  String  @default("Pengunjung")
+  homeGallerySuffix  String  @default("")
+  homeGalleryDesc    String  @default("")
+  homeGalleryAnchor  String  @default("galeri")
   /// Kolom grid galeri pengunjung di desktop.
-  homeGalleryColumns Int    @default(4)
+  homeGalleryColumns Int     @default(4)
   /// Tampilkan seksi galeri pengunjung di beranda.
   homeGalleryEnabled Boolean @default(true)
 
   // Seksi feed Instagram (di bawah testimoni)
-  homeIgTag    String @default("Instagram")
-  homeIgTitle  String @default("Follow kami di")
-  homeIgAccent String @default("Instagram")
-  homeIgSuffix String @default("")
+  homeIgTag     String  @default("Instagram")
+  homeIgTitle   String  @default("Follow kami di")
+  homeIgAccent  String  @default("Instagram")
+  homeIgSuffix  String  @default("")
   /// Teks di samping logo pada baris brand seksi Instagram.
-  homeIgDesc   String @default("Intip keseruan trip, promo, dan cerita traveler lainnya langsung dari Instagram kami.")
+  homeIgDesc    String  @default("Intip keseruan trip, promo, dan cerita traveler lainnya langsung dari Instagram kami.")
   /// Tampilkan seksi feed Instagram di beranda.
   homeIgEnabled Boolean @default(true)
 
   // Seksi testimoni
-  homeTestiTag    String @default("Testimoni")
-  homeTestiTitle  String @default("Apa Kata")
-  homeTestiAccent String @default("Mereka?")
-  homeTestiSuffix String @default("")
-  homeTestiDesc   String @default("")
+  homeTestiTag       String  @default("Testimoni")
+  homeTestiTitle     String  @default("Apa Kata")
+  homeTestiAccent    String  @default("Mereka?")
+  homeTestiSuffix    String  @default("")
+  homeTestiDesc      String  @default("")
   /// Tampilkan seksi testimoni di beranda.
-  homeTestiEnabled Boolean @default(true)
+  homeTestiEnabled   Boolean @default(true)
+  /// Skor besar di kepala seksi testimoni (desain V3).
+  homeTestiScore     String  @default("4.8")
+  homeTestiScoreNote String  @default("/ 5 DARI 1000+ TRAVELER")
 
   // CTA banner
-  ctaTitle   String @default("Yuk, Rencanakan Liburanmu ke Banyuwangi! 🌴🔥")
-  ctaText    String @default("Chat kami sekarang buat rekomendasi paket sesuai waktu & budget kamu!")
-  ctaLabel   String @default("💬 Chat & Konsultasi Sekarang")
-  ctaMessage String @default("Hai Holiday Banyuwangi, aku mau tanya rekomendasi paket trip")
+  ctaTitle      String @default("Yuk, Rencanakan Liburanmu ke Banyuwangi! 🌴🔥")
+  ctaText       String @default("Chat kami sekarang buat rekomendasi paket sesuai waktu & budget kamu!")
+  ctaLabel      String @default("💬 Chat & Konsultasi Sekarang")
+  ctaMessage    String @default("Hai Holiday Banyuwangi, aku mau tanya rekomendasi paket trip")
   /// Nomor WhatsApp khusus tombol banner CTA (berlaku global). Kosong = waNumber.
-  ctaWaNumber String @default("")
+  ctaWaNumber   String @default("")
   /// Sapaan otomatis khusus tombol banner CTA (berlaku global). Kosong = waGreeting.
   ctaWaGreeting String @default("")
   /// Link rotator untuk tombol banner CTA (berlaku global). Kosong = wa.me.
-  ctaWaLink   String @default("")
+  ctaWaLink     String @default("")
 
   /// Foto latar banner CTA (berlaku untuk semua halaman). Kosong = gradasi hijau.
   ctaBackground String?
@@ -167,20 +224,20 @@ model SiteSettings {
 /// (`{ig-user-id}/media`). Panel admin tidak menyunting baris ini — isinya
 /// murni hasil sinkronisasi `src/lib/instagram-feed.ts`.
 model InstagramPost {
-  id       String @id @default(cuid())
+  id           String   @id @default(cuid())
   /// Id postingan di Instagram (`media.id`), unik supaya sinkronisasi bisa upsert.
-  igId     String @unique
-  caption  String @default("")
+  igId         String   @unique
+  caption      String   @default("")
   /// IMAGE | VIDEO | CAROUSEL_ALBUM.
-  mediaType String @default("IMAGE")
+  mediaType    String   @default("IMAGE")
   /// URL media dari Graph API. Untuk VIDEO nilainya bisa kedaluwarsa (±24 jam),
   /// jadi sinkronisasi berjalan rutin selama situs dikunjungi.
-  mediaUrl       String?
+  mediaUrl     String?
   /// Cadangan thumbnail untuk VIDEO (dipakai kalau `mediaUrl` sudah basi).
-  thumbnailUrl   String?
-  permalink      String
+  thumbnailUrl String?
+  permalink    String
   /// Waktu posting di Instagram; penampilan mengurutkan dari yang terbaru.
-  takenAt        DateTime
+  takenAt      DateTime
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -207,24 +264,24 @@ model HtmlPage {
   bio Json?
 
   /// Tampilkan kartu redirect di halaman beranda.
-  showOnHome Boolean @default(false)
+  showOnHome    Boolean  @default(false)
   /// Slug kategori yang menampilkan kartu ini. Kosong = tidak tampil di
   /// kategori mana pun; isi beberapa slug untuk tampil di beberapa kategori.
   categorySlugs String[] @default([])
 
   /// Gambar kartu (opsional, dari galeri); alt diturunkan dari judul.
-  cardImage String?
+  cardImage       String?
   /// Label kecil di atas judul kartu (mis. "Panduan", "Promo").
-  cardTag String @default("")
+  cardTag         String  @default("")
   /// Judul kartu; kosong berarti memakai `title` halaman.
-  cardTitle String @default("")
-  cardDesc  String @default("")
+  cardTitle       String  @default("")
+  cardDesc        String  @default("")
   /// Teks tombol di kartu; kosong = tombol tidak dirender.
-  cardButtonLabel String @default("")
+  cardButtonLabel String  @default("")
 
   isPublished Boolean @default(true)
   /// Urutan kartu di halaman beranda/kategori.
-  order Int @default(0)
+  order       Int     @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -236,6 +293,18 @@ model HomeStat {
   num   String
   label String
   order Int    @default(0)
+}
+
+/// Kartu "Vibe check" di beranda (desain V3).
+/// Contoh: SUNRISE / Ijen, Kawah Wurung / MULAI 190K.
+model HomeVibe {
+  id       String @id @default(cuid())
+  icon     String @default("")
+  title    String
+  subtitle String @default("")
+  price    String @default("")
+  href     String @default("/open-trip-banyuwangi")
+  order    Int    @default(0)
 }
 
 model Testimonial {
@@ -272,13 +341,13 @@ model Category {
   /// kategori bisa punya foto sendiri yang disetel dari galeri, dan kalau
   /// kosong renderer publik jatuh ke foto paket pertama seperti sebelumnya —
   /// jadi konten lama tidak ikut berubah.
-  heroImage    String?
-  heroImageAlt String?
+  heroImage          String?
+  heroImageAlt       String?
   ctaPrimaryLabel    String   @default("💬 Tanya via WhatsApp")
   ctaSecondaryLabel  String   @default("📦 Lihat Pilihan Paket")
   ctaSecondaryAnchor String   @default("#paket")
   /// Link rotator untuk tombol WhatsApp utama hero halaman ini. Kosong = wa.me.
-  heroWaLink          String   @default("")
+  heroWaLink         String   @default("")
   ctaTitle           String   @default("")
   ctaText            String   @default("")
   ctaLabel           String   @default("💬 Chat & Booking Sekarang")
@@ -288,7 +357,7 @@ model Category {
   /// Sapaan otomatis khusus banner CTA halaman ini. Kosong = waGreeting halaman/global.
   ctaWaGreeting      String   @default("")
   /// Link rotator untuk tombol banner CTA halaman ini. Kosong = wa.me.
-  ctaWaLink           String   @default("")
+  ctaWaLink          String   @default("")
 
   /// Foto latar banner CTA halaman ini. Kosong = foto global (SiteSettings.ctaBackground).
   ctaBackground String?
@@ -307,6 +376,20 @@ model Category {
   listingNoteIcon    String?
   listingNoteText    String?
 
+  // Seksi flagship Open Trip. Konten kartu tetap memakai data paket unggulan;
+  // dua kolom ini hanya label statis di sekitar kartu.
+  flagshipTag           String @default("FLAGSHIP ROUTE")
+  flagshipFallbackLabel String @default("FLAGSHIP TRIP")
+
+  // Seksi "Cara Booking" Open Trip. Tiga baris judul/teks disimpan sebagai
+  // array agar bisa disunting tanpa tabel relasi baru.
+  stepsTag         String   @default("03 / CARA BOOKING")
+  stepsTitle       String   @default("3 LANGKAH,")
+  stepsAccent      String   @default("LANGSUNG JALAN.")
+  stepsDescription String   @default("Nggak pakai ribet. Pilih rute, chat, transfer, lalu ketemu di titik jemput.")
+  stepsTitleLines  String[] @default(["PILIH RUTE", "KONFIRMASI", "BERANGKAT"])
+  stepsTextLines   String[] @default(["Cek rute favorit, pilih tanggal, dan tanya slot lewat WhatsApp.", "Kami kirim detail meeting point, itinerary, dan total biaya.", "Duduk manis, guide lokal antar ke spot paling estetik."])
+
   /// Jumlah kolom grid listing di desktop, mis. 3 untuk Open Trip,
   /// 2 untuk halaman 3D2N. Diambil dari CSS asli halaman tersebut.
   gridColumns Int @default(3)
@@ -319,7 +402,7 @@ model Category {
   benefitsDescription String @default("")
 
   // Kepala seksi kartu tautan halaman HTML di halaman kategori
-   // (`/adm-cms-hb/halaman`, scope `page`). Kartunya sendiri dipilih dari editor
+  // (`/adm-cms-hb/halaman`, scope `page`). Kartunya sendiri dipilih dari editor
   // tiap halaman; field ini hanya mengatur teks kepalanya.
   pgAnchor String @default("halaman")
   pgTag    String @default("")
@@ -329,17 +412,17 @@ model Category {
   pgDesc   String @default("")
 
   // Kartu pada beranda
-  cardIcon        String @default("")
-  cardDescription String @default("")
-  cardPrice       String @default("")
-  cardLinkLabel   String @default("")
+  cardIcon        String  @default("")
+  cardDescription String  @default("")
+  cardPrice       String  @default("")
+  cardLinkLabel   String  @default("")
   /// Gambar kartu kategori, opsional.
   ///
   /// Diisi dari galeri lewat editor admin. NULL untuk kategori bawaan impor,
   /// dan renderer publik hanya membuat elemen gambar kalau nilainya ada — jadi
   /// markup halaman yang sudah tervalidasi tidak berubah sama sekali.
-  cardImage    String?
-  cardImageAlt String?
+  cardImage       String?
+  cardImageAlt    String?
 
   benefits Benefit[]
   packages Package[]
@@ -410,8 +493,8 @@ model Package {
   /// latar dari isi galeri: tiap paket bisa punya foto sendiri yang disetel
   /// dari galeri, dan kalau kosong renderer publik jatuh ke foto galeri
   /// pertama seperti sebelumnya — jadi konten lama tidak ikut berubah.
-  heroImage    String?
-  heroImageAlt String?
+  heroImage          String?
+  heroImageAlt       String?
   ctaPrimaryLabel    String   @default("💬 Booking via WhatsApp")
   ctaSecondaryLabel  String   @default("📋 Lihat Itinerary")
   ctaSecondaryAnchor String   @default("#itinerary")
@@ -430,18 +513,19 @@ model Package {
 
   /// Foto latar banner CTA halaman ini. Kosong = foto global (SiteSettings.ctaBackground).
   ctaBackground String?
-  waMessage          String   @default("")
+  waMessage     String  @default("")
   // WhatsApp khusus paket ini. Kosong = memakai pengaturan global.
-  waNumber   String @default("")
-  waGreeting String @default("")
+  waNumber      String  @default("")
+  waGreeting    String  @default("")
 
   // Seksi
-  jadwalTag         String @default("Jadwal")
-  jadwalTitle       String @default("Jadwal")
-  jadwalAccent      String @default("Keberangkatan")
-  jadwalSuffix      String @default("")
-  jadwalDescription String @default("")
-  jadwalAnchor      String @default("jadwal")
+  jadwalEnabled     Boolean @default(true)
+  jadwalTag         String  @default("Jadwal")
+  jadwalTitle       String  @default("Jadwal")
+  jadwalAccent      String  @default("Keberangkatan")
+  jadwalSuffix      String  @default("")
+  jadwalDescription String  @default("")
+  jadwalAnchor      String  @default("jadwal")
 
   itineraryTag         String @default("Itinerary")
   itineraryTitle       String @default("Day by Day,")
@@ -458,11 +542,23 @@ model Package {
   facilitySuffix      String @default("")
   facilityDescription String @default("")
 
-  pricingTag         String @default("Harga Paket")
-  pricingTitle       String @default("Pilih Sesuai")
-  pricingAccent      String @default("Jumlah Squad")
-  pricingSuffix      String @default("")
-  pricingDescription String @default("")
+  pricingTag             String @default("Harga Paket")
+  pricingTitle           String @default("Pilih Sesuai")
+  pricingAccent          String @default("Jumlah Squad")
+  pricingSuffix          String @default("")
+  pricingDescription     String @default("")
+  /// Baris kecil di atas judul kalkulator. Kosong = "SIMULASI / <nama paket>".
+  pricingCalculatorLabel String @default("")
+  /// Judul besar kalkulator. Kosong = "ESTIMASI.".
+  pricingEstimatorTitle  String @default("ESTIMASI.")
+  /// Tombol booking pada kalkulator dan isian WhatsApp khusus kalkulator.
+  /// Kosong = memakai nomor/sapaan/pesan paket/global.
+  pricingWaLabel         String @default("BOOKING VIA WA")
+  pricingWaNumber        String @default("")
+  pricingWaGreeting      String @default("")
+  pricingWaMessage       String @default("")
+  /// Link rotator tombol booking kalkulator. Kosong = wa.me seperti biasa.
+  pricingWaLink          String @default("")
 
   galleryTag         String  @default("Galeri")
   galleryTitle       String  @default("Intip")
@@ -523,12 +619,15 @@ model PackageSchedule {
   id          String  @id @default(cuid())
   packageId   String
   package     Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
-  /// Tanggal tampilan: angka ("12") atau teks bebas, mis. "-" bila belum
-  /// diumumkan. Teks memang dibutuhkan form jadwal, jadi bukan Int.
+  /// Label tanggal tampilan yang bebas: satu tanggal, rentang, atau beberapa
+  /// tanggal sekaligus, mis. "12-15 Oktober 2026". Teks memang dibutuhkan
+  /// form jadwal, jadi bukan Int.
   day         String
-  /// Nama bulan tampilan, mis. "Oktober".
+  /// Bulan terpisah untuk data lama. Form baru mengosongkannya dan menyimpan
+  /// seluruh label di `day`; kolom ini tetap ada supaya baris lama terbaca.
   month       String
-  /// Tahun tampilan, mis. "2026", atau teks bebas seperti "-".
+  /// Tahun terpisah untuk data lama. Form baru mengosongkannya dan menyimpan
+  /// seluruh label di `day`.
   year        String
   description String  @default("")
   order       Int     @default(0)
@@ -654,15 +753,15 @@ model PackageNote {
 }
 
 model MediaAsset {
-  id       String @id @default(cuid())
-  filename String
-  url      String
-  mime     String
-  size     Int
-  width    Int?
-  height   Int?
-  alt      String   @default("")
-  folder   String   @default("uploads")
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mime      String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String   @default("")
+  folder    String   @default("uploads")
   createdAt DateTime @default(now())
 
   /// Aset asal kalau ini hasil crop/zoom dari editor gambar.

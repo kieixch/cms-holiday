@@ -8,6 +8,8 @@ export type TypeCardData = {
   description: string;
   price: string;
   linkLabel: string;
+  badge?: string;
+  count?: string;
   /** Opsional. Kalau null, kartu dirender persis seperti markup legacy. */
   image?: string | null;
   imageAlt?: string | null;
@@ -40,6 +42,8 @@ export function TypeCardGrid({ items }: { items: (TypeCardData & { name: string 
           ) : (
             <div className="type-icon">{t.icon}</div>
           )}
+          {t.badge ? <span className="type-badge">{t.badge}</span> : null}
+          {t.count ? <span className="type-count">{t.count}</span> : null}
           <h3>{t.name}</h3>
           <p>{t.description}</p>
           <span className="type-price">{t.price}</span>

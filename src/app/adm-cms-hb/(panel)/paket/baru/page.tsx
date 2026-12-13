@@ -67,6 +67,9 @@ export default async function NewPackagePage({
   draft.waMessage = shell.waMessage;
   draft.ctaWaNumber = shell.waNumber;
   draft.ctaWaGreeting = shell.waGreeting ?? "";
+  draft.pricingWaNumber = shell.waNumber;
+  draft.pricingWaGreeting = shell.waGreeting ?? "";
+  draft.pricingWaMessage = shell.waMessage;
 
   return (
     <>

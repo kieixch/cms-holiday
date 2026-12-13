@@ -144,12 +144,25 @@ export type PricingBlock =
       items: PriceItemOut[];
     };
 
+/** Copy dan WhatsApp khusus kalkulator harga; opsional untuk file lama. */
+export type PricingCalculatorOut = {
+  simulationLabel?: string;
+  estimatorTitle?: string;
+  waLabel?: string;
+  waNumber?: string;
+  waGreeting?: string;
+  waMessage?: string;
+  waLink?: string;
+};
+
 export type GalleryImageOut = { url: string; alt: string };
 
 export type ScheduleItemOut = {
-  /** Teks: angka tanggal ("12") atau "-" bila belum diumumkan. */
+  /** Label tanggal bebas, mis. "12-15 Oktober 2026". */
   day: string;
+  /** Bulan terpisah untuk file konten lama; boleh kosong. */
   month: string;
+  /** Tahun terpisah untuk file konten lama; boleh kosong. */
   year: string;
   description: string;
 };
@@ -188,6 +201,20 @@ export type ListingOut = {
   testimonialsSection: Sections["testimonials"];
 };
 
+export type CategoryFlagshipOut = {
+  tag: string;
+  fallbackLabel: string;
+};
+
+export type CategoryStepsOut = {
+  tag: string;
+  title: string;
+  accent: string;
+  description: string;
+  /** Judul/teks tiap langkah, dijaga berpasangan saat export/import. */
+  items: { title: string; text: string }[];
+};
+
 export type CategoryOut = {
   key: CategoryKey;
   slug: string;
@@ -215,6 +242,10 @@ export type CategoryOut = {
   benefits: (SectionMeta & { items: Benefit[] }) | null;
   /** Kepala seksi kartu tautan halaman HTML di halaman kategori. */
   pages?: SectionMeta | null;
+  /** Label seksi flagship Open Trip; opsional untuk file konten lama. */
+  flagship?: CategoryFlagshipOut | null;
+  /** Tiga langkah "Cara Booking" Open Trip; opsional untuk file konten lama. */
+  steps?: CategoryStepsOut | null;
   /** Isian WhatsApp khusus kategori; kosong = pakai pengaturan global. */
   whatsapp?: {
     number: string;
@@ -249,10 +280,12 @@ export type PackageOut = {
   cta: CtaBanner | null;
   note: Note | null;
   /** Seksi jadwal keberangkatan; opsional karena hanya paket open trip. */
-  schedule?: (SectionMeta & { items: ScheduleItemOut[] }) | null;
+  schedule?: (SectionMeta & { enabled?: boolean; items: ScheduleItemOut[] }) | null;
   itinerary: Sections["itinerary"];
   facilities: Sections["facilities"];
   pricing: Sections["pricing"];
+  /** Copy/WhatsApp kalkulator; opsional supaya file konten lama tetap valid. */
+  pricingCalculator?: PricingCalculatorOut | null;
   gallery: Sections["gallery"];
   waMessage: string;
   /** Isian WhatsApp khusus paket; kosong = pakai pengaturan global. */
@@ -367,6 +400,12 @@ export type SiteSettingsOut = {
   stickyWaLink?: string;
   /** Label tombol melayang; ditulis hanya kalau berbeda dari bawaan. */
   stickyWaLabel?: string;
+  /** Tombol WhatsApp navbar; ditulis hanya kalau berbeda dari bawaan. */
+  headerWaLabel?: string;
+  headerWaNumber?: string;
+  headerWaGreeting?: string;
+  headerWaMessage?: string;
+  headerWaLink?: string;
   /** Link rotator tombol hero beranda; ditulis hanya kalau terisi. */
   homeHeroWaLink?: string;
   /** Foto latar hero beranda; ditulis hanya kalau terisi. */

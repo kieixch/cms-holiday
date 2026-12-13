@@ -12,7 +12,34 @@
  * entry point tersembunyi ke panel admin.
  */
 
+import Image from "next/image";
+
 import { TripleClickLink } from "./triple-click-link";
+
+/**
+ * Wordmark krem dari FigCraft untuk header/footer publik.
+ * Latar gelap pada semua header V3 membuat versi ini selalu terbaca.
+ */
+export function LogoImage({ className = "" }: { className?: string }) {
+  return (
+    <Image
+      src="/v3/logo-holiday-banyuwangi.png"
+      alt="Holiday Banyuwangi"
+      width={1382}
+      height={663}
+      className={className}
+      priority
+    />
+  );
+}
+
+export function BrandLogoImage({ href }: { href: string }) {
+  return (
+    <TripleClickLink href={href} className="brand-logo-wrap">
+      <LogoImage />
+    </TripleClickLink>
+  );
+}
 
 export function LogoSvg({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (

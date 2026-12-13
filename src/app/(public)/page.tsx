@@ -26,18 +26,36 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [
-    { settings, stats, benefits, testimonials, favorites, types, igPosts, igHasMore, pages, gallery },
+    {
+      settings,
+      stats,
+      benefits,
+      testimonials,
+      favorites,
+      types,
+      vibes,
+      pages,
+      gallery,
+      igPosts,
+      igHasMore,
+    },
     nav,
   ] = await Promise.all([getHomePage(), getNavItems()]);
 
   return (
     <PublicShell
       variant="home"
+      path="/"
       waNumber={settings.waNumber}
       waMessage={settings.waMessage}
       waGreeting={settings.waGreeting}
       stickyWaLabel={settings.stickyWaLabel}
       stickyWaLink={settings.stickyWaLink}
+      headerWaLabel={settings.headerWaLabel}
+      headerWaNumber={settings.headerWaNumber}
+      headerWaGreeting={settings.headerWaGreeting}
+      headerWaMessage={settings.headerWaMessage}
+      headerWaLink={settings.headerWaLink}
       nav={nav}
       footer={{
         siteUrl: settings.siteUrl,
@@ -61,18 +79,21 @@ export default async function HomePage() {
         favorites={favorites}
         types={types.map((t) => ({
           slug: t.slug,
-          name: t.navLabel,
+          name: t.navLabel.replace(/^Private\s+/i, ""),
           icon: t.cardIcon,
           description: t.cardDescription,
           price: t.cardPrice,
           linkLabel: t.cardLinkLabel,
+          badge: t.kind === "OPEN_TRIP" ? "OPEN / 1 HARI" : `${t.duration.toUpperCase()} / PRIVATE`,
+          count: t.kind === "OPEN_TRIP" ? `${t._count.packages} RUTE` : `${t._count.packages} PAKET`,
           image: t.cardImage,
           imageAlt: t.cardImageAlt,
         }))}
-        igPosts={igPosts}
-        igHasMore={igHasMore}
+        vibes={vibes}
         pages={pages}
         gallery={gallery}
+        igPosts={igPosts}
+        igHasMore={igHasMore}
       />
     </PublicShell>
   );

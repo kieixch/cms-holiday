@@ -35,12 +35,12 @@ type Draft = Record<string, unknown>;
 type PackageScalars = Omit<
   Prisma.PackageCreateInput,
   | "category"
-  | "schedule"
   | "itinerary"
   | "facilities"
   | "pricing"
   | "gallery"
   | "notes"
+  | "schedule"
   | "cardDays"
   | "cardPrices"
   | "cardFacilities"
@@ -175,20 +175,6 @@ export async function savePackageAction(
     order: orderOf(item.order, index),
   }));
 
-  /**
-   * Jadwal keberangkatan. Baris tanpa bulan dibuang — tanggal dan tahun tanpa
-   * nama bulan tidak akan bisa ditampilkan dengan benar di halaman publik.
-   */
-  const schedule = rows(data.schedule)
-    .filter((item) => str(item.month).trim() !== "")
-    .map((item, index) => ({
-      day: str(item.day).trim(),
-      month: str(item.month).trim(),
-      year: str(item.year).trim(),
-      description: str(item.description),
-      order: orderOf(item.order, index),
-    }));
-
   const itinerary = rows(data.itinerary).map((item, index) => ({
     emoji: str(item.emoji, "🌴"),
     label: str(item.label),
@@ -217,10 +203,23 @@ export async function savePackageAction(
   }));
 
   const notes = rows(data.notes).map((item, index) => ({
-    icon: str(item.icon, "ℹ️"),
+    icon: str(item.icon),
     text: str(item.text),
     order: orderOf(item.order, index),
   }));
+
+  // `day` menyimpan label tanggal utuh supaya admin bebas menulis rentang
+  // atau beberapa tanggal. `month`/`year` tinggal untuk data lama dan diisi
+  // kosong oleh form baru.
+  const schedule = rows(data.schedule)
+    .filter((item) => str(item.day).trim() !== "")
+    .map((item, index) => ({
+      day: str(item.day).trim(),
+      month: "",
+      year: "",
+      description: str(item.description).trim(),
+      order: orderOf(item.order, index),
+    }));
 
   const gallery = rows(data.gallery)
     .filter((item) => str(item.url).trim() !== "")
@@ -272,7 +271,7 @@ export async function savePackageAction(
     if (id) {
       // Tulis ulang penuh: baris yang tidak lagi ada di form ikut dihapus.
       // Timeout dinaikkan dari default 5 dtk karena banyak relasi ditulis
-      // ulang berurutan (schedule, itinerary, gallery, pricing, dll).
+      // ulang berurutan (itinerary, gallery, pricing, dll).
       await prisma.$transaction(
         async (tx) => {
           await tx.package.update({
@@ -285,10 +284,10 @@ export async function savePackageAction(
               cardDays: { deleteMany: {}, create: cardDays },
               cardPrices: { deleteMany: {}, create: cardPrices },
               cardFacilities: { deleteMany: {}, create: cardFacilities },
-              schedule: { deleteMany: {}, create: schedule },
               itinerary: { deleteMany: {}, create: itinerary },
               facilities: { deleteMany: {}, create: facilities },
               notes: { deleteMany: {}, create: notes },
+              schedule: { deleteMany: {}, create: schedule },
               gallery: { deleteMany: {}, create: gallery },
             },
           });
@@ -312,10 +311,10 @@ export async function savePackageAction(
           cardDays: { create: cardDays },
           cardPrices: { create: cardPrices },
           cardFacilities: { create: cardFacilities },
-          schedule: { create: schedule },
           itinerary: { create: itinerary },
           facilities: { create: facilities },
           notes: { create: notes },
+          schedule: { create: schedule },
           gallery: { create: gallery },
         },
         select: { id: true },

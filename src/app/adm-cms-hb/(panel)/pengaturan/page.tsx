@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 /**
  * Pengaturan global yang bukan isi halaman mana pun.
  *
- * Awalnya hanya tombol WhatsApp melayang (label + link rotator) yang muncul di
- * seluruh situs. Tanpa halaman ini, label "Chat Sekarang" hanya ada hard-coded
- * di komponen dan mustahil disunting dari panel.
+ * Mencakup identitas situs, kontak/sosial, teks footer, dan tombol WhatsApp
+ * yang muncul di seluruh situs. Tanpa halaman ini, bagian tersebut hanya ada
+ * hard-coded di komponen dan mustahil disunting dari panel.
  */
 export default async function SettingsPage({
   searchParams,
@@ -27,11 +27,26 @@ export default async function SettingsPage({
   if (!settings) throw new Error("SiteSettings belum diisi. Jalankan `pnpm db:seed`.");
 
   const initial = {
+    siteName: settings.siteName,
+    email: settings.email,
+    instagram: settings.instagram,
+    tiktok: settings.tiktok,
+    footerHeading: settings.footerHeading,
+    footerText: settings.footerText,
+    copyrightText: settings.copyrightText,
+    footerMadeWith: settings.footerMadeWith,
+    footerHeart: settings.footerHeart,
+    footerLocation: settings.footerLocation,
     waNumber: settings.waNumber,
     waGreeting: settings.waGreeting,
     waMessage: settings.waMessage,
     stickyWaLabel: settings.stickyWaLabel,
     stickyWaLink: settings.stickyWaLink,
+    headerWaLabel: settings.headerWaLabel,
+    headerWaNumber: settings.headerWaNumber,
+    headerWaGreeting: settings.headerWaGreeting,
+    headerWaMessage: settings.headerWaMessage,
+    headerWaLink: settings.headerWaLink,
   };
 
   return (
@@ -53,9 +68,10 @@ export default async function SettingsPage({
       />
 
       <p className="admin-hint">
-        Tombol melayang tampil di setiap halaman publik. <strong>Link rotator</strong> hanya
-        menggantikan tujuan tombol melayang; tombol WhatsApp di hero, kartu paket, dan banner
-        Ajakan Booking memakai link rotatornya sendiri di halaman masing-masing.
+        Identitas, kontak, dan teks footer tampil di seluruh halaman publik. Tombol melayang
+        juga tampil di setiap halaman; <strong>link rotator</strong> hanya menggantikan tujuannya.
+        Tombol WhatsApp di hero, kartu paket, dan banner Ajakan Booking memakai link rotatornya
+        sendiri di halaman masing-masing.
       </p>
     </>
   );

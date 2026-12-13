@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Tombol menu mobile.
@@ -11,15 +11,17 @@ import { useEffect, useState } from "react";
  */
 export function MenuToggle() {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const nav = document.getElementById("hbNav");
+    const nav = ref.current?.ownerDocument.getElementById("hbNav");
     if (!nav) return;
     nav.classList.toggle("open", open);
   }, [open]);
 
   return (
     <button
+      ref={ref}
       type="button"
       className="menu-toggle"
       aria-label={open ? "Tutup menu" : "Buka menu"}

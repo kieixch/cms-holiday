@@ -60,6 +60,7 @@ async function wipe() {
   await prisma.category.deleteMany();
   await prisma.testimonial.deleteMany();
   await prisma.homeStat.deleteMany();
+  await prisma.homeVibe.deleteMany();
   await prisma.homeGalleryImage.deleteMany();
   await prisma.htmlPage.deleteMany();
 }
@@ -102,6 +103,43 @@ async function seedHome() {
     })),
   });
 
+  await prisma.homeVibe.createMany({
+    data: [
+      {
+        icon: "sunrise",
+        title: "SUNRISE",
+        subtitle: "Ijen / Kawah Wurung",
+        price: "MULAI 190K",
+        href: "/open-trip/",
+        order: 0,
+      },
+      {
+        icon: "pantai",
+        title: "PANTAI",
+        subtitle: "Pulau Merah / Green Island",
+        price: "MULAI 155K",
+        href: "/open-trip/",
+        order: 1,
+      },
+      {
+        icon: "hutan",
+        title: "HUTAN",
+        subtitle: "Djawatan / Baluran",
+        price: "MULAI 145K",
+        href: "/open-trip/",
+        order: 2,
+      },
+      {
+        icon: "snorkeling",
+        title: "SNORKELING",
+        subtitle: "Menjangan / Tabuhan",
+        price: "MULAI 270K",
+        href: "/open-trip/",
+        order: 3,
+      },
+    ],
+  });
+
   const gallery = content.homeGallery ?? [];
   if (gallery.length > 0) {
     await prisma.homeGalleryImage.createMany({
@@ -119,6 +157,8 @@ async function seedCategories() {
     const listing = cat.listing;
     const note = cat.note;
     const ben = cat.benefits;
+    const flagship = cat.flagship;
+    const steps = cat.steps;
 
     const created = await prisma.category.create({
       data: {
@@ -176,6 +216,23 @@ async function seedCategories() {
         benefitsSuffix: ben?.suffix ?? "",
         benefitsDescription: ben?.description ?? "",
 
+        ...(flagship
+          ? {
+              flagshipTag: flagship.tag ?? "",
+              flagshipFallbackLabel: flagship.fallbackLabel ?? "",
+            }
+          : {}),
+        ...(steps
+          ? {
+              stepsTag: steps.tag ?? "",
+              stepsTitle: steps.title ?? "",
+              stepsAccent: steps.accent ?? "",
+              stepsDescription: steps.description ?? "",
+              stepsTitleLines: (steps.items ?? []).map((step) => step.title),
+              stepsTextLines: (steps.items ?? []).map((step) => step.text),
+            }
+          : {}),
+
         pgAnchor: cat.pages?.anchor ?? "halaman",
         pgTag: cat.pages?.tag ?? "",
         pgTitle: cat.pages?.title ?? "",
@@ -228,6 +285,7 @@ async function seedPackages(categoryIds: Map<string, string>) {
     const schedule = pkg.schedule ?? null;
     const fas = pkg.facilities;
     const pricing = pkg.pricing;
+    const pricingCalculator = pkg.pricingCalculator;
     const gallery = pkg.gallery;
     const note = pkg.note;
     const cardDays = card?.days ?? [];
@@ -288,6 +346,7 @@ async function seedPackages(categoryIds: Map<string, string>) {
         ctaWaNumber: pkg.whatsapp?.ctaNumber ?? "",
         ctaWaGreeting: pkg.whatsapp?.ctaGreeting ?? "",
 
+        jadwalEnabled: schedule?.enabled ?? true,
         jadwalTag: schedule?.tag ?? "Jadwal",
         jadwalTitle: schedule?.title ?? "Jadwal",
         jadwalAccent: schedule?.accent ?? "Keberangkatan",
@@ -314,6 +373,13 @@ async function seedPackages(categoryIds: Map<string, string>) {
         pricingAccent: pricing?.accent ?? "",
         pricingSuffix: pricing?.suffix ?? "",
         pricingDescription: pricing?.description ?? "",
+        pricingCalculatorLabel: pricingCalculator?.simulationLabel ?? "",
+        pricingEstimatorTitle: pricingCalculator?.estimatorTitle ?? "ESTIMASI.",
+        pricingWaLabel: pricingCalculator?.waLabel ?? "BOOKING VIA WA",
+        pricingWaNumber: pricingCalculator?.waNumber ?? "",
+        pricingWaGreeting: pricingCalculator?.waGreeting ?? "",
+        pricingWaMessage: pricingCalculator?.waMessage ?? "",
+        pricingWaLink: pricingCalculator?.waLink ?? "",
 
         galleryTag: gallery?.tag ?? "",
         galleryTitle: gallery?.title ?? "",
@@ -332,7 +398,7 @@ async function seedPackages(categoryIds: Map<string, string>) {
       await prisma.packageNote.create({
         data: {
           packageId: created.id,
-          icon: note.icon || "ℹ️",
+          icon: note.icon || "",
           text: note.text,
           order: 0,
         },
@@ -367,8 +433,8 @@ async function seedPackages(categoryIds: Map<string, string>) {
           packageId: created.id,
           // String() agar file konten lama yang masih menyimpan angka tetap masuk.
           day: String(s.day),
-          month: s.month,
-          year: String(s.year),
+          month: s.month ?? "",
+          year: String(s.year ?? ""),
           description: s.description ?? "",
           order: i,
         })),

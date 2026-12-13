@@ -10,7 +10,7 @@ export default async function CategoryListPage() {
 
   const categories = await prisma.category.findMany({
     orderBy: [{ order: "asc" }, { name: "asc" }],
-    include: { _count: { select: { packages: true, benefits: true } } },
+    include: { _count: { select: { packages: true } } },
   });
 
   return (
@@ -34,7 +34,8 @@ export default async function CategoryListPage() {
               Beranda
             </Link>
             <p className="admin-list__meta">
-              Hero, tipe trip, paket favorit, keunggulan, testimoni, dan ajakan booking.
+              Hero, pengalaman, tipe trip, vibe, kenapa kami, testimoni, Instagram,
+              dan ajakan booking.
             </p>
           </div>
 
@@ -63,7 +64,7 @@ export default async function CategoryListPage() {
                 </Link>
                 <p className="admin-list__meta">
                   <code>/{category.slug}</code> · {category.kind === "OPEN_TRIP" ? "Open Trip" : "Private"}{" "}
-                  · {category._count.packages} paket · {category._count.benefits} keunggulan
+                  · {category._count.packages} paket
                   {category.duration ? ` · ${category.duration}` : ""}
                 </p>
               </div>

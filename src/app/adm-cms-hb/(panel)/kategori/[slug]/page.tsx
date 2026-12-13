@@ -25,16 +25,13 @@ export default async function EditCategoryPage({
   const { tersimpan } = await searchParams;
 
   const [category, preview, settings] = await Promise.all([
-    prisma.category.findUnique({
-      where: { slug },
-      include: { benefits: { orderBy: { order: "asc" } } },
-    }),
+    prisma.category.findUnique({ where: { slug } }),
     categoryPreviewBase(slug),
     prisma.siteSettings.findFirst({ select: { waNumber: true, waGreeting: true, waMessage: true } }),
   ]);
   if (!category || !preview) notFound();
 
-  const { benefits, ...scalars } = omit(category, ["id", "createdAt", "updatedAt"]);
+  const scalars = omit(category, ["id", "createdAt", "updatedAt"]);
 
   /**
    * Field WhatsApp tingkat kategori kosong berarti "pakai pengaturan global".
@@ -62,7 +59,7 @@ export default async function EditCategoryPage({
         backHref="/adm-cms-hb/kategori"
         backLabel="Semua kategori"
         sections={categorySections}
-        initial={{ ...emptyCategory(), ...scalars, ...waInitial, benefits }}
+        initial={{ ...emptyCategory(), ...scalars, ...waInitial }}
         action={saveCategoryAction}
         hidden={{ id: category.id }}
         preview={{ kind: "category", ...preview }}

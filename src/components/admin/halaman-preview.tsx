@@ -116,6 +116,11 @@ export function HalamanCardPreview({
       waGreeting={shell.waGreeting}
       stickyWaLabel={shell.stickyWaLabel}
       stickyWaLink={shell.stickyWaLink}
+      headerWaLabel={shell.headerWaLabel}
+      headerWaNumber={shell.headerWaNumber}
+      headerWaGreeting={shell.headerWaGreeting}
+      headerWaMessage={shell.headerWaMessage}
+      headerWaLink={shell.headerWaLink}
       nav={shell.nav}
       footer={shell.footer}
     >

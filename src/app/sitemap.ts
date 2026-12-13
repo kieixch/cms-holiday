@@ -29,6 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const privateListingEntry: MetadataRoute.Sitemap[number] = {
+    url: absoluteUrl("/private-trip-banyuwangi"),
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  };
+
   // Paket punya detail page (harga, itinerary) — paling sering dicari
   // orang, jadi prioritasnya setara sedikit di bawah beranda.
   const packageEntries: MetadataRoute.Sitemap = packages.map((slug) => ({
@@ -41,5 +48,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Halaman link-bio (`/bio/...`) sengaja TIDAK dimasukkan: isinya
   // duplikat dari paket/kategori dan menambahnya hanya mengencerkan
   // kualitas sitemap di mata mesin pencari.
-  return [home, ...categoryEntries, ...packageEntries];
+  return [home, privateListingEntry, ...categoryEntries, ...packageEntries];
 }

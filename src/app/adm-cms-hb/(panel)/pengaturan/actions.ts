@@ -20,10 +20,31 @@ const validator = buildValidator(settingsFields);
  * Kolom `SiteSettings` yang boleh ditulis form Pengaturan.
  *
  * Sama seperti di editor beranda, daftarnya disalin eksplisit: `SiteSettings`
- * juga menyimpan identitas situs, kontak, footer, dan isi beranda, yang tidak
- * boleh bisa ditimpa lewat halaman ini.
+ * juga menyimpan isi beranda dan isi CTA, yang tidak boleh bisa ditimpa lewat
+ * halaman ini.
  */
-const SETTINGS_KEYS = ["waNumber", "waGreeting", "waMessage", "stickyWaLabel", "stickyWaLink"] as const;
+const SETTINGS_KEYS = [
+  "siteName",
+  "email",
+  "instagram",
+  "tiktok",
+  "footerHeading",
+  "footerText",
+  "copyrightText",
+  "footerMadeWith",
+  "footerHeart",
+  "footerLocation",
+  "waNumber",
+  "waGreeting",
+  "waMessage",
+  "stickyWaLabel",
+  "stickyWaLink",
+  "headerWaLabel",
+  "headerWaNumber",
+  "headerWaGreeting",
+  "headerWaMessage",
+  "headerWaLink",
+] as const;
 
 export async function saveSettingsAction(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();

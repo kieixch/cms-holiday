@@ -296,6 +296,15 @@ function run() {
       }).success,
     );
 
+    check(
+      "aset desain /v3/ diterima",
+      schema.safeParse({
+        cardImage: "/v3/design/hero.webp",
+        heroImage: "/v3/design/experience.webp",
+        images: ["/v3/design/statement.webp"],
+      }).success,
+    );
+
     // Konten legacy: URL hasil impor lama bukan milik storage kita, tapi tetap
     // harus bisa dipakai.
     check(
@@ -308,8 +317,8 @@ function run() {
     );
 
     // Serangan: picker hanya menawarkan aset terunggah, tapi request bisa
-    // dibuat langsung. Skema harus menolak apa pun yang bukan http(s) atau
-    // /uploads/.
+    // dibuat langsung. Skema harus menolak apa pun yang bukan http(s),
+    // /uploads/, atau aset desain /v3/.
     for (const bad of [
       "javascript:alert(1)",
       "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=",

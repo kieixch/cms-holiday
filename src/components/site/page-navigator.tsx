@@ -95,7 +95,7 @@ export function PageNavigator() {
         // Jaring terakhir: kalau navigasi tidak pernah selesai (mis. gagal
         // prefetch di koneksi buruk), overlay tetap hilang sendiri.
         guard.current = setTimeout(() => setFrom(null), 10000);
-      }, 150);
+      }, 450);
     };
 
     document.addEventListener("click", onClick, true);

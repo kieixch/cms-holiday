@@ -207,22 +207,14 @@ async function main() {
       html.includes(`value="${sample.slug}"`) ||
         html.includes(`>${escapeHtml(sample.slug)}<`),
     );
-
-    // Repeater harus mengirim jumlah baris, bukan hope-and-pray.
-    const count = html.match(/name="benefits\.__count" value="(\d+)"/);
     check(
-      "__count sesuai jumlah keunggulan",
-      count?.[1] === String(sample.benefits.length),
-      `dapat ${count?.[1] ?? "tidak ada"}, harap ${sample.benefits.length}`,
+      "durasi terisi di input",
+      html.includes(`value="${escapeHtml(sample.duration ?? "")}"`) ||
+        html.includes(`>${escapeHtml(sample.duration ?? "")}<`),
     );
 
-    for (const benefit of sample.benefits) {
-      check(
-        `keunggulan "${benefit.title}" ter-render`,
-        html.includes(escapeHtml(benefit.title)),
-        escapeHtml(benefit.title),
-      );
-    }
+    // Keunggulan tidak lagi dirender atau disunting di form kategori; baris
+    // lama sengaja dibiarkan utuh oleh action.
 
     // Kartu "pilihan tipe trip" di beranda tidak pernah muncul di halaman
     // kategori, jadi satu-satunya tempat menilainya adalah live view editor
@@ -248,7 +240,7 @@ async function main() {
     check("halaman ada", res.status === 200, `status ${res.status}`);
     const html = await res.text();
     check("tidak mengirim id (mode buat)", !html.includes(`name="id" value=`));
-    check("gridColumns default 3", html.includes('name="gridColumns"') && html.includes('value="3"'));
+    check("durasi default kosong", html.includes('name="duration"'));
     check("live view ada di halaman buat", html.includes("live-editor") && html.includes("live-preview"));
     check("shell preview kategori ter-render", html.includes("hb2d1n"));
   }
@@ -256,7 +248,6 @@ async function main() {
   console.log("\n5. Round-trip: record -> FormData -> parse -> validasi");
   {
     const record: Record<string, unknown> = { ...emptyCategory(), ...sample };
-    record.benefits = sample.benefits.map((b) => ({ ...b }));
 
     const parsed = parseFields(toFormData(record, sample.id), categoryFields);
     const result = validator.safeParse(parsed);
@@ -269,8 +260,9 @@ async function main() {
     if (result.success) {
       const data = result.data as Record<string, unknown>;
       eq("slug tidak berubah", data.slug, sample.slug);
-      eq("gridColumns utuh", data.gridColumns, sample.gridColumns);
-      eq("jumlah keunggulan utuh", (data.benefits as unknown[]).length, sample.benefits.length);
+      eq("durasi utuh", data.duration, sample.duration);
+      eq("gridColumns tidak ditulis form", "gridColumns" in data, false);
+      eq("benefits tidak ditulis form", "benefits" in data, false);
       check(
         "tidak ada NaN yang lolos",
         !JSON.stringify(data, (_k, v) => (typeof v === "number" && Number.isNaN(v) ? "NaN!" : v)).includes("NaN!"),
@@ -287,7 +279,6 @@ async function main() {
       slug: "uji-otomatis",
       heroBadges: [],
       heroDecos: [],
-      benefits: [{ icon: "x", title: "Uji", description: "d", order: 0 }],
     };
 
     const result = validator.safeParse(parseFields(toFormData(record), categoryFields));
@@ -295,65 +286,37 @@ async function main() {
     if (!result.success) console.log("    error:", JSON.stringify(errorMap(result.error)));
 
     if (result.success) {
-      const { benefits, ...scalars } = result.data as Record<string, unknown>;
-      const data = {
-        ...(scalars as Omit<Prisma.CategoryCreateInput, "benefits" | "packages">),
-        benefits: {
-          create: (benefits as Record<string, unknown>[]).map((b, i) => ({
-            icon: String(b.icon ?? ""),
-            title: String(b.title ?? ""),
-            description: String(b.description ?? ""),
-            order: typeof b.order === "number" && !Number.isNaN(b.order) ? b.order : i,
-            isHomepage: false,
-          })),
-        },
-      } satisfies Prisma.CategoryCreateInput;
-
+      const data = result.data as Omit<Prisma.CategoryCreateInput, "benefits" | "packages">;
       const { error } = await expectRollback((tx) => tx.category.create({ data }));
       check("create diterima Prisma", error === null, describeError(error));
     }
   }
 
-  console.log("\n7. Prisma menerima hasil parse (update, tulis ulang penuh)");
+  console.log("\n7. Prisma menerima hasil parse (update)");
   {
     const record: Record<string, unknown> = {
       ...emptyCategory(),
       ...sample,
-      // gridColumns dikosongkan supaya jalur `NaN` ikut teruji.
-      gridColumns: null,
-      benefits: sample.benefits.slice(0, 1).map((b) => ({ ...b, order: null })),
+      name: "",
     };
 
     const result = validator.safeParse(parseFields(toFormData(record, sample.id), categoryFields));
     check("nama wajib kosong ditolak", !result.success);
     if (!result.success) {
       const map = errorMap(result.error);
-      check("menyebut kolom gridColumns", "gridColumns" in map, JSON.stringify(Object.keys(map)));
+      check("menyebut kolom name", "name" in map, JSON.stringify(Object.keys(map)));
     }
 
-    // Sekarang versi valid dengan gridColumns terisi.
-    record.gridColumns = 2;
+    // Sekarang versi valid dengan nama terisi.
+    record.name = sample.name;
     const ok = validator.safeParse(parseFields(toFormData(record, sample.id), categoryFields));
     check("versi terisi lolos", ok.success);
 
     if (ok.success) {
-      const { benefits, ...scalars } = ok.data as Record<string, unknown>;
-      const data = {
-        ...(scalars as Omit<Prisma.CategoryCreateInput, "benefits" | "packages">),
-        slug: sample.slug,
-        benefits: {
-          deleteMany: {},
-          create: (benefits as Record<string, unknown>[]).map((b, i) => ({
-            icon: String(b.icon ?? ""),
-            title: String(b.title ?? ""),
-            description: String(b.description ?? ""),
-            order: typeof b.order === "number" && !Number.isNaN(b.order) ? b.order : i,
-            isHomepage: false,
-          })),
-        },
-      } satisfies Prisma.CategoryUpdateInput;
-
-      const { error } = await expectRollback((tx) => tx.category.update({ where: { id: sample.id }, data }));
+      const data = ok.data as Omit<Prisma.CategoryUpdateInput, "benefits" | "packages">;
+      const { error } = await expectRollback((tx) =>
+        tx.category.update({ where: { id: sample.id }, data }),
+      );
       check("update diterima Prisma", error === null, describeError(error));
     }
   }

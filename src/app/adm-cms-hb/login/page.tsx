@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { LogoSvg } from "@/components/site/logo";
+import { LogoImage } from "@/components/site/logo";
 import { redirectIfSignedIn } from "./actions";
 import { LoginForm } from "./login-form";
 
@@ -16,7 +16,7 @@ export default async function LoginPage() {
   return (
     <main className="login-page">
       <div className="login-brand" aria-label="Holiday Banyuwangi">
-        <LogoSvg tone="dark" />
+        <LogoImage />
       </div>
 
       <p className="login-title">Panel Admin</p>

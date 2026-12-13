@@ -30,6 +30,8 @@ const SETTINGS_KEYS = [
   "homeHeroSuffix",
   "homeHeroText",
   "homeHeroDecos",
+  "homeHeroNote",
+  "homeHeroSticker",
   "homeHeroImage",
   "homeHeroImageAlt",
   "homeHeroPrimaryLabel",
@@ -39,38 +41,60 @@ const SETTINGS_KEYS = [
   "waMessage",
   "homeHeroSecondaryLabel",
   "homeHeroSecondaryAnchor",
+  "homeExpTag",
+  "homeExpTitle",
+  "homeExpAccent",
+  "homeExpDesc",
+  "homeExpImage",
+  "homeExpImageAlt",
+  "homeExpPrimaryLabel",
+  "homeExpPrimaryAnchor",
+  "homeExpSecondaryLabel",
+  "homeExpSecondaryAnchor",
+  "homeExpEnabled",
+  "homeStatementText",
+  "homeStatementPhoto",
+  "homeStatementPhotoAlt",
+  "homeStatementEnabled",
+  "homeTickerText",
+  "homeTickerEnabled",
   "homeTypesAnchor",
   "homeTypesTag",
   "homeTypesTitle",
   "homeTypesAccent",
   "homeTypesSuffix",
   "homeTypesDesc",
+  "homeTypesSticker",
+  "homeTypesNote",
   "homeTypesEnabled",
-  "homePgAnchor",
-  "homePgTag",
-  "homePgTitle",
-  "homePgAccent",
-  "homePgSuffix",
-  "homePgDesc",
-  "homePgEnabled",
-  "homeFavTag",
-  "homeFavTitle",
-  "homeFavAccent",
-  "homeFavSuffix",
-  "homeFavDesc",
-  "homeFavEnabled",
-  "homeGridColumns",
+  "homeVibeTag",
+  "homeVibeTitle",
+  "homeVibeAccent",
+  "homeVibeDesc",
+  "homeVibeSticker",
+  "homeVibeEnabled",
+  "waNumber",
+  "waGreeting",
+  "waMessage",
   "homeBenefitsTag",
   "homeBenefitsTitle",
   "homeBenefitsAccent",
   "homeBenefitsSuffix",
   "homeBenefitsDesc",
   "homeBenefitsEnabled",
+  "homeWhyImage",
+  "homeWhyImageAlt",
+  "homeWhySticker",
+  "homeWhyOverline",
+  "homeWhyOverlayTitle",
+  "homeWhyOverlayText",
   "homeTestiTag",
   "homeTestiTitle",
   "homeTestiAccent",
   "homeTestiSuffix",
   "homeTestiDesc",
+  "homeTestiScore",
+  "homeTestiScoreNote",
   "homeTestiEnabled",
   "homeIgTag",
   "homeIgTitle",
@@ -78,14 +102,6 @@ const SETTINGS_KEYS = [
   "homeIgSuffix",
   "homeIgDesc",
   "homeIgEnabled",
-  "homeGalleryTag",
-  "homeGalleryTitle",
-  "homeGalleryAccent",
-  "homeGallerySuffix",
-  "homeGalleryDesc",
-  "homeGalleryAnchor",
-  "homeGalleryColumns",
-  "homeGalleryEnabled",
   "ctaTitle",
   "ctaText",
   "ctaLabel",
@@ -114,15 +130,17 @@ function orderOf(value: unknown, index: number): number {
 /**
  * Simpan seluruh isi halaman beranda.
  *
- * Statistik, keunggulan beranda, dan testimoni ditulis ulang penuh. Dua hal
- * yang perlu diperhatikan:
+ * Keunggulan beranda dan testimoni ditulis ulang penuh sesuai field yang ada
+ * di form. `HomeStat` dan `HomeGalleryImage` sengaja tidak disentuh: keduanya
+ * bukan bagian beranda V3, dan menulis ulang dari form yang tidak memuat
+ * field-nya akan menghapus data lama. Dua hal lain yang perlu diperhatikan:
  *
  *   - `Benefit` dipakai bersama kategori lewat flag `isHomepage`, jadi filter
  *     `deleteMany` dan `create` di sini hanya menyentuh baris beranda. Keunggulan
  *     tiap kategori tetap utuh.
  *   - Blok CTA disimpan ke `SiteSettings`, jadi ikut berubah di semua halaman
- *     paket. Kalau itu tidak diinginkan, pemisahnya harus per halaman — bukan
- *     disamarkan di editor ini.
+ *     kategori dan paket. Kalau itu tidak diinginkan, pemisahnya harus per
+ *     halaman �?" bukan disamarkan di editor ini.
  */
 export async function saveHomeAction(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();
@@ -140,12 +158,6 @@ export async function saveHomeAction(_prev: FormState, formData: FormData): Prom
   const settingsColumns: Record<string, unknown> = {};
   for (const key of SETTINGS_KEYS) settingsColumns[key] = data[key];
 
-  const stats = rows(data.stats).map((item, index) => ({
-    num: str(item.num),
-    label: str(item.label),
-    order: orderOf(item.order, index),
-  }));
-
   const benefits = rows(data.benefits).map((item, index) => ({
     icon: str(item.icon),
     title: str(item.title),
@@ -161,9 +173,12 @@ export async function saveHomeAction(_prev: FormState, formData: FormData): Prom
     order: orderOf(item.order, index),
   }));
 
-  const gallery = rows(data.gallery).map((item, index) => ({
-    url: str(item.url),
-    alt: str(item.alt),
+  const vibes = rows(data.vibes).map((item, index) => ({
+    icon: str(item.icon),
+    title: str(item.title),
+    subtitle: str(item.subtitle),
+    price: str(item.price),
+    href: str(item.href, "/open-trip-banyuwangi") || "/open-trip-banyuwangi",
     order: orderOf(item.order, index),
   }));
 
@@ -173,9 +188,6 @@ export async function saveHomeAction(_prev: FormState, formData: FormData): Prom
         where: { id: settings.id },
         data: settingsColumns as Prisma.SiteSettingsUpdateInput,
       });
-
-      await tx.homeStat.deleteMany();
-      if (stats.length > 0) await tx.homeStat.createMany({ data: stats });
 
       // Hanya baris beranda. `categoryId` sengaja dibiarkan null supaya
       // keunggulan ini tidak ikut terhapus saat kategorinya dihapus.
@@ -189,8 +201,8 @@ export async function saveHomeAction(_prev: FormState, formData: FormData): Prom
       await tx.testimonial.deleteMany();
       if (testimonials.length > 0) await tx.testimonial.createMany({ data: testimonials });
 
-      await tx.homeGalleryImage.deleteMany();
-      if (gallery.length > 0) await tx.homeGalleryImage.createMany({ data: gallery });
+      await tx.homeVibe.deleteMany();
+      if (vibes.length > 0) await tx.homeVibe.createMany({ data: vibes });
     });
   } catch (error) {
     return { message: `Gagal menyimpan: ${describe(error)}` };

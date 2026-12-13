@@ -55,6 +55,12 @@ function list(values: Values, key: string): string[] {
   return value.map((item) => String(item ?? "")).filter((item) => item !== "");
 }
 
+function lines(values: Values, key: string, fallback: string[]): string[] {
+  const value = values[key];
+  if (!Array.isArray(value)) return fallback;
+  return value.map((item) => String(item ?? ""));
+}
+
 function rows(values: Values, key: string): Values[] {
   const value = values[key];
   if (!Array.isArray(value)) return [];
@@ -100,6 +106,14 @@ export function categoryPreview(base: CategoryBodyData, values: Values): Categor
     listingAnchor: str(values, "listingAnchor", base.listingAnchor),
     listingNoteIcon: strOrNull(values, "listingNoteIcon"),
     listingNoteText: strOrNull(values, "listingNoteText"),
+    flagshipTag: str(values, "flagshipTag", base.flagshipTag),
+    flagshipFallbackLabel: str(values, "flagshipFallbackLabel", base.flagshipFallbackLabel),
+    stepsTag: str(values, "stepsTag", base.stepsTag),
+    stepsTitle: str(values, "stepsTitle", base.stepsTitle),
+    stepsAccent: str(values, "stepsAccent", base.stepsAccent),
+    stepsDescription: str(values, "stepsDescription", base.stepsDescription),
+    stepsTitleLines: lines(values, "stepsTitleLines", base.stepsTitleLines),
+    stepsTextLines: lines(values, "stepsTextLines", base.stepsTextLines),
     pgAnchor: str(values, "pgAnchor", base.pgAnchor),
     pgTag: str(values, "pgTag", base.pgTag),
     pgTitle: str(values, "pgTitle", base.pgTitle),
@@ -179,6 +193,7 @@ export function packagePreview(base: PackagePreviewData, values: Values): Packag
     ctaWaLink: str(values, "ctaWaLink", base.ctaWaLink),
     ctaBackground: strOrNull(values, "ctaBackground"),
 
+    jadwalEnabled: bool(values, "jadwalEnabled", base.jadwalEnabled),
     jadwalTag: str(values, "jadwalTag", base.jadwalTag),
     jadwalTitle: str(values, "jadwalTitle", base.jadwalTitle),
     jadwalAccent: str(values, "jadwalAccent", base.jadwalAccent),
@@ -228,7 +243,7 @@ export function packagePreview(base: PackagePreviewData, values: Values): Packag
 
     notes: rows(values, "notes").map((item, index) => ({
       id: `draft-${index}`,
-      icon: str(item, "icon", "ℹ️"),
+      icon: str(item, "icon", ""),
       text: str(item, "text", ""),
     })),
 
@@ -237,6 +252,17 @@ export function packagePreview(base: PackagePreviewData, values: Values): Packag
     pricingAccent: str(values, "pricingAccent", base.pricingAccent),
     pricingSuffix: str(values, "pricingSuffix", base.pricingSuffix),
     pricingDescription: str(values, "pricingDescription", base.pricingDescription),
+    pricingCalculatorLabel: str(
+      values,
+      "pricingCalculatorLabel",
+      base.pricingCalculatorLabel,
+    ),
+    pricingEstimatorTitle: str(values, "pricingEstimatorTitle", base.pricingEstimatorTitle),
+    pricingWaLabel: str(values, "pricingWaLabel", base.pricingWaLabel),
+    pricingWaNumber: str(values, "pricingWaNumber", base.pricingWaNumber),
+    pricingWaGreeting: str(values, "pricingWaGreeting", base.pricingWaGreeting),
+    pricingWaMessage: str(values, "pricingWaMessage", base.pricingWaMessage),
+    pricingWaLink: str(values, "pricingWaLink", base.pricingWaLink),
     pricing: pricingPreview(values),
 
     galleryTag: str(values, "galleryTag", base.galleryTag),
@@ -348,6 +374,20 @@ export function packageCardPreview(base: PackagePreviewData, values: Values) {
 /* ------------------------------------------------------------------ */
 
 export function homePreview(base: HomeBodyProps, values: Values): HomeBodyProps {
+  // Repeater yang belum punya nilai di form (mis. halaman dibuka sebelum
+  // `initial` menyertakannya) tetap memakai data server, bukan array kosong.
+  const rawVibes = values["vibes"];
+  const vibes = Array.isArray(rawVibes)
+    ? rows(values, "vibes").map((item, index) => ({
+        id: `draft-${index}`,
+        icon: str(item, "icon", ""),
+        title: str(item, "title", ""),
+        subtitle: str(item, "subtitle", ""),
+        price: str(item, "price", ""),
+        href: str(item, "href", "/open-trip-banyuwangi"),
+      }))
+    : base.vibes;
+
   return {
     settings: { ...base.settings },
     stats: rows(values, "stats").map((item) => ({
@@ -368,8 +408,8 @@ export function homePreview(base: HomeBodyProps, values: Values): HomeBodyProps 
     })),
     favorites: base.favorites,
     types: base.types,
-    // Feed Instagram tidak punya field di form; isinya selalu data tersimpan
-    // (atau kosong di preview beranda yang belum pernah terhubung Graph API).
+    vibes,
+    pages: base.pages,
     igPosts: base.igPosts,
     igHasMore: base.igHasMore,
     // Foto galeri pengunjung ikut draft form supaya penambahan/pengurangan
@@ -394,16 +434,35 @@ export function homeSettingsPreview(base: HomeBodyProps, values: Values): HomeBo
     "homeHeroAccent",
     "homeHeroSuffix",
     "homeHeroText",
+    "homeHeroNote",
+    "homeHeroSticker",
     "homeHeroPrimaryLabel",
     "homeHeroWaLink",
     "homeHeroSecondaryLabel",
     "homeHeroSecondaryAnchor",
+    "homeExpTag",
+    "homeExpTitle",
+    "homeExpAccent",
+    "homeExpDesc",
+    "homeExpPrimaryLabel",
+    "homeExpPrimaryAnchor",
+    "homeExpSecondaryLabel",
+    "homeExpSecondaryAnchor",
+    "homeStatementText",
+    "homeTickerText",
     "homeTypesAnchor",
     "homeTypesTag",
     "homeTypesTitle",
     "homeTypesAccent",
     "homeTypesSuffix",
     "homeTypesDesc",
+    "homeTypesSticker",
+    "homeTypesNote",
+    "homeVibeTag",
+    "homeVibeTitle",
+    "homeVibeAccent",
+    "homeVibeDesc",
+    "homeVibeSticker",
     "homePgAnchor",
     "homePgTag",
     "homePgTitle",
@@ -420,11 +479,17 @@ export function homeSettingsPreview(base: HomeBodyProps, values: Values): HomeBo
     "homeBenefitsAccent",
     "homeBenefitsSuffix",
     "homeBenefitsDesc",
+    "homeWhySticker",
+    "homeWhyOverline",
+    "homeWhyOverlayTitle",
+    "homeWhyOverlayText",
     "homeTestiTag",
     "homeTestiTitle",
     "homeTestiAccent",
     "homeTestiSuffix",
     "homeTestiDesc",
+    "homeTestiScore",
+    "homeTestiScoreNote",
     "homeIgTag",
     "homeIgTitle",
     "homeIgAccent",
@@ -452,12 +517,22 @@ export function homeSettingsPreview(base: HomeBodyProps, values: Values): HomeBo
   settings.homeHeroDecos = list(values, "homeHeroDecos");
   settings.homeHeroImage = strOrNull(values, "homeHeroImage");
   settings.homeHeroImageAlt = strOrNull(values, "homeHeroImageAlt");
+  settings.homeExpImage = strOrNull(values, "homeExpImage");
+  settings.homeExpImageAlt = strOrNull(values, "homeExpImageAlt");
+  settings.homeStatementPhoto = strOrNull(values, "homeStatementPhoto");
+  settings.homeStatementPhotoAlt = strOrNull(values, "homeStatementPhotoAlt");
+  settings.homeWhyImage = strOrNull(values, "homeWhyImage");
+  settings.homeWhyImageAlt = strOrNull(values, "homeWhyImageAlt");
   settings.homeGridColumns = num(values, "homeGridColumns", settings.homeGridColumns);
   settings.homeGalleryColumns = num(values, "homeGalleryColumns", settings.homeGalleryColumns);
   settings.ctaBackground = strOrNull(values, "ctaBackground");
 
   const toggleKeys = [
+    "homeExpEnabled",
+    "homeStatementEnabled",
+    "homeTickerEnabled",
     "homeTypesEnabled",
+    "homeVibeEnabled",
     "homePgEnabled",
     "homeFavEnabled",
     "homeBenefitsEnabled",

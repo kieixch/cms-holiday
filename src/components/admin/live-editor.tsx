@@ -11,6 +11,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 
 import { PublicShell } from "@/components/site/public-shell";
 import {
@@ -51,9 +52,9 @@ export type Action = (prevState: FormState, formData: FormData) => Promise<FormS
 /**
  * Batas zum pratinjau. `zoom` (bukan `transform: scale`) yang dipakai supaya
  * tata letak tetap dirender pada ukuran aslinya lalu diperkecil/diperbesar
- * secara visual — sama seperti perilaku zum peramban. Ini yang membuat seluruh
- * halaman (yang di mode desktop `min-width: 68rem`) bisa dilihat utuh tanpa
- * menggulir mendatar.
+ * secara visual - sama seperti perilaku zum peramban. Mode desktop memakai
+ * lebar viewport peramban, jadi Fit menampilkan halaman dengan lebar dan
+ * panjang yang sama seperti situs publik.
  */
 const PREVIEW_ZOOM_MIN = 0.25;
 const PREVIEW_ZOOM_MAX = 2;
@@ -140,6 +141,10 @@ export function LiveEditor({
   const panelRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const iframeCleanupRef = useRef<(() => void) | null>(null);
+  const focusSectionRef = useRef<(id: string) => void>(() => {});
+  const [iframeDoc, setIframeDoc] = useState<Document | null>(null);
 
   const errors = state?.errors ?? {};
 
@@ -153,6 +158,17 @@ export function LiveEditor({
   );
   const zoomReset = useCallback(() => setZoom(1), []);
 
+  const changeDevice = useCallback((next: "desktop" | "mobile") => {
+    setDevice(next);
+    if (next === "mobile") {
+      setZoom(1);
+      return;
+    }
+    iframeCleanupRef.current?.();
+    iframeCleanupRef.current = null;
+    setIframeDoc(null);
+  }, []);
+
   /**
    * "Fit": hitung ulang zum agar lebar halaman pas di kolom pratinjau.
    *
@@ -161,6 +177,10 @@ export function LiveEditor({
    * dukungan peramban terhadap `zoom`.
    */
   const zoomFit = useCallback(() => {
+    if (device === "mobile") {
+      setZoom(1);
+      return;
+    }
     const frame = frameRef.current;
     const surface = surfaceRef.current;
     if (!frame || !surface) return;
@@ -173,7 +193,18 @@ export function LiveEditor({
       frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     if (natural <= 0 || inner <= 0) return;
     setZoom(clampPreviewZoom(inner / natural));
-  }, []);
+  }, [device]);
+
+  /**
+   * Pratinjau desktop selebar halaman publik, jadi 100% pasti melebar keluar
+   * kolom kanan. Mulai dari Fit (dan kembali Fit saat beralih dari Ponsel)
+   * supaya admin langsung melihat seluruh lebar halaman seperti di web.
+   */
+  useEffect(() => {
+    if (device !== "desktop") return;
+    const frame = requestAnimationFrame(zoomFit);
+    return () => cancelAnimationFrame(frame);
+  }, [device, full, zoomFit]);
 
   /** Saat layar penuh: kunci gulir latar dan izinkan keluar dengan Escape. */
   useEffect(() => {
@@ -210,6 +241,87 @@ export function LiveEditor({
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, []);
+
+  useEffect(() => {
+    focusSectionRef.current = focusSection;
+  }, [focusSection]);
+
+  /**
+   * Ponsel dirender di iframe supaya `@media` dan satuan `vw` melihat lebar
+   * 390px, bukan lebar kolom admin. Dokumen iframe kosong, jadi stylesheet
+   * panel disalin ke `<head>`-nya sebelum isi dipindahkan lewat portal React.
+   * Klik jangkar diblokir di dokumen iframe karena event itu tidak melewati
+   * `onClickCapture` milik React di dokumen induk.
+   */
+  const syncIframe = useCallback(() => {
+    const iframe = iframeRef.current;
+    const doc = iframe?.contentDocument;
+    if (!doc?.head || !doc.body) return;
+
+    const base = doc.createElement("base");
+    base.href = document.baseURI;
+    const viewport = doc.createElement("meta");
+    viewport.name = "viewport";
+    viewport.content = "width=device-width, initial-scale=1";
+    doc.head.replaceChildren(base, viewport);
+
+    const sheets = Array.from(
+      document.querySelectorAll<HTMLLinkElement | HTMLStyleElement>(
+        'link[rel="stylesheet"], style',
+      ),
+    );
+    const loaded = sheets.map((sheet) => {
+      const clone = sheet.cloneNode(true) as HTMLLinkElement | HTMLStyleElement;
+      const ready =
+        clone.tagName === "LINK"
+          ? new Promise<void>((resolve) => {
+              const timer = window.setTimeout(resolve, 1500);
+              const done = () => {
+                window.clearTimeout(timer);
+                resolve();
+              };
+              clone.addEventListener("load", done, { once: true });
+              clone.addEventListener("error", done, { once: true });
+            })
+          : Promise.resolve();
+      doc.head.append(clone);
+      return ready;
+    });
+
+    doc.documentElement.lang = document.documentElement.lang || "id";
+    doc.documentElement.className = "live-preview__doc";
+    doc.body.className = "live-preview__frame-body";
+    doc.body.style.margin = "0";
+    doc.body.style.background = "#fff";
+
+    const onClick = (event: Event) => {
+      const target = event.target as Element | null;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest("a")) event.preventDefault();
+      const section = target.closest<HTMLElement>("[data-section]");
+      const id = section?.dataset.section;
+      if (id) focusSectionRef.current(id);
+    };
+    doc.addEventListener("click", onClick, true);
+    doc.addEventListener("auxclick", onClick, true);
+
+    iframeCleanupRef.current?.();
+    iframeCleanupRef.current = () => {
+      doc.removeEventListener("click", onClick, true);
+      doc.removeEventListener("auxclick", onClick, true);
+    };
+
+    void Promise.all(loaded).then(() => {
+      if (iframeRef.current?.contentDocument === doc) setIframeDoc(doc);
+    });
+  }, []);
+
+  useEffect(
+    () => () => {
+      iframeCleanupRef.current?.();
+    },
+    [],
+  );
 
   const wrap = useCallback<SectionWrap>(
     (section, node) => (
@@ -387,14 +499,14 @@ export function LiveEditor({
               <button
                 type="button"
                 className={device === "desktop" ? "is-active" : ""}
-                onClick={() => setDevice("desktop")}
+                onClick={() => changeDevice("desktop")}
               >
                 Desktop
               </button>
               <button
                 type="button"
                 className={device === "mobile" ? "is-active" : ""}
-                onClick={() => setDevice("mobile")}
+                onClick={() => changeDevice("mobile")}
               >
                 Ponsel
               </button>
@@ -410,15 +522,39 @@ export function LiveEditor({
           </div>
         </div>
         <div className={`live-preview__frame is-${device}`} ref={frameRef}>
-          <div
-            className="live-preview__surface"
-            ref={surfaceRef}
-            style={{ zoom }}
-            onClickCapture={blockNavigation}
-            onAuxClickCapture={blockNavigation}
-          >
-            {renderPreview(preview, values, wrap)}
-          </div>
+          {device === "mobile" ? (
+            <iframe
+              ref={iframeRef}
+              className="live-preview__iframe"
+              title="Pratinjau ponsel"
+              srcDoc="<!doctype html><html><head></head><body></body></html>"
+              onLoad={syncIframe}
+            />
+          ) : (
+            <div
+              className="live-preview__surface"
+              ref={surfaceRef}
+              style={{ zoom }}
+              onClickCapture={blockNavigation}
+              onAuxClickCapture={blockNavigation}
+            >
+              {renderPreview(preview, values, wrap)}
+            </div>
+          )}
+          {device === "mobile" && iframeDoc
+            ? createPortal(
+                <div
+                  className="live-preview__surface"
+                  ref={surfaceRef}
+                  style={{ zoom }}
+                  onClickCapture={blockNavigation}
+                  onAuxClickCapture={blockNavigation}
+                >
+                  {renderPreview(preview, values, wrap)}
+                </div>,
+                iframeDoc.body,
+              )
+            : null}
         </div>
       </div>
     </form>
@@ -568,6 +704,13 @@ function renderPreview(preview: PreviewSpec, values: FormValues, wrap: SectionWr
       waNumber={shell.waNumber}
       waMessage={waMessage}
       waGreeting={shell.waGreeting}
+      stickyWaLabel={shell.stickyWaLabel}
+      stickyWaLink={shell.stickyWaLink}
+      headerWaLabel={shell.headerWaLabel}
+      headerWaNumber={shell.headerWaNumber}
+      headerWaGreeting={shell.headerWaGreeting}
+      headerWaMessage={shell.headerWaMessage}
+      headerWaLink={shell.headerWaLink}
       nav={shell.nav}
       footer={shell.footer}
     >

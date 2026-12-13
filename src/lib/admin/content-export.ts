@@ -18,6 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { prisma } from "@/lib/db";
+import { scheduleDateLabel } from "@/lib/schedule-date";
 import type {
   Benefit,
   CategoryKey,
@@ -283,6 +284,15 @@ export async function buildContentFile(): Promise<ContentFile> {
       ? { stickyWaLabel: settingsRow.stickyWaLabel }
       : {}),
     ...(settingsRow.stickyWaLink ? { stickyWaLink: settingsRow.stickyWaLink } : {}),
+    ...(settingsRow.headerWaLabel && settingsRow.headerWaLabel !== "TANYA WHATSAPP"
+      ? { headerWaLabel: settingsRow.headerWaLabel }
+      : {}),
+    ...(settingsRow.headerWaNumber ? { headerWaNumber: settingsRow.headerWaNumber } : {}),
+    ...(settingsRow.headerWaGreeting
+      ? { headerWaGreeting: settingsRow.headerWaGreeting }
+      : {}),
+    ...(settingsRow.headerWaMessage ? { headerWaMessage: settingsRow.headerWaMessage } : {}),
+    ...(settingsRow.headerWaLink ? { headerWaLink: settingsRow.headerWaLink } : {}),
     email: settingsRow.email,
     instagram: settingsRow.instagram,
     tiktok: settingsRow.tiktok,
@@ -443,6 +453,28 @@ export async function buildContentFile(): Promise<ContentFile> {
           ? { icon: row.listingNoteIcon ?? "", text: row.listingNoteText ?? "" }
           : null,
       benefits,
+      flagship: {
+        tag: row.flagshipTag,
+        fallbackLabel: row.flagshipFallbackLabel,
+      },
+      steps: {
+        tag: row.stepsTag,
+        title: row.stepsTitle,
+        accent: row.stepsAccent,
+        description: row.stepsDescription,
+        items: Array.from(
+          {
+            length: Math.max(
+              row.stepsTitleLines.length,
+              row.stepsTextLines.length,
+            ),
+          },
+          (_, index) => ({
+            title: row.stepsTitleLines[index] ?? "",
+            text: row.stepsTextLines[index] ?? "",
+          }),
+        ),
+      },
       ...(pagesHead ? { pages: pagesHead } : {}),
       ...(whatsapp ? { whatsapp } : {}),
     };
@@ -505,6 +537,32 @@ export async function buildContentFile(): Promise<ContentFile> {
       gridColumns: prev?.pricing?.gridColumns ?? 3,
     });
 
+    const pricingCalculator: NonNullable<PackageOut["pricingCalculator"]> | null =
+      row.pricing &&
+      (row.pricingCalculatorLabel ||
+        (row.pricingEstimatorTitle && row.pricingEstimatorTitle !== "ESTIMASI.") ||
+        (row.pricingWaLabel && row.pricingWaLabel !== "BOOKING VIA WA") ||
+        row.pricingWaNumber ||
+        row.pricingWaGreeting ||
+        row.pricingWaMessage ||
+        row.pricingWaLink)
+        ? {
+            ...(row.pricingCalculatorLabel
+              ? { simulationLabel: row.pricingCalculatorLabel }
+              : {}),
+            ...(row.pricingEstimatorTitle && row.pricingEstimatorTitle !== "ESTIMASI."
+              ? { estimatorTitle: row.pricingEstimatorTitle }
+              : {}),
+            ...(row.pricingWaLabel && row.pricingWaLabel !== "BOOKING VIA WA"
+              ? { waLabel: row.pricingWaLabel }
+              : {}),
+            ...(row.pricingWaNumber ? { waNumber: row.pricingWaNumber } : {}),
+            ...(row.pricingWaGreeting ? { waGreeting: row.pricingWaGreeting } : {}),
+            ...(row.pricingWaMessage ? { waMessage: row.pricingWaMessage } : {}),
+            ...(row.pricingWaLink ? { waLink: row.pricingWaLink } : {}),
+          }
+        : null;
+
     const gallery: Sections["gallery"] = {
       tag: row.galleryTag,
       title: row.galleryTitle,
@@ -562,6 +620,7 @@ export async function buildContentFile(): Promise<ContentFile> {
       schedule:
         row.schedule.length > 0
           ? {
+              enabled: row.jadwalEnabled,
               tag: row.jadwalTag,
               title: row.jadwalTitle,
               accent: row.jadwalAccent,
@@ -569,9 +628,9 @@ export async function buildContentFile(): Promise<ContentFile> {
               description: row.jadwalDescription,
               anchor: row.jadwalAnchor,
               items: row.schedule.map((s) => ({
-                day: s.day,
-                month: s.month,
-                year: s.year,
+                day: scheduleDateLabel(s),
+                month: "",
+                year: "",
                 description: s.description,
               })),
             }
@@ -593,6 +652,7 @@ export async function buildContentFile(): Promise<ContentFile> {
       },
       facilities,
       pricing,
+      ...(pricingCalculator ? { pricingCalculator } : {}),
       gallery,
       waMessage: row.waMessage,
       ...(row.waNumber || row.waGreeting || row.ctaWaNumber || row.ctaWaGreeting

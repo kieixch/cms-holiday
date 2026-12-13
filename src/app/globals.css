@@ -17,6 +17,8 @@
 /* Palet dominasi hijau (override di atas legacy.css, yang tidak boleh diedit
    manual). Dipakai sebagai satu-satunya sumber perawatan warna di masa depan. */
 @import "../styles/green-palette.css";
+@import "../styles/v3.css";
+@import "../styles/v3-pages.css";
 
 /* Gambar opsional pada kartu tipe trip di beranda.
    Hanya dirender kalau `Category.cardImage` diisi, jadi halaman yang tidak

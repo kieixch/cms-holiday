@@ -1,17 +1,41 @@
 import type { ReactNode } from "react";
 
 import { PublicShell } from "./public-shell";
-import { Hero, SectionHead, resolveSecondaryAnchor } from "./hero";
-import { PackageCard, type CardContext, type PackageCardData } from "./package-card";
-import { BenefitGrid, TestimonialGrid, TypeCardGrid, type BenefitData, type TestimonialData, type TypeCardData } from "./home-blocks";
-import { InstagramFeed } from "./instagram-feed";
+import { type CardContext, type PackageCardData } from "./package-card";
+import { TypeCardGrid, type BenefitData, type TestimonialData, type TypeCardData } from "./home-blocks";
+import {
+  ExperienceSection,
+  FinalHomeHero,
+  FinalTestimonialGrid,
+  FinalTestimonialHead,
+  HomeTicker,
+  SectionShell,
+  StatementSection,
+  V3SectionHead,
+  VibeGrid,
+  WhySection,
+  type HomeVibeData,
+} from "./home-v3";
 import { InstagramGlyph } from "./instagram-glyph";
+import { V3Reels } from "./v3-reels";
+import { type PageCardData } from "./page-cards";
+import { CtaBanner } from "./cta-banner";
+import { composeWaMessage, safeHref, waButtonHref } from "@/lib/wa";
+import type { FacilityGroupData, ItineraryDayData, ScheduleItemData } from "./package-sections";
+import type { GalleryImageData, PricingData } from "./pricing-gallery";
 import type { InstagramPostData } from "@/lib/instagram-feed";
-import { PageCardGrid, type PageCardData } from "./page-cards";
-import { NoteBox, CtaBanner } from "./cta-banner";
-import { composeWaMessage, safeHref } from "@/lib/wa";
-import { FacilitiesGrid, ItineraryGrid, ScheduleGrid, type FacilityGroupData, type ItineraryDayData, type ScheduleItemData } from "./package-sections";
-import { GalleryGrid, Pricing, type GalleryImageData, type PricingData } from "./pricing-gallery";
+import {
+  V3BookingSteps,
+  V3DetailCalculator,
+  V3DetailFacilities,
+  V3DetailGallery,
+  V3DetailItinerary,
+  V3DetailSchedule,
+  V3Flagship,
+  V3ListingSection,
+  V3PageHero,
+  V3TripNotes,
+} from "./page-v3";
 
 /**
  * Tampilan halaman publik yang dipakai dua tempat: route publik dan live
@@ -70,6 +94,10 @@ export type HomeSettings = {
   homeHeroSuffix: string;
   homeHeroText: string;
   homeHeroDecos: string[];
+  /** Catatan kecil di samping badge hero V3. */
+  homeHeroNote: string;
+  /** Stiker rating di kanan atas hero V3. */
+  homeHeroSticker: string;
   /** Foto latar hero beranda. Kosong = foto paket favorit pertama. */
   homeHeroImage: string | null;
   homeHeroImageAlt: string | null;
@@ -78,14 +106,39 @@ export type HomeSettings = {
   homeHeroWaLink: string;
   homeHeroSecondaryLabel: string;
   homeHeroSecondaryAnchor: string;
+  homeExpTag: string;
+  homeExpTitle: string;
+  homeExpAccent: string;
+  homeExpDesc: string;
+  homeExpImage: string | null;
+  homeExpImageAlt: string | null;
+  homeExpPrimaryLabel: string;
+  homeExpPrimaryAnchor: string;
+  homeExpSecondaryLabel: string;
+  homeExpSecondaryAnchor: string;
+  homeExpEnabled: boolean;
+  homeStatementText: string;
+  homeStatementPhoto: string | null;
+  homeStatementPhotoAlt: string | null;
+  homeStatementEnabled: boolean;
+  homeTickerText: string;
+  homeTickerEnabled: boolean;
   homeTypesAnchor: string;
   homeTypesTag: string;
   homeTypesTitle: string;
   homeTypesAccent: string;
   homeTypesSuffix: string;
   homeTypesDesc: string;
+  homeTypesSticker: string;
+  homeTypesNote: string;
   /** Tampilkan seksi pilihan tipe trip. Hero & CTA selalu tampil. */
   homeTypesEnabled: boolean;
+  homeVibeTag: string;
+  homeVibeTitle: string;
+  homeVibeAccent: string;
+  homeVibeDesc: string;
+  homeVibeSticker: string;
+  homeVibeEnabled: boolean;
   homeFavTag: string;
   homeFavTitle: string;
   homeFavAccent: string;
@@ -108,6 +161,12 @@ export type HomeSettings = {
   homeBenefitsAccent: string;
   homeBenefitsSuffix: string;
   homeBenefitsDesc: string;
+  homeWhyImage: string | null;
+  homeWhyImageAlt: string | null;
+  homeWhySticker: string;
+  homeWhyOverline: string;
+  homeWhyOverlayTitle: string;
+  homeWhyOverlayText: string;
   /** Tampilkan seksi keunggulan. */
   homeBenefitsEnabled: boolean;
   homeTestiTag: string;
@@ -115,6 +174,8 @@ export type HomeSettings = {
   homeTestiAccent: string;
   homeTestiSuffix: string;
   homeTestiDesc: string;
+  homeTestiScore: string;
+  homeTestiScoreNote: string;
   /** Tampilkan seksi testimoni. */
   homeTestiEnabled: boolean;
   /** Tag seksi feed Instagram. */
@@ -162,14 +223,7 @@ export type HomeBodyProps = {
   testimonials: TestimonialData[];
   favorites: PackageCardData[];
   types: HomeTypeCardData[];
-  /**
-   * Batch pertama feed Instagram (8 postingan terbaru) untuk seksi di bawah
-   * testimoni. Kosong kalau `IG_USER_ID`/`IG_ACCESS_TOKEN` belum disetel —
-   * seksi tetap tampil (kepala + baris brand), hanya grid-nya yang absen.
-   */
-  igPosts: InstagramPostData[];
-  /** Masih ada postingan setelah batch pertama? Menggerakkan tombol load-more. */
-  igHasMore: boolean;
+  vibes: HomeVibeData[];
   /**
    * Kartu halaman HTML mandiri yang dipilih admin tampil di beranda
    * (`/adm-cms-hb/halaman`). Opsional; kosong = seksi kartu tidak dirender.
@@ -180,217 +234,230 @@ export type HomeBodyProps = {
    * mengikuti `homeGalleryEnabled`; grid-nya kosong sampai foto ditambahkan.
    */
   gallery?: GalleryImageData[];
+  /** Batch pertama feed Instagram asli untuk seksi "Feed Banyuwangi". */
+  igPosts?: InstagramPostData[];
+  /** Masih ada postingan setelah batch pertama? */
+  igHasMore?: boolean;
   wrap?: SectionWrap;
 };
 
 /** Isi halaman beranda, tanpa header/footer. */
 export function HomeBody({
   settings,
-  stats,
   benefits,
   testimonials,
   favorites,
   types,
-  igPosts,
-  igHasMore,
-  pages = [],
-  gallery = [],
+  vibes,
+  igPosts = [],
+  igHasMore = false,
   wrap = identityWrap,
 }: HomeBodyProps) {
-  const gridCols = Math.max(1, Math.min(4, settings.homeGridColumns || 3));
+  const heroMedia = settings.homeHeroImage
+    ? { src: settings.homeHeroImage, alt: settings.homeHeroImageAlt ?? "" }
+    : favorites[0]?.cardImage
+      ? { src: favorites[0].cardImage, alt: favorites[0].cardImageAlt ?? "" }
+      : undefined;
+  const experienceSlides = [
+    {
+      src: settings.homeExpImage || "/v3/design/experience.webp",
+      alt: settings.homeExpImageAlt || "Trip experience Holiday Banyuwangi",
+    },
+    {
+      src: "/v3/gallery-4.webp",
+      alt: "Sunset trip bareng squad",
+    },
+    {
+      src: "/v3/ijen.webp",
+      alt: "Kawah Ijen Holiday Banyuwangi",
+    },
+  ];
+  const statementMedia = settings.homeStatementPhoto
+    ? { src: settings.homeStatementPhoto, alt: settings.homeStatementPhotoAlt ?? "" }
+    : favorites[2]?.cardImage
+      ? { src: favorites[2].cardImage, alt: favorites[2].cardImageAlt ?? "" }
+      : favorites[0]?.cardImage
+        ? { src: favorites[0].cardImage, alt: favorites[0].cardImageAlt ?? "" }
+        : undefined;
+  const whyMedia = settings.homeWhyImage
+    ? { src: settings.homeWhyImage, alt: settings.homeWhyImageAlt ?? "" }
+    : favorites[3]?.cardImage
+      ? { src: favorites[3].cardImage, alt: favorites[3].cardImageAlt ?? "" }
+      : favorites[0]?.cardImage
+        ? { src: favorites[0].cardImage, alt: favorites[0].cardImageAlt ?? "" }
+        : undefined;
 
   return (
     <>
       {wrap(
         "hero",
-        <Hero
+        <FinalHomeHero
           badges={settings.homeHeroBadges}
           title={settings.homeHeroTitle}
           accent={settings.homeHeroAccent}
-          suffix={settings.homeHeroSuffix}
+          note={settings.homeHeroNote}
+          sticker={settings.homeHeroSticker}
           description={settings.homeHeroText}
-          decos={settings.homeHeroDecos}
           primaryLabel={settings.homeHeroPrimaryLabel}
+          primaryHref={waButtonHref(
+            settings.homeHeroWaLink,
+            settings.waNumber,
+            composeWaMessage(settings.waGreeting, settings.waMessage),
+          )}
           secondaryLabel={settings.homeHeroSecondaryLabel}
-          secondaryAnchor={safeHref(settings.homeHeroSecondaryAnchor)}
-          waNumber={settings.waNumber}
-          waMessage={composeWaMessage(settings.waGreeting, settings.waMessage)}
-          primaryLink={settings.homeHeroWaLink}
-          stats={stats}
-          media={
-            settings.homeHeroImage
-              ? {
-                  src: settings.homeHeroImage,
-                  alt: settings.homeHeroImageAlt ?? "",
-                }
-              : favorites[0]?.cardImage
-                ? { src: favorites[0].cardImage, alt: favorites[0].cardImageAlt ?? "" }
-                : undefined
-          }
+          secondaryAnchor={settings.homeHeroSecondaryAnchor}
+          media={heroMedia}
         />,
       )}
+
+      {settings.homeExpEnabled
+        ? wrap(
+            "experience",
+            <ExperienceSection
+              tag={settings.homeExpTag}
+              title={settings.homeExpTitle}
+              accent={settings.homeExpAccent}
+              description={settings.homeExpDesc}
+              primaryLabel={settings.homeExpPrimaryLabel}
+              primaryHref={
+                settings.homeExpPrimaryAnchor
+                  ? safeHref(settings.homeExpPrimaryAnchor)
+                  : waButtonHref(
+                      null,
+                      settings.waNumber,
+                      composeWaMessage(settings.waGreeting, settings.waMessage),
+                    )
+              }
+              secondaryLabel={settings.homeExpSecondaryLabel}
+              secondaryAnchor={settings.homeExpSecondaryAnchor}
+              slides={experienceSlides}
+            />,
+          )
+        : null}
+
+      {settings.homeStatementEnabled
+        ? wrap(
+            "statement",
+            <StatementSection text={settings.homeStatementText} media={statementMedia} />,
+          )
+        : null}
+
+      {settings.homeTickerEnabled
+        ? wrap("ticker", <HomeTicker text={settings.homeTickerText} />)
+        : null}
 
       {settings.homeTypesEnabled
         ? wrap(
             "types",
-            <section data-reveal className="section container" id={settings.homeTypesAnchor}>
-              <SectionHead
+            <SectionShell className="container v3-types" id={settings.homeTypesAnchor}>
+              <V3SectionHead
                 tag={settings.homeTypesTag}
                 title={settings.homeTypesTitle}
                 accent={settings.homeTypesAccent}
                 suffix={settings.homeTypesSuffix}
                 desc={settings.homeTypesDesc}
+                sticker={settings.homeTypesSticker}
               />
               <TypeCardGrid items={types} />
-            </section>,
+              {settings.homeTypesNote ? (
+                <p className="v3-types__note">{settings.homeTypesNote}</p>
+              ) : null}
+            </SectionShell>,
           )
         : null}
 
-      {/*
-        Kartu halaman HTML mandiri: tepat di bawah seksi types. Kepala
-        seksi-nya (`homePg*`) disunting di editor Beranda; kartunya sendiri
-        dari `/adm-cms-hb/halaman`. Section dibungkus `wrap` supaya kliknya di live
-        preview melompat ke field `homePg*`.
-      */}
-      {pages.length > 0 && settings.homePgEnabled
+      {settings.homeVibeEnabled
         ? wrap(
-            "pages",
-            <section
-              data-reveal
-              className="section container hbgl-band"
-              id={settings.homePgAnchor || "halaman"}
-            >
-              <span className="hbgl-band__wave hbgl-band__wave--bottom" aria-hidden="true">
-                <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
-                  <path d="M0,0 H1440 V48 Q1260,4 1080,48 Q900,92 720,48 Q540,4 360,48 Q180,92 0,48 Z" />
-                </svg>
-              </span>
-              <SectionHead
-                tag={settings.homePgTag}
-                title={settings.homePgTitle}
-                accent={settings.homePgAccent}
-                suffix={settings.homePgSuffix}
-                desc={settings.homePgDesc}
+            "vibe",
+            <SectionShell className="container v3-vibe-section">
+              <V3SectionHead
+                tag={settings.homeVibeTag}
+                title={settings.homeVibeTitle}
+                accent={settings.homeVibeAccent}
+                desc={settings.homeVibeDesc}
+                sticker={settings.homeVibeSticker}
               />
-              <PageCardGrid pages={pages} />
-            </section>,
-          )
-        : null}
-
-      {settings.homeFavEnabled
-        ? wrap(
-            "favorites",
-            <section data-reveal className="section container">
-              <SectionHead
-                tag={settings.homeFavTag}
-                title={settings.homeFavTitle}
-                accent={settings.homeFavAccent}
-                suffix={settings.homeFavSuffix}
-                desc={settings.homeFavDesc}
-              />
-              <div className={`package-grid cols-${gridCols}`}>
-                {favorites.map((p) => (
-                  <PackageCard key={p.slug} pkg={p} waNumber={settings.waNumber} context="home" />
-                ))}
-              </div>
-            </section>,
+              <VibeGrid items={vibes} />
+            </SectionShell>,
           )
         : null}
 
       {settings.homeBenefitsEnabled
         ? wrap(
             "benefits",
-            <section data-reveal className="section container">
-              <SectionHead
-                tag={settings.homeBenefitsTag}
-                title={settings.homeBenefitsTitle}
-                accent={settings.homeBenefitsAccent}
-                suffix={settings.homeBenefitsSuffix}
-                desc={settings.homeBenefitsDesc}
-              />
-              <BenefitGrid items={benefits} />
-            </section>,
+            <WhySection
+              tag={settings.homeBenefitsTag}
+              title={settings.homeBenefitsTitle}
+              accent={settings.homeBenefitsAccent}
+              description={settings.homeBenefitsDesc}
+              media={whyMedia}
+              sticker={settings.homeWhySticker}
+              overline={settings.homeWhyOverline}
+              overlayTitle={settings.homeWhyOverlayTitle}
+              overlayText={settings.homeWhyOverlayText}
+              benefits={benefits}
+            />,
           )
         : null}
 
       {settings.homeTestiEnabled
         ? wrap(
             "testimonials",
-            <section data-reveal className="section container">
-              <SectionHead
+            <SectionShell className="v3-testimonials">
+              <FinalTestimonialHead
                 tag={settings.homeTestiTag}
                 title={settings.homeTestiTitle}
                 accent={settings.homeTestiAccent}
-                suffix={settings.homeTestiSuffix}
-                desc={settings.homeTestiDesc}
+                description={settings.homeTestiDesc}
+                score={settings.homeTestiScore}
+                note={settings.homeTestiScoreNote}
               />
-              <TestimonialGrid items={testimonials} />
-            </section>,
+              <div className="container">
+                <FinalTestimonialGrid items={testimonials} />
+              </div>
+            </SectionShell>,
           )
         : null}
 
       {settings.homeIgEnabled
         ? wrap(
             "instagram",
-            <section data-reveal className="section container" id="instagram">
-              <SectionHead
-                tag={settings.homeIgTag}
-                title={settings.homeIgTitle}
-                accent={settings.homeIgAccent}
-                suffix={settings.homeIgSuffix}
+            <SectionShell className="container v3-ig" id="instagram">
+              <header className="v3-head v3-ig__head">
+                <div className="v3-head__copy">
+                  {settings.homeIgTag ? (
+                    <p className="v3-eyebrow">{settings.homeIgTag}</p>
+                  ) : null}
+                  <h2 className="v3-head__title">
+                    {settings.homeIgTitle ? <span>{settings.homeIgTitle}</span> : null}
+                    {settings.homeIgAccent ? (
+                      <span className="v3-head__accent">{settings.homeIgAccent}</span>
+                    ) : null}
+                    {settings.homeIgSuffix ? <span>{settings.homeIgSuffix}</span> : null}
+                  </h2>
+                </div>
+                <div className="v3-ig__aside">
+                  {settings.homeIgDesc ? (
+                    <p className="v3-head__desc">{settings.homeIgDesc}</p>
+                  ) : null}
+                  <a
+                    className="v3-ig__handle"
+                    href={safeHref(settings.instagram)}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <InstagramGlyph size={15} />
+                    <span>@HOLIDAY.BANYUWANGI</span>
+                  </a>
+                </div>
+              </header>
+              <V3Reels
+                href={settings.instagram}
+                initialPosts={igPosts}
+                initialHasMore={igHasMore}
+                tag="TAG @HOLIDAY.BANYUWANGI DI FOTO LIBURANMU / KIRIM DM BUAT JADWAL"
               />
-              {/*
-                Baris brand: satu tautan yang memuat logo + deskripsi. Mengarahkan
-                keduanya ke profil Instagram, dan hover di mana pun pada baris
-                menyalakan efek yang sama untuk logo maupun deskripsi (lihat CSS
-                `hbgl-ig-brand`) — persis permintaan "hover deskripsi ikut
-                meng-hover logo dan berubah jadi tombol".
-              */}
-              <a
-                className="hbgl-ig-brand"
-                href={safeHref(settings.instagram)}
-                target="_blank"
-                rel="noopener"
-              >
-                <span className="hbgl-ig-brand__logo">
-                  {/* Mark logo Holiday (bagian kotak LogoSvg) supaya pas di lingkaran. */}
-                  <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                    <rect x="0" y="0" width="120" height="120" rx="26" fill="#DDE8E1" />
-                    <circle cx="60" cy="48" r="24" fill="#245447" />
-                    <circle cx="42" cy="64" r="18" fill="#245447" />
-                    <circle cx="78" cy="64" r="18" fill="#245447" />
-                    <circle cx="50" cy="40" r="12" fill="#3F705D" opacity="0.5" />
-                    <rect x="56" y="80" width="8" height="24" rx="4" fill="#7B4A2D" />
-                    <ellipse cx="60" cy="103" rx="16" ry="5" fill="#6B3A1F" opacity="0.2" />
-                  </svg>
-                  <span className="hbgl-ig-brand__icon">
-                    <InstagramGlyph size={22} />
-                  </span>
-                </span>
-                <span className="hbgl-ig-brand__desc">{settings.homeIgDesc}</span>
-              </a>
-              <InstagramFeed initialPosts={igPosts} initialHasMore={igHasMore} />
-            </section>,
-          )
-        : null}
-
-      {settings.homeGalleryEnabled
-        ? wrap(
-            "gallery",
-            <section
-              data-reveal
-              className="section container"
-              id={settings.homeGalleryAnchor || "galeri"}
-            >
-              <SectionHead
-                tag={settings.homeGalleryTag}
-                title={settings.homeGalleryTitle}
-                accent={settings.homeGalleryAccent}
-                suffix={settings.homeGallerySuffix}
-                desc={settings.homeGalleryDesc}
-              />
-              <GalleryGrid images={gallery} columns={settings.homeGalleryColumns} />
-            </section>,
+            </SectionShell>,
           )
         : null}
 
@@ -417,8 +484,49 @@ export function HomeBody({
 /* Kategori / listing                                                  */
 /* ------------------------------------------------------------------ */
 
+function cleanLabel(value: string | null | undefined) {
+  return (value ?? "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function priceFromPricing(pricing: PricingData | null) {
+  if (!pricing) return "";
+  const values = [
+    ...pricing.rows.flatMap((row) => row.values.map((value) => value.value)),
+    ...pricing.items.map((item) => item.value),
+  ];
+  const amounts = values
+    .map((value) => Number((value ?? "").replace(/[^\d]/g, "")))
+    .filter((amount) => Number.isFinite(amount) && amount > 0);
+  if (amounts.length === 0) return "";
+  return `Rp${Math.min(...amounts).toLocaleString("id-ID")}`;
+}
+
+function lowestPrice(packages: PackageCardData[]) {
+  const amounts = packages
+    .flatMap((pkg) => pkg.cardPrices.map((price) => Number(price.value.replace(/[^\d]/g, ""))))
+    .filter((amount) => Number.isFinite(amount) && amount > 0);
+  if (amounts.length === 0) return "";
+  return `Rp${Math.min(...amounts).toLocaleString("id-ID")}`;
+}
+
+function countSpots(pkg: PackageBodyData) {
+  const parts = new Set<string>();
+  for (const day of pkg.itinerary) {
+    for (const part of day.title.split(/[\/,&+]/)) {
+      const label = cleanLabel(part);
+      if (label.length > 2) parts.add(label.toLowerCase());
+    }
+  }
+  return String(parts.size || Math.max(1, pkg.itinerary.length));
+}
+
 export type CategoryBodyData = {
   slug: string;
+  name: string;
+  navLabel: string;
   kind: string;
   gridColumns: number;
   heroBadges: string[];
@@ -461,6 +569,14 @@ export type CategoryBodyData = {
   listingAnchor: string;
   listingNoteIcon: string | null;
   listingNoteText: string | null;
+  flagshipTag: string;
+  flagshipFallbackLabel: string;
+  stepsTag: string;
+  stepsTitle: string;
+  stepsAccent: string;
+  stepsDescription: string;
+  stepsTitleLines: string[];
+  stepsTextLines: string[];
   pgAnchor: string;
   pgTag: string;
   pgTitle: string;
@@ -501,151 +617,132 @@ export function CategoryBody({
   waMessage,
   waGreeting = "",
   ctaBackground,
-  pages = [],
   wrap = identityWrap,
 }: CategoryBodyProps) {
   const isOpenTrip = category.kind === "OPEN_TRIP";
-  const cols = Math.max(1, Math.min(4, category.gridColumns || 3));
-  // Nomor/sapaan/pesan: isian kategori menimpa pengaturan global. Pesan CTA
-  // banner lama tetap dipakai sebagai fallback supaya halaman lama tidak
-  // berubah sebelum admin mengisi kolom WhatsApp kategori yang baru.
   const waTo = category.waNumber || waNumber;
   const waGreetingFinal = category.waGreeting || waGreeting;
   const heroWa = composeWaMessage(
     waGreetingFinal,
     category.waMessage || category.ctaMessage || waMessage,
   );
-  // Banner CTA punya nomor & sapaan sendiri; kosong = ikut tombol hero.
   const ctaWaTo = category.ctaWaNumber || waTo;
   const ctaWa = composeWaMessage(
     category.ctaWaGreeting || waGreetingFinal,
     category.ctaMessage || category.waMessage || waMessage,
   );
   const listingAnchor = category.listingAnchor || "paket";
-  const secondaryAnchor = resolveSecondaryAnchor(
-    category.ctaSecondaryLabel,
-    {
-      listing: listingAnchor,
-      ...(category.benefits.length > 0 ? { benefits: "keunggulan" } : {}),
-    },
-    category.ctaSecondaryAnchor,
-    "listing",
-  );
+  const secondaryAnchor = category.ctaSecondaryAnchor || listingAnchor;
+  const heroHref = waButtonHref(category.heroWaLink, waTo, heroWa);
+  const heroMedia = category.heroImage
+    ? { src: category.heroImage, alt: category.heroImageAlt ?? "" }
+    : category.packages[0]?.cardImage
+      ? {
+          src: category.packages[0].cardImage,
+          alt: category.packages[0].cardImageAlt ?? "",
+        }
+      : undefined;
+  const ctaMedia = category.ctaBackground ?? ctaBackground ?? heroMedia?.src;
+  const minPrice = lowestPrice(category.packages);
+  const flagship =
+    category.packages.find((pkg) => pkg.isFeatured) ?? category.packages[0];
+  const gridPackages =
+    isOpenTrip && flagship
+      ? category.packages.filter((pkg) => pkg.slug !== flagship.slug)
+      : category.packages;
+  const ctaTitle = cleanLabel(category.ctaTitle) || "SIAP JALAN?";
+  const ctaText =
+    cleanLabel(category.ctaText) ||
+    "Chat kami untuk cek jadwal, kuota, dan rute yang paling pas untuk kamu.";
+  const ctaLabel = cleanLabel(category.ctaLabel) || "CHAT WHATSAPP";
+  const bookingSteps = category.stepsTitleLines
+    .map((title, index) => ({
+      title: cleanLabel(title),
+      text: cleanLabel(category.stepsTextLines[index] ?? ""),
+    }))
+    .filter((step) => step.title || step.text)
+    .slice(0, 3);
 
   return (
     <>
       {wrap(
         "hero",
-        <Hero
+        <V3PageHero
+          mode="category"
+          overline={cleanLabel(category.heroBadges[0]) || "HOLIDAY BANYUWANGI"}
+          title={cleanLabel(category.heroTitle)}
+          accent={cleanLabel(category.heroAccent)}
+          suffix={cleanLabel(category.heroSuffix)}
+          description={cleanLabel(category.heroDescription)}
           badges={category.heroBadges}
-          title={category.heroTitle}
-          accent={category.heroAccent}
-          suffix={category.heroSuffix}
-          description={category.heroDescription}
-          decos={category.heroDecos}
-          primaryLabel={category.ctaPrimaryLabel}
-          secondaryLabel={category.ctaSecondaryLabel}
+          image={heroMedia?.src}
+          imageAlt={heroMedia?.alt ?? ""}
+          fallbackImage={isOpenTrip ? "/v3/hero-open-trip.webp" : "/v3/hero-detail.webp"}
+          primaryLabel={cleanLabel(category.ctaPrimaryLabel) || "TANYA WHATSAPP"}
+          primaryHref={heroHref}
+          secondaryLabel={cleanLabel(category.ctaSecondaryLabel)}
           secondaryAnchor={secondaryAnchor}
-          waNumber={waTo}
-          waMessage={heroWa}
-          primaryLink={category.heroWaLink}
-          media={
-            // Latar kategori Preferred. Kalau belum diisi, foto paket pertama
-            // yang dipakai — sama seperti perilaku sebelum field ini ada.
-            category.heroImage
-              ? { src: category.heroImage, alt: category.heroImageAlt ?? "" }
-              : category.packages[0]?.cardImage
-                ? {
-                    src: category.packages[0].cardImage,
-                    alt: category.packages[0].cardImageAlt ?? "",
-                  }
-                : undefined
-          }
+          stickerLabel={isOpenTrip ? "OPEN TRIP" : "PRIVATE"}
+          stickerValue={`${category.packages.length} ${isOpenTrip ? "RUTE" : "PAKET"}`}
+          stickerNote={isOpenTrip ? "FLEXIBLE" : "PRIVATE"}
+          priceLabel="MULAI DARI"
+          priceValue={minPrice}
+          priceUnit={minPrice ? "/ PAX" : ""}
         />,
       )}
 
       {wrap(
         "listing",
-        <section data-reveal className="section container" id={listingAnchor}>
-          <SectionHead
-            tag={category.listingTag}
-            title={category.listingTitle}
-            accent={category.listingAccent}
-            suffix={category.listingSuffix}
-            desc={category.listingDescription}
-          />
-          <NoteBox icon={category.listingNoteIcon} text={category.listingNoteText} />
-          <div
-            className={`${isOpenTrip ? "trip-grid" : "package-grid"} cols-${cols}${
-              !isOpenTrip && category.packages.length === 2 ? " is-pair" : ""
-            }`}
-          >
-            {category.packages.map((p) => (
-              <PackageCard
-                key={p.slug}
-                pkg={p}
-                waNumber={waTo}
-                context={isOpenTrip ? "opentrip" : "listing"}
-                featured={p.isFeatured}
-                sizes={isOpenTrip ? "(max-width: 768px) 100vw, 33vw" : undefined}
-              />
-            ))}
-          </div>
-        </section>,
+        <V3ListingSection
+          tag={category.listingTag || (isOpenTrip ? "02 / PILIH RUTE" : "PILIH PAKET")}
+          title={cleanLabel(category.listingTitle) || (isOpenTrip ? "PILIH RUTE." : "PILIH PAKET.")}
+          accent={cleanLabel(category.listingAccent)}
+          suffix={cleanLabel(category.listingSuffix)}
+          description={cleanLabel(category.listingDescription)}
+          anchor={listingAnchor}
+          packages={gridPackages}
+          waNumber={waTo}
+          categoryLabel={cleanLabel(category.navLabel) || cleanLabel(category.heroTitle)}
+          showFilters={isOpenTrip}
+        />,
       )}
 
-      {/* Kartu halaman HTML mandiri: tepat di bawah listing paket. Kepala
-          seksi-nya (`pg*`) disunting per kategori; kartunya dari
-          `/adm-cms-hb/halaman`. */}
-      {pages.length > 0
+      {isOpenTrip && flagship
         ? wrap(
-            "pages",
-            <section
-              data-reveal
-              className="section container"
-              id={category.pgAnchor || "halaman"}
-            >
-              <SectionHead
-                tag={category.pgTag}
-                title={category.pgTitle}
-                accent={category.pgAccent}
-                suffix={category.pgSuffix}
-                desc={category.pgDesc}
-              />
-              <PageCardGrid pages={pages} />
-            </section>,
+            "flagship",
+            <V3Flagship
+              pkg={flagship}
+              waNumber={waTo}
+              tag={cleanLabel(category.flagshipTag) || undefined}
+              fallbackLabel={cleanLabel(category.flagshipFallbackLabel) || undefined}
+            />,
           )
         : null}
 
-      {category.benefits.length > 0
+      {isOpenTrip
         ? wrap(
-            "benefits",
-            <section data-reveal className="section container" id="keunggulan">
-              <SectionHead
-                tag={category.benefitsTag}
-                title={category.benefitsTitle}
-                accent={category.benefitsAccent}
-                suffix={category.benefitsSuffix}
-                desc={category.benefitsDescription}
-              />
-              <BenefitGrid items={category.benefits} />
-            </section>,
+            "steps",
+            <V3BookingSteps
+              tag={cleanLabel(category.stepsTag) || undefined}
+              title={cleanLabel(category.stepsTitle) || undefined}
+              accent={cleanLabel(category.stepsAccent) || undefined}
+              description={cleanLabel(category.stepsDescription) || undefined}
+              steps={bookingSteps}
+            />,
           )
         : null}
 
       {wrap(
         "cta",
-        category.ctaTitle || category.ctaText || category.ctaLabel || category.ctaBackground ? (
-          <CtaBanner
-            title={category.ctaTitle}
-            text={category.ctaText}
-            label={category.ctaLabel}
-            background={category.ctaBackground ?? ctaBackground}
-            waNumber={ctaWaTo}
-            waMessage={ctaWa}
-            link={category.ctaWaLink}
-          />
-        ) : null,
+        <CtaBanner
+          title={ctaTitle}
+          text={ctaText}
+          label={ctaLabel}
+          background={ctaMedia}
+          waNumber={ctaWaTo}
+          waMessage={ctaWa}
+          link={category.ctaWaLink}
+        />,
       )}
     </>
   );
@@ -657,6 +754,9 @@ export function CategoryBody({
 
 export type PackageBodyData = {
   slug: string;
+  name: string;
+  kind?: string;
+  category?: { slug: string; navLabel: string };
   waMessage: string;
   /** Nomor WhatsApp khusus paket. Kosong = pakai nomor situs. */
   waNumber: string;
@@ -694,6 +794,8 @@ export type PackageBodyData = {
   jadwalSuffix: string;
   jadwalDescription: string;
   jadwalAnchor: string;
+  /** Tampilkan seksi jadwal; daftar tanggal tetap disimpan meski dimatikan. */
+  jadwalEnabled: boolean;
   /** Jadwal keberangkatan; dirender di atas itinerary kalau tidak kosong. */
   schedule: ScheduleItemData[];
   itineraryTag: string;
@@ -711,12 +813,8 @@ export type PackageBodyData = {
   facilityDescription: string;
   facilities: FacilityGroupData[];
   /**
-   * Catatan paket (mis. syarat, Policies, hal yang perlu dibawa).
-   *
-   * Datanya sudah diambil `getPackagePage()`, tapi belum pernah dirender —
-   * semua paket hasil impor punya `notes` kosong, jadi tidak ada yang terlihat.
-   * Fieldnya tetap dipertahankan supaya editor admin bisa mengisinya, dan
-   * sekarang catatan itu benar-benar muncul di halaman publik.
+   * Catatan paket (mis. syarat, policies, hal yang perlu dibawa).
+   * Dirender sebagai section tersendiri di antara galeri dan CTA.
    */
   notes: { id: string; icon: string; text: string }[];
   pricingTag: string;
@@ -724,6 +822,13 @@ export type PackageBodyData = {
   pricingAccent: string;
   pricingSuffix: string;
   pricingDescription: string;
+  pricingCalculatorLabel: string;
+  pricingEstimatorTitle: string;
+  pricingWaLabel: string;
+  pricingWaNumber: string;
+  pricingWaGreeting: string;
+  pricingWaMessage: string;
+  pricingWaLink: string;
   pricing: PricingData | null;
   galleryTag: string;
   galleryTitle: string;
@@ -753,161 +858,180 @@ export function PackageBody({
   ctaBackground,
   wrap = identityWrap,
 }: PackageBodyProps) {
-  // Nomor/sapaan/pesan: isian paket menimpa pengaturan global.
   const waTo = pkg.waNumber || waNumber;
   const wa = composeWaMessage(pkg.waGreeting || waGreeting, pkg.waMessage || waMessage);
-  // Banner CTA punya nomor & sapaan sendiri; kosong = ikut tombol hero.
+  const pricingWaTo = pkg.pricingWaNumber || waTo;
+  const pricingWa = composeWaMessage(
+    pkg.pricingWaGreeting || pkg.waGreeting || waGreeting,
+    pkg.pricingWaMessage || pkg.waMessage || waMessage,
+  );
   const ctaWaTo = pkg.ctaWaNumber || waTo;
   const ctaWaMsg = composeWaMessage(
     pkg.ctaWaGreeting || pkg.waGreeting || waGreeting,
     pkg.ctaMessage || pkg.waMessage || waMessage,
   );
   const itineraryAnchor = pkg.itineraryAnchor || "itinerary";
-  const secondaryAnchor = resolveSecondaryAnchor(
-    pkg.ctaSecondaryLabel,
-    {
-      ...(pkg.itinerary.length > 0 ? { itinerary: itineraryAnchor } : {}),
-      ...(pkg.facilities.length > 0 ? { facilities: "fasilitas" } : {}),
-      ...(pkg.pricing ? { pricing: "harga" } : {}),
-      ...(pkg.gallery.length > 0 ? { gallery: "galeri" } : {}),
-    },
-    pkg.ctaSecondaryAnchor,
-    "itinerary",
+  const jadwalAnchor = pkg.jadwalAnchor || "jadwal";
+  const showSchedule = pkg.jadwalEnabled && pkg.schedule.length > 0;
+  const secondaryAnchor = pkg.ctaSecondaryAnchor || itineraryAnchor;
+  const heroHref = waButtonHref(pkg.heroWaLink, waTo, wa);
+  const heroMedia = pkg.heroImage
+    ? { src: pkg.heroImage, alt: pkg.heroImageAlt ?? "" }
+    : pkg.gallery[0]?.url
+      ? { src: pkg.gallery[0].url, alt: pkg.gallery[0].alt ?? "" }
+      : undefined;
+  const ctaMedia = pkg.ctaBackground ?? ctaBackground ?? heroMedia?.src;
+  const kind = pkg.kind === "OPEN_TRIP" ? "OPEN" : "PRIVATE";
+  const tripMatch = pkg.name.match(/^paket trip\s+(\d+D\d+N)\s*(.*)$/i);
+  const duration = tripMatch?.[1]?.toUpperCase();
+  const heroTitle = duration ?? cleanLabel(pkg.heroTitle);
+  const heroAccent =
+    duration && tripMatch?.[2]
+      ? `TRIP ${tripMatch[2].toUpperCase().replace(/\.$/, "")}.`
+      : cleanLabel(pkg.heroAccent);
+  const minPrice = priceFromPricing(pkg.pricing);
+  const categoryLabel = cleanLabel(pkg.category?.navLabel) || (pkg.kind === "OPEN_TRIP" ? "Open Trip" : "Private Trip");
+  const ctaTitle = cleanLabel(pkg.ctaTitle) || "SIAP BERANGKAT?";
+  const ctaText =
+    cleanLabel(pkg.ctaText) ||
+    "Chat kami untuk cek tanggal, kuota, dan detail paket yang paling pas.";
+  const ctaLabel = cleanLabel(pkg.ctaLabel) || "CHAT WHATSAPP";
+  const hasPricing = Boolean(
+    pkg.pricing && (pkg.pricing.rows.length > 0 || pkg.pricing.items.length > 0),
   );
 
   return (
     <>
       {wrap(
         "hero",
-        <Hero
+        <V3PageHero
+          mode="package"
+          overline={cleanLabel(pkg.heroBadges[0]) || categoryLabel}
+          title={heroTitle}
+          accent={heroAccent}
+          suffix={cleanLabel(pkg.heroSuffix)}
+          description={cleanLabel(pkg.heroDescription)}
           badges={pkg.heroBadges}
-          title={pkg.heroTitle}
-          accent={pkg.heroAccent}
-          suffix={pkg.heroSuffix}
-          description={pkg.heroDescription}
-          decos={pkg.heroDecos}
-          primaryLabel={pkg.ctaPrimaryLabel}
-          secondaryLabel={pkg.ctaSecondaryLabel}
+          image={heroMedia?.src}
+          imageAlt={heroMedia?.alt ?? ""}
+          fallbackImage="/v3/hero-detail.webp"
+          primaryLabel={cleanLabel(pkg.ctaPrimaryLabel) || "BOOKING VIA WHATSAPP"}
+          primaryHref={heroHref}
+          secondaryLabel={cleanLabel(pkg.ctaSecondaryLabel)}
           secondaryAnchor={secondaryAnchor}
-          waNumber={waTo}
-          waMessage={wa}
-          primaryLink={pkg.heroWaLink}
-          media={
-            // Latar paket. Kalau belum diisi, foto galeri pertama yang dipakai
-            // — sama seperti perilaku sebelum field ini ada.
-            pkg.heroImage
-              ? { src: pkg.heroImage, alt: pkg.heroImageAlt ?? "" }
-              : pkg.gallery[0]?.url
-                ? { src: pkg.gallery[0].url, alt: pkg.gallery[0].alt ?? "" }
-                : undefined
-          }
+          stickerLabel={duration ? "DURASI" : "TIPE TRIP"}
+          stickerValue={duration ?? kind}
+          stickerNote={`${countSpots(pkg)} SPOT`}
+          priceLabel="MULAI DARI"
+          priceValue={minPrice || undefined}
+          priceUnit={minPrice ? "/ PAX" : ""}
+          breadcrumb={[
+            { label: "HOME", href: "/" },
+            ...(pkg.category
+              ? [{ label: "PACKAGES", href: `/${pkg.category.slug}` }]
+              : []),
+            {
+              label: cleanLabel(pkg.name)
+                .replace(/^PAKET TRIP\s+/i, "")
+                .toUpperCase(),
+            },
+          ]}
         />,
       )}
 
-      {pkg.schedule.length > 0
+      {showSchedule
         ? wrap(
-            "jadwal",
-            <section data-reveal className="section container" id={pkg.jadwalAnchor || "jadwal"}>
-              <SectionHead
-                tag={pkg.jadwalTag}
-                title={pkg.jadwalTitle}
-                accent={pkg.jadwalAccent}
-                suffix={pkg.jadwalSuffix}
-                desc={pkg.jadwalDescription}
-              />
-              <ScheduleGrid items={pkg.schedule} />
-            </section>,
+            "schedule",
+            <V3DetailSchedule
+              tag={cleanLabel(pkg.jadwalTag) || "JADWAL"}
+              title={cleanLabel(pkg.jadwalTitle) || "JADWAL"}
+              accent={cleanLabel(pkg.jadwalAccent) || "KEBERANGKATAN."}
+              suffix={cleanLabel(pkg.jadwalSuffix)}
+              description={cleanLabel(pkg.jadwalDescription)}
+              anchor={jadwalAnchor}
+              items={pkg.schedule}
+            />,
           )
         : null}
 
       {pkg.itinerary.length > 0
         ? wrap(
             "itinerary",
-            <section data-reveal className="section container" id={itineraryAnchor}>
-              <SectionHead
-                tag={pkg.itineraryTag}
-                title={pkg.itineraryTitle}
-                accent={pkg.itineraryAccent}
-                suffix={pkg.itinerarySuffix}
-                desc={pkg.itineraryDescription}
-              />
-              <ItineraryGrid days={pkg.itinerary} columns={pkg.itineraryColumns} />
-            </section>,
+            <V3DetailItinerary
+              tag={cleanLabel(pkg.itineraryTag) || "01 / ITINERARY"}
+              title={cleanLabel(pkg.itineraryTitle) || "DAY BY DAY."}
+              accent={cleanLabel(pkg.itineraryAccent)}
+              suffix={cleanLabel(pkg.itinerarySuffix)}
+              description={cleanLabel(pkg.itineraryDescription)}
+              anchor={itineraryAnchor}
+              days={pkg.itinerary}
+            />,
           )
         : null}
 
       {pkg.facilities.length > 0
         ? wrap(
             "facilities",
-            <section data-reveal className="section container" id="fasilitas">
-              <SectionHead
-                tag={pkg.facilityTag}
-                title={pkg.facilityTitle}
-                accent={pkg.facilityAccent}
-                suffix={pkg.facilitySuffix}
-                desc={pkg.facilityDescription}
-              />
-              <FacilitiesGrid groups={pkg.facilities} />
-            </section>,
+            <V3DetailFacilities
+              tag={cleanLabel(pkg.facilityTag) || "02 / INCLUDE & EXCLUDE"}
+              title={cleanLabel(pkg.facilityTitle) || "TRANSPARAN."}
+              accent={cleanLabel(pkg.facilityAccent)}
+              suffix={cleanLabel(pkg.facilitySuffix)}
+              description={cleanLabel(pkg.facilityDescription)}
+              groups={pkg.facilities}
+            />,
           )
         : null}
 
-      {pkg.notes.length > 0
-        ? wrap(
-            "facilities",
-            <section data-reveal className="section container">
-              {pkg.notes.map((note) => (
-                <NoteBox key={note.id} icon={note.icon} text={note.text} />
-              ))}
-            </section>,
-          )
-        : null}
-
-      {pkg.pricing
+      {hasPricing && pkg.pricing
         ? wrap(
             "pricing",
-            <section data-reveal className="section container" id="harga">
-              <SectionHead
-                tag={pkg.pricingTag}
-                title={pkg.pricingTitle}
-                accent={pkg.pricingAccent}
-                suffix={pkg.pricingSuffix}
-                desc={pkg.pricingDescription}
-              />
-              <Pricing pricing={pkg.pricing} />
-            </section>,
+            <V3DetailCalculator
+              tag={cleanLabel(pkg.pricingTag) || "03 / HARGA PAKET"}
+              title={cleanLabel(pkg.pricingTitle) || "PILIH SESUAI"}
+              accent={cleanLabel(pkg.pricingAccent) || "JUMLAH SQUAD."}
+              suffix={cleanLabel(pkg.pricingSuffix)}
+              description={cleanLabel(pkg.pricingDescription)}
+              simulationLabel={cleanLabel(pkg.pricingCalculatorLabel)}
+              estimatorTitle={cleanLabel(pkg.pricingEstimatorTitle)}
+              pricing={pkg.pricing}
+              packageName={pkg.name}
+              waLabel={cleanLabel(pkg.pricingWaLabel)}
+              waNumber={pricingWaTo}
+              waMessage={pricingWa}
+              waLink={pkg.pricingWaLink}
+            />,
           )
         : null}
 
       {pkg.gallery.length > 0
         ? wrap(
             "gallery",
-            <section data-reveal className="section container" id="galeri">
-              <SectionHead
-                tag={pkg.galleryTag}
-                title={pkg.galleryTitle}
-                accent={pkg.galleryAccent}
-                suffix={pkg.gallerySuffix}
-                desc={pkg.galleryDescription}
-              />
-              <GalleryGrid images={pkg.gallery} columns={pkg.galleryColumns} />
-            </section>,
+            <V3DetailGallery
+              tag={cleanLabel(pkg.galleryTag) || "04 / GALLERY"}
+              title={cleanLabel(pkg.galleryTitle) || "INTIP KESERUANNYA."}
+              accent={cleanLabel(pkg.galleryAccent)}
+              suffix={cleanLabel(pkg.gallerySuffix)}
+              description={cleanLabel(pkg.galleryDescription)}
+              images={pkg.gallery}
+              sticker={categoryLabel.toUpperCase()}
+            />,
           )
         : null}
 
+      {wrap("notes", <V3TripNotes notes={pkg.notes} />)}
+
       {wrap(
         "cta",
-        pkg.ctaTitle || pkg.ctaText || pkg.ctaLabel || pkg.ctaBackground ? (
-          <CtaBanner
-            title={pkg.ctaTitle}
-            text={pkg.ctaText}
-            label={pkg.ctaLabel}
-            background={pkg.ctaBackground ?? ctaBackground}
-            waNumber={ctaWaTo}
-            waMessage={ctaWaMsg}
-            link={pkg.ctaWaLink}
-          />
-        ) : null,
+        <CtaBanner
+          title={ctaTitle}
+          text={ctaText}
+          label={ctaLabel}
+          background={ctaMedia}
+          waNumber={ctaWaTo}
+          waMessage={ctaWaMsg}
+          link={pkg.ctaWaLink}
+        />,
       )}
     </>
   );

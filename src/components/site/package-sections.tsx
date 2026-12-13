@@ -1,8 +1,12 @@
+import { scheduleDateLabel } from "@/lib/schedule-date";
+
 export type ScheduleItemData = {
   id: string;
-  /** Teks: angka tanggal ("12") atau "-" bila tanggal belum diumumkan. */
+  /** Label tanggal bebas: "12-15 Oktober 2026", "12, 15, 20 Okt 2026", dll. */
   day: string;
+  /** Dipertahankan untuk data lama; form baru menyimpan semuanya di `day`. */
   month: string;
+  /** Dipertahankan untuk data lama; form baru menyimpan semuanya di `day`. */
   year: string;
   description: string;
 };
@@ -10,9 +14,8 @@ export type ScheduleItemData = {
 /**
  * Daftar jadwal keberangkatan, dirender di atas itinerary.
  *
- * Tanggal dipisah menjadi angka besar (hari) dan baris bulan-tahun supaya
- * mudah dipindai, persis kebutuhan jadwal open trip. Deskripsi opsional —
- * biasanya berisi sisa kuota atau catatan keberangkatan.
+ * Satu baris boleh berisi satu tanggal, rentang, atau beberapa tanggal.
+ * Deskripsi opsional - biasanya berisi sisa kuota atau catatan keberangkatan.
  */
 export function ScheduleGrid({ items }: { items: ScheduleItemData[] }) {
   if (items.length === 0) return null;
@@ -21,10 +24,7 @@ export function ScheduleGrid({ items }: { items: ScheduleItemData[] }) {
       {items.map((s) => (
         <div className="hbgl-schedule__item" key={s.id}>
           <div className="hbgl-schedule__date">
-            <span className="hbgl-schedule__day">{s.day}</span>
-            <span className="hbgl-schedule__my">
-              {s.month} {s.year}
-            </span>
+            <span className="hbgl-schedule__day">{scheduleDateLabel(s)}</span>
           </div>
           {s.description ? <p className="hbgl-schedule__desc">{s.description}</p> : null}
         </div>

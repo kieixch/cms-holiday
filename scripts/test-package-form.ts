@@ -48,6 +48,7 @@ import {
   PACKAGE_SCALARS,
 } from "../src/lib/admin/package-scalars";
 import { buildValidator, errorMap } from "../src/lib/admin/validate";
+import { scheduleDateLabel } from "../src/lib/schedule-date";
 import type { Prisma } from "../src/generated/prisma/client";
 
 const BASE = process.env.PACKAGE_TEST_BASE ?? "http://localhost:3000";
@@ -189,6 +190,41 @@ async function main() {
       .map((f) => f.name);
     check("semua field skalar ada di HTML", missing.length === 0, missing.slice(0, 6).join(", "));
 
+    const jadwalFields = [
+      "jadwalEnabled",
+      "jadwalTag",
+      "jadwalTitle",
+      "jadwalAccent",
+      "jadwalSuffix",
+      "jadwalDescription",
+      "jadwalAnchor",
+      "schedule.__count",
+    ];
+    const missingJadwal = jadwalFields.filter((name) => !html.includes(`name="${name}"`));
+    check("field jadwal lengkap", missingJadwal.length === 0, missingJadwal.join(", "));
+
+    const scheduleSpec = packageFields(options).find(
+      (field) => field.kind === "repeater" && field.name === "schedule",
+    );
+    if (scheduleSpec?.kind === "repeater") {
+      const scheduleChildren = scheduleSpec.children.map((child) => child.name);
+      check(
+        "tanggal jadwal memakai satu input fleksibel",
+        scheduleChildren.includes("day") &&
+          !scheduleChildren.includes("month") &&
+          !scheduleChildren.includes("year"),
+        scheduleChildren.join(", "),
+      );
+      check(
+        "contoh rentang tanggal tersedia",
+        JSON.stringify(scheduleSpec.children).includes("12-15 Oktober 2026"),
+      );
+    } else {
+      check("spec tanggal jadwal ditemukan", false);
+    }
+
+    check("dekorasi hero tidak lagi ditampilkan", !html.includes('name="heroDecos"'));
+
     check("id tersembunyi untuk mode ubah", html.includes('type="hidden" name="id"'));
     check("kategori terpilih di form", html.includes('name="categorySlug"'));
     check(
@@ -274,6 +310,8 @@ async function main() {
     const notAllowed = specScalars.filter((name) => !SCALARS.has(name));
     check("semua field skalar ada di allowlist", notAllowed.length === 0, notAllowed.join(", "));
 
+    check("relasi jadwal masuk allowlist", RELATIONS.has("schedule"));
+
     const unused = [...SCALARS].filter((name) => !specScalars.includes(name));
     check("tidak ada allowlist yang tak terpakai", unused.length === 0, unused.join(", "));
 
@@ -345,7 +383,19 @@ async function main() {
             cardFacilities: { deleteMany: {}, create: [] },
             itinerary: { deleteMany: {}, create: [] },
             facilities: { deleteMany: {}, create: [] },
-            notes: { deleteMany: {}, create: [{ icon: "ℹ️", text: "catatan uji", order: 0 }] },
+            notes: { deleteMany: {}, create: [{ icon: "CATATAN", text: "catatan uji", order: 0 }] },
+            schedule: {
+              deleteMany: {},
+              create: [
+                {
+                  day: "12-15 Oktober 2026",
+                  month: "",
+                  year: "",
+                  description: "uji",
+                  order: 0,
+                },
+              ],
+            },
             gallery: { deleteMany: {}, create: [] },
             pricing: { delete: true },
           },
@@ -354,6 +404,25 @@ async function main() {
       );
       check("update diterima Prisma", error === null, error ? String(error) : "");
     }
+  }
+
+  console.log("\n7b. Label tanggal fleksibel");
+  {
+    eq(
+      "rentang baru tampil utuh",
+      scheduleDateLabel({ day: "12-15 Oktober 2026" }),
+      "12-15 Oktober 2026",
+    );
+    eq(
+      "data lama digabung",
+      scheduleDateLabel({ day: "12-15", month: "Oktober", year: "2026" }),
+      "12-15 Oktober 2026",
+    );
+    eq(
+      "beberapa tanggal tampil utuh",
+      scheduleDateLabel({ day: "12, 15, 20 Oktober 2026" }),
+      "12, 15, 20 Oktober 2026",
+    );
   }
 
   console.log("\n8. Halaman beranda");
@@ -377,7 +446,8 @@ async function main() {
     );
 
     const htmlCounts = counts(html);
-    eq("jumlah statistik", htmlCounts.stats, await prisma.homeStat.count());
+    check("form beranda tidak menulis statistik", !("stats" in htmlCounts));
+    check("form beranda tidak menulis galeri", !("gallery" in htmlCounts));
     eq(
       "jumlah keunggulan beranda",
       htmlCounts.benefits,

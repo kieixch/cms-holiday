@@ -23,9 +23,8 @@ export default async function EditHomePage({
 
   const { tersimpan } = await searchParams;
 
-  const [preview, stats, benefits, testimonials] = await Promise.all([
+  const [preview, benefits, testimonials] = await Promise.all([
     homePreviewBase(),
-    prisma.homeStat.findMany({ orderBy: { order: "asc" } }),
     prisma.benefit.findMany({
       where: { isHomepage: true },
       orderBy: { order: "asc" },
@@ -38,7 +37,6 @@ export default async function EditHomePage({
 
   const initial = {
     ...preview.base.settings,
-    stats: stats.map((stat) => ({ num: stat.num, label: stat.label })),
     benefits: benefits.map((benefit) => ({
       icon: benefit.icon,
       title: benefit.title,
@@ -50,7 +48,13 @@ export default async function EditHomePage({
       author: testimonial.author,
       location: testimonial.location,
     })),
-    gallery: (preview.base.gallery ?? []).map((image) => ({ url: image.url, alt: image.alt })),
+    vibes: (preview.base.vibes ?? []).map((vibe) => ({
+      icon: vibe.icon,
+      title: vibe.title,
+      subtitle: vibe.subtitle,
+      price: vibe.price,
+      href: vibe.href,
+    })),
   };
 
   return (
@@ -73,9 +77,10 @@ export default async function EditHomePage({
       />
 
       <p className="admin-hint">
-        Kartu <strong>Tipe Trip</strong> diambil dari tiap kategori, dan <strong>Paket Favorit</strong>{" "}
-        dari paket yang ditandai “Tampilkan di beranda”. Keduanya disunting di halamannya masing-masing.
-        Blok <strong>Ajakan Booking</strong> juga dipakai di semua halaman paket.
+        Kartu <strong>Tipe Trip</strong> diambil dari tiap kategori. Foto hero, statement, dan
+        seksi kenapa kami memakai foto paket yang ditandai <strong>Tampilkan di beranda</strong>{" "}
+        (bisa ditimpa lewat field foto di atas). Blok <strong>Ajakan Booking</strong> juga
+        dipakai di semua halaman kategori dan paket.
       </p>
     </>
   );

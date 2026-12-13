@@ -25,11 +25,14 @@ import type { Field } from "./fields";
  *   - `https://…` / `http://…` — termasuk URL hasil impor lama yang masih
  *     menunjuk ke host WordPress, jadi konten existing tidak ikut rusak.
  *   - `/uploads/…` — path relatif dari driver storage lokal.
+ *   - `/v3/…` — aset desain statis bawaan di `public/v3/`, dipakai sebagai
+ *     gambar awal beranda dan kartu kategori.
  *
  * Yang ditolak: `javascript:`, `data:`, `//host/path` (protocol-relative,
- * bisa dialihkan lewat http), dan path relatif di luar `/uploads/`.
+ * bisa dialihkan lewat http), dan path relatif di luar folder aset tersebut.
  */
-const SAFE_IMAGE_URL = /^(https?:\/\/|\/uploads\/)/i;
+const SAFE_IMAGE_URL = /^(https?:\/\/|\/uploads\/|\/v3\/)/i;
+const IMAGE_URL_HINT = "URL http(s), path /uploads/, atau aset /v3/.";
 
 export function buildValidator(fields: Field[]) {
   const shape: Record<string, z.ZodTypeAny> = {};
@@ -73,9 +76,7 @@ export function buildValidator(fields: Field[]) {
 
     if (field.kind === "image" && field.multiple) {
       shape[field.name] = z.array(
-        z
-          .string()
-          .regex(SAFE_IMAGE_URL, `${field.label} harus berupa URL http(s) atau path /uploads/.`),
+        z.string().regex(SAFE_IMAGE_URL, `${field.label} harus berupa ${IMAGE_URL_HINT}`),
       );
       continue;
     }
@@ -109,7 +110,7 @@ export function buildValidator(fields: Field[]) {
       shape[field.name] = required
         .refine(
           (v) => v === "" || SAFE_IMAGE_URL.test(v),
-          `${field.label} harus berupa URL http(s) atau path /uploads/.`,
+          `${field.label} harus berupa ${IMAGE_URL_HINT}`,
         )
         .nullable()
         .optional();

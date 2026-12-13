@@ -703,7 +703,7 @@ type MatrixProps = {
 };
 
 /**
- * Satu input per kolom, untuk satu baris tabel harga.
+ * Satu kolom teks per kolom tabel, untuk satu baris harga.
  *
  * Nama input memakai `<path>.<columnId>`, jadi `parseMatrix()` di server bisa
  * kelompokkan nilainya tanpa perlu tahu jumlah kolom di muka. Kolom yang
@@ -724,26 +724,34 @@ function MatrixControl({ field, path, columns, values, errors, onChange }: Matri
   return (
     <div className="admin-span-full admin-matrix">
       <span className="admin-field__label">{field.label}</span>
-      <div className="admin-matrix__row">
-        {columns.map((column, index) => {
-          const columnId = String(column[field.columnIdField] ?? "");
-          if (!columnId) return null;
-          const label = String(column[field.columnLabelField] ?? "");
-          const cellPath = `${path}.${columnId}`;
-          return (
-            <label className="admin-matrix__cell" htmlFor={cellPath} key={columnId || index}>
-              <span>{label || `Kolom ${index + 1}`}</span>
-              <input
-                className="admin-input"
-                id={cellPath}
-                name={cellPath}
-                value={String(values[columnId] ?? "")}
-                onChange={(e) => onChange({ ...values, [columnId]: e.target.value })}
-              />
-              {errors[cellPath] ? <ErrorText>{errors[cellPath]}</ErrorText> : null}
-            </label>
-          );
-        })}
+      <div className="admin-matrix__scroll">
+        <div
+          className="admin-matrix__row"
+          style={{
+            gridTemplateColumns: `repeat(${columns.length}, minmax(210px, 1fr))`,
+          }}
+        >
+          {columns.map((column, index) => {
+            const columnId = String(column[field.columnIdField] ?? "");
+            if (!columnId) return null;
+            const label = String(column[field.columnLabelField] ?? "");
+            const cellPath = `${path}.${columnId}`;
+            return (
+              <label className="admin-matrix__cell" htmlFor={cellPath} key={columnId || index}>
+                <span>{label || `Kolom ${index + 1}`}</span>
+                <AutoGrowTextarea
+                  id={cellPath}
+                  name={cellPath}
+                  className="admin-textarea admin-textarea--grow"
+                  singleLine
+                  value={String(values[columnId] ?? "")}
+                  onChange={(value) => onChange({ ...values, [columnId]: value })}
+                />
+                {errors[cellPath] ? <ErrorText>{errors[cellPath]}</ErrorText> : null}
+              </label>
+            );
+          })}
+        </div>
       </div>
       {error ? <ErrorText>{error}</ErrorText> : null}
     </div>

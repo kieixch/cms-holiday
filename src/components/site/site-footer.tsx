@@ -1,7 +1,8 @@
-import { LogoSvg } from "./logo";
+import Image from "next/image";
+
+import { LogoImage } from "./logo";
 import { mailtoHref, safeHref } from "@/lib/wa";
 
-/** Ikon brand Instagram (garis), dipakai pada tautan footer. */
 function InstagramIcon() {
   return (
     <svg
@@ -21,7 +22,6 @@ function InstagramIcon() {
   );
 }
 
-/** Ikon brand TikTok (siluet). */
 function TiktokIcon() {
   return (
     <svg className="hbgl-social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -30,7 +30,6 @@ function TiktokIcon() {
   );
 }
 
-/** Ikon amplop (garis) untuk tautan email. */
 function EmailIcon() {
   return (
     <svg
@@ -71,46 +70,128 @@ export type SiteFooterData = {
  */
 export function SiteFooter({
   data,
-  showLogo,
+  nav = [],
+  waHref = "",
+  waNumber = "",
 }: {
   data: SiteFooterData;
-  showLogo: boolean;
+  nav?: { slug: string; label: string }[];
+  waHref?: string;
+  waNumber?: string;
 }) {
+  const headingLines = data.footerHeading.split(/\r?\n/).filter(Boolean);
+  const instagramHandle = data.instagram.match(/instagram\.com\/([^/?#]+)/i)?.[1];
+  const [copyrightMain, ...copyrightRest] = data.copyrightText.split(/\s+\/\s+/);
 
   return (
     <footer className="site-footer">
+      <svg
+        className="site-footer__wave"
+        viewBox="0 0 1440 64"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M0 24C115.2 -8 230.4 -8 360 24C475.2 56 590.4 56 720 24C835.2 -8 950.4 -8 1080 24C1195.2 56 1310.4 56 1440 24L1440 64L0 64L0 24Z" />
+      </svg>
+      <span className="site-footer__blob" aria-hidden="true" />
       <div className="container">
         <div className="footer-top">
-          <div>
-            {showLogo ? (
-              <div className="footer-logo-wrap">
-                <LogoSvg />
-              </div>
-            ) : (
-              <h3>{data.footerHeading}</h3>
-            )}
+          <div className="footer-brand">
+            <div className="footer-logo-wrap">
+              <LogoImage />
+            </div>
+            <p className="footer-brand__heading">
+              {headingLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
             <p>{data.footerText}</p>
+            <span className="footer-brand__made">
+              {data.footerMadeWith} {data.footerHeart} {data.footerLocation}
+            </span>
+            <div className="footer-brand__social">
+              <a href={safeHref(data.instagram)} target="_blank" rel="noopener" aria-label="Instagram">
+                <InstagramIcon />
+                <span>Instagram</span>
+              </a>
+              <a href={safeHref(data.tiktok)} target="_blank" rel="noopener" aria-label="TikTok">
+                <TiktokIcon />
+                <span>TikTok</span>
+              </a>
+              <a href={safeHref(mailtoHref(data.email))} aria-label="Email">
+                <EmailIcon />
+                <span>Email</span>
+              </a>
+            </div>
           </div>
-          <div className="footer-social">
+          <div className="footer-col footer-col--trip">
+            <span className="footer-col__title">TRIP</span>
+            {nav.map((item) => (
+              <a key={item.slug} href={`/${item.slug}/`}>
+                {item.label.replace(/^Private\s+/i, "")}
+              </a>
+            ))}
+          </div>
+          <div className="footer-col footer-col--contact">
+            <span className="footer-col__title">KONTAK</span>
+            {waNumber ? (
+              <a href={safeHref(waHref)} target="_blank" rel="noopener">
+                WA {waNumber}
+              </a>
+            ) : null}
+            <a href={safeHref(mailtoHref(data.email))}>{data.email}</a>
             <a href={safeHref(data.instagram)} target="_blank" rel="noopener">
-              <InstagramIcon />
-              Instagram
+              {instagramHandle ? `@${instagramHandle}` : "Instagram"}
             </a>
-            <a href={safeHref(data.tiktok)} target="_blank" rel="noopener">
-              <TiktokIcon />
-              Tiktok
-            </a>
-            <a href={safeHref(mailtoHref(data.email))}>
-              <EmailIcon />
-              Email
-            </a>
+            {waHref ? (
+              <a className="v3-btn v3-btn--butter footer-cta" href={waHref} target="_blank" rel="noopener">
+                CHAT WHATSAPP
+                <svg viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+                  <path d="M0 6h15M10 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+              </a>
+            ) : null}
+          </div>
+        </div>
+        <div className="footer-moments">
+          <span className="footer-moments__title">TRIP MOMENTS</span>
+          <div className="footer-moments__grid">
+            <span>
+              <Image
+                src="/v3/design/footer-moment-1.webp"
+                alt=""
+                width={216}
+                height={208}
+                sizes="108px"
+              />
+            </span>
+            <span>
+              <Image
+                src="/v3/design/footer-moment-2.webp"
+                alt=""
+                width={216}
+                height={208}
+                sizes="108px"
+              />
+            </span>
+            <span>
+              <Image
+                src="/v3/design/footer-moment-3.webp"
+                alt=""
+                width={216}
+                height={208}
+                sizes="108px"
+              />
+            </span>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{data.copyrightText}</span>
           <span>
-            {data.footerMadeWith} <span className="heart">{data.footerHeart}</span>{" "}
-            {data.footerLocation}
+            {copyrightMain}
+            {copyrightRest.length > 0 ? (
+              <span className="footer-copyright-rest"> / {copyrightRest.join(" / ")}</span>
+            ) : null}
           </span>
         </div>
       </div>

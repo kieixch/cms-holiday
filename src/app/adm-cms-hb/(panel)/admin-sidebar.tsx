@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
-import { LogoSvg } from "@/components/site/logo";
+import { LogoImage } from "@/components/site/logo";
 import { logoutAction } from "../login/actions";
 
 type Props = {
@@ -159,7 +159,7 @@ export function AdminSidebar({ user }: Props) {
           aria-label="Holiday Banyuwangi"
           onClick={close}
         >
-          <LogoSvg tone="light" />
+          <LogoImage />
         </Link>
 
         <button
@@ -186,11 +186,8 @@ export function AdminSidebar({ user }: Props) {
 
       <aside id="admin-sidebar" className={`admin-sidebar${open ? " is-open" : ""}`}>
         <div className="admin-brand" aria-label="Holiday Banyuwangi">
-          {/*
-            Logo sama persis dengan halaman publik (SVG penuh beranda).
-            `tone="light"` supaya teks wordmark putih di sidebar hijau tua.
-          */}
-          <LogoSvg tone="light" />
+          {/* Logo wordmark baru, sama dengan navbar publik. */}
+          <LogoImage />
         </div>
 
         <nav className="admin-nav">

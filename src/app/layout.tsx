@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, DM_Serif_Display, Inter } from "next/font/google";
+import { DM_Serif_Display, Inter, Montserrat, Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import { SITE_DESCRIPTION, SITE_TITLE, siteUrl } from "@/lib/seo";
 
@@ -25,10 +26,31 @@ const display = DM_Serif_Display({
   display: "swap",
 });
 
-const baloo = Baloo_2({
+const baloo = localFont({
+  src: "./fonts/Baloo2-latin.woff2",
   variable: "--font-baloo-2",
+  weight: "600 800",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-v3-display",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const openSans = Open_Sans({
+  variable: "--font-v3-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+/* Aksen script "Bareng Squad!" pada hero beranda. */
+const splatink = localFont({
+  src: "./fonts/Splatink.otf",
+  variable: "--font-splatink",
   display: "swap",
 });
 
@@ -81,7 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${display.variable} ${baloo.variable} h-full`}
+      className={`${inter.variable} ${display.variable} ${baloo.variable} ${montserrat.variable} ${openSans.variable} ${splatink.variable} h-full`}
     >
       <body className="min-h-full">{children}</body>
     </html>

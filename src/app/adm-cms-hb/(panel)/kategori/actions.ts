@@ -43,11 +43,10 @@ async function revalidatePackagesOf(categorySlug: string) {
 /**
  * Simpan kategori: buat baru kalau `id` tidak dikirim, ubah kalau ada.
  *
- * Relasi `benefits` ditulis ulang penuh — baris yang tidak lagi ada di form
- * ikut dihapus. Prisma tidak menyediakan "upsert daftar anak" tanpa menghapus
- * semua orang dulu, jadi ini satu-satunya cara yang benar; admin tidak pernah
- * bisa menyisipkan keunggulan lewat form ini, jadi tidak ada baris yang bisa
- * hilang diam-diam.
+ * Form kategori hanya menulis kolom skalar halaman publiknya. Relasi
+ * `benefits` tidak lagi dirender di halaman kategori maupun disunting di form,
+ * jadi baris lama sengaja tidak disentuh agar data yang tidak bisa diedit dari
+ * panel tidak terhapus diam-diam.
  */
 export async function saveCategoryAction(
   _prev: FormState,
@@ -76,40 +75,18 @@ export async function saveCategoryAction(
   });
   if (clash) return { errors: { slug: `Slug "${slug}" sudah dipakai kategori lain.` } };
 
-  const { benefits, ...scalars } = data;
-  const rows = (benefits as Record<string, unknown>[]).map((benefit, index) => ({
-    icon: String(benefit.icon ?? ""),
-    title: String(benefit.title ?? ""),
-    description: String(benefit.description ?? ""),
-    // `order` yang dikosongkan diisi dengan posisi baris supaya urutan hasil
-    // ketikan admin tetap sama dengan urutan tampilannya.
-    order: typeof benefit.order === "number" && !Number.isNaN(benefit.order) ? benefit.order : index,
-    isHomepage: false,
-  }));
-
-  // `scalars` datang dari zod sebagai `Record<string, unknown>`, jadi Prisma
-  // tidak bisa memverifikasinya. Klaim bertipe di sini memindahkan
-  // tanggung jawab itu ke spec `categoryFields` + validator, yang sudah
-  // dipastikan hanya menghasilkan kolom yang ada di `Category`.
-  const columns = scalars as Omit<Prisma.CategoryCreateInput, "benefits" | "packages">;
+  // `data` datang dari zod sebagai `Record<string, unknown>`, jadi Prisma
+  // tidak bisa memverifikasinya. Klaim bertipe di sini memindahkan tanggung
+  // jawab itu ke spec `categoryFields` + validator, yang sudah dipastikan
+  // hanya menghasilkan kolom yang ada di `Category`.
+  const columns = data as Omit<Prisma.CategoryCreateInput, "benefits" | "packages">;
 
   try {
     if (id) {
-      // `deleteMany` + `create` = tulis ulang penuh. Prisma tidak punya
-      // operasi "sisakan anak yang tidak disebut", jadi daftar keunggulan
-      // harus dikirim utuh setiap kali — persis seperti yang dirender form.
-      const update: Prisma.CategoryUpdateInput = {
-        ...columns,
-        slug,
-        benefits: { deleteMany: {}, create: rows },
-      };
+      const update: Prisma.CategoryUpdateInput = { ...columns, slug };
       await prisma.category.update({ where: { id }, data: update });
     } else {
-      const create: Prisma.CategoryCreateInput = {
-        ...columns,
-        slug,
-        benefits: { create: rows },
-      };
+      const create: Prisma.CategoryCreateInput = { ...columns, slug };
       await prisma.category.create({ data: create });
     }
   } catch (error) {

@@ -7,8 +7,8 @@
  */
 import "server-only";
 import { prisma } from "./db";
-import { getInstagramFeed, IG_BATCH } from "./instagram-feed";
 import { syncDetailLinks } from "./admin/package-detail-links";
+import { getInstagramFeed, IG_BATCH } from "./instagram-feed";
 
 /* ------------------------------------------------------------------ */
 /* Select                                                              */
@@ -50,6 +50,8 @@ const cardSelect = {
 const categoryCardSelect = {
   slug: true,
   navLabel: true,
+  kind: true,
+  duration: true,
   cardIcon: true,
   cardDescription: true,
   cardPrice: true,
@@ -58,6 +60,7 @@ const categoryCardSelect = {
   // renderer bisa menampilkannya hanya saat admin mengisinya.
   cardImage: true,
   cardImageAlt: true,
+  _count: { select: { packages: true } },
 } as const;
 
 const pageCardSelect = {
@@ -107,6 +110,11 @@ const settingsSelect = {
   waGreeting: true,
   stickyWaLabel: true,
   stickyWaLink: true,
+  headerWaLabel: true,
+  headerWaNumber: true,
+  headerWaGreeting: true,
+  headerWaMessage: true,
+  headerWaLink: true,
   email: true,
   instagram: true,
   tiktok: true,
@@ -122,19 +130,46 @@ const settingsSelect = {
   homeHeroSuffix: true,
   homeHeroText: true,
   homeHeroDecos: true,
+  homeHeroNote: true,
+  homeHeroSticker: true,
   homeHeroImage: true,
   homeHeroImageAlt: true,
   homeHeroPrimaryLabel: true,
   homeHeroWaLink: true,
   homeHeroSecondaryLabel: true,
   homeHeroSecondaryAnchor: true,
+  homeExpTag: true,
+  homeExpTitle: true,
+  homeExpAccent: true,
+  homeExpDesc: true,
+  homeExpImage: true,
+  homeExpImageAlt: true,
+  homeExpPrimaryLabel: true,
+  homeExpPrimaryAnchor: true,
+  homeExpSecondaryLabel: true,
+  homeExpSecondaryAnchor: true,
+  homeExpEnabled: true,
+  homeStatementText: true,
+  homeStatementPhoto: true,
+  homeStatementPhotoAlt: true,
+  homeStatementEnabled: true,
+  homeTickerText: true,
+  homeTickerEnabled: true,
   homeTypesTag: true,
   homeTypesTitle: true,
   homeTypesAccent: true,
   homeTypesSuffix: true,
   homeTypesDesc: true,
   homeTypesAnchor: true,
+  homeTypesSticker: true,
+  homeTypesNote: true,
   homeTypesEnabled: true,
+  homeVibeTag: true,
+  homeVibeTitle: true,
+  homeVibeAccent: true,
+  homeVibeDesc: true,
+  homeVibeSticker: true,
+  homeVibeEnabled: true,
   homePgTag: true,
   homePgTitle: true,
   homePgAccent: true,
@@ -155,11 +190,19 @@ const settingsSelect = {
   homeBenefitsSuffix: true,
   homeBenefitsDesc: true,
   homeBenefitsEnabled: true,
+  homeWhyImage: true,
+  homeWhyImageAlt: true,
+  homeWhySticker: true,
+  homeWhyOverline: true,
+  homeWhyOverlayTitle: true,
+  homeWhyOverlayText: true,
   homeTestiTag: true,
   homeTestiTitle: true,
   homeTestiAccent: true,
   homeTestiSuffix: true,
   homeTestiDesc: true,
+  homeTestiScore: true,
+  homeTestiScoreNote: true,
   homeTestiEnabled: true,
   homeIgTag: true,
   homeIgTitle: true,
@@ -282,8 +325,18 @@ export async function getPublicSlugs(): Promise<string[]> {
 }
 
 export async function getHomePage() {
-  const [settings, stats, benefits, testimonials, favorites, types, igFeed, pages, gallery] =
-    await Promise.all([
+  const [
+    settings,
+    stats,
+    benefits,
+    testimonials,
+    favorites,
+    types,
+    vibes,
+    pages,
+    gallery,
+    igFeed,
+  ] = await Promise.all([
       getSettings(),
       prisma.homeStat.findMany({
         select: { num: true, label: true, order: true },
@@ -308,9 +361,10 @@ export async function getHomePage() {
         select: categoryCardSelect,
         orderBy: { order: "asc" },
       }),
-      // Batch pertama feed Instagram (di bawah testimoni). Sinkronisasi ke
-      // Graph API berjalan di dalamnya dengan TTL, jadi halaman tetap cepat.
-      getInstagramFeed(0, IG_BATCH),
+      prisma.homeVibe.findMany({
+        select: { id: true, icon: true, title: true, subtitle: true, price: true, href: true },
+        orderBy: { order: "asc" },
+      }),
       // Kartu halaman HTML mandiri yang dipilih admin tampil di beranda.
       getPageCards("home"),
       // Foto seksi "Galeri Pengunjung" yang dikelola dari editor Beranda.
@@ -318,6 +372,9 @@ export async function getHomePage() {
         select: { id: true, url: true, alt: true },
         orderBy: { order: "asc" },
       }),
+      // Batch pertama feed Instagram (8 postingan); endpoint API menambah
+      // batch berikutnya lewat tombol "Muat Lebih Banyak".
+      getInstagramFeed(0, IG_BATCH),
     ]);
 
   if (!settings) throw new Error("SiteSettings belum diisi. Jalankan `pnpm db:seed`.");
@@ -328,11 +385,12 @@ export async function getHomePage() {
     benefits,
     testimonials,
     types,
+    vibes,
     favorites: favorites.map(applyCardLinks),
-    igPosts: igFeed.posts,
-    igHasMore: igFeed.total > igFeed.posts.length,
     pages,
     gallery,
+    igPosts: igFeed.posts,
+    igHasMore: igFeed.posts.length < igFeed.total,
   };
 }
 
@@ -357,6 +415,14 @@ export async function getCategoryPage(slug: string) {
         listingAnchor: true,
         listingNoteIcon: true,
         listingNoteText: true,
+        flagshipTag: true,
+        flagshipFallbackLabel: true,
+        stepsTag: true,
+        stepsTitle: true,
+        stepsAccent: true,
+        stepsDescription: true,
+        stepsTitleLines: true,
+        stepsTextLines: true,
         ctaBackground: true,
         waNumber: true,
         waGreeting: true,
@@ -431,6 +497,13 @@ export async function getPackagePage(slug: string) {
       pricingAccent: true,
       pricingSuffix: true,
       pricingDescription: true,
+      pricingCalculatorLabel: true,
+      pricingEstimatorTitle: true,
+      pricingWaLabel: true,
+      pricingWaNumber: true,
+      pricingWaGreeting: true,
+      pricingWaMessage: true,
+      pricingWaLink: true,
       galleryTag: true,
       galleryTitle: true,
       galleryAccent: true,
@@ -438,6 +511,7 @@ export async function getPackagePage(slug: string) {
       galleryDescription: true,
       galleryColumns: true,
       ctaBackground: true,
+      jadwalEnabled: true,
       jadwalTag: true,
       jadwalTitle: true,
       jadwalAccent: true,

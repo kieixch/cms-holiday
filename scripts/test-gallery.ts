@@ -316,7 +316,12 @@ async function main() {
 
     const terisi = markup("/uploads/2026/10/a.webp", "Alt uji");
     check("dengan image: gambar dirender", terisi.includes("type-card__image"), "");
-    check("dengan image: URL aset dipakai", terisi.includes("/uploads/2026/10/a.webp"), "");
+    check(
+      "dengan image: URL aset dipakai",
+      terisi.includes("/uploads/2026/10/a.webp") ||
+        terisi.includes(encodeURIComponent("/uploads/2026/10/a.webp")),
+      "",
+    );
     check("dengan image: alt diteruskan", terisi.includes('alt="Alt uji"'), "");
     check("dengan image: ikon diganti, bukan ditambah", !terisi.includes("type-icon"), "");
 

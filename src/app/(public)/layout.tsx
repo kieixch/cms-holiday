@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 
 import { ContentRefresh } from "@/components/site/content-refresh";
+import { PageMotion } from "@/components/site/page-motion";
 
 const GTM_ID = "GTM-PNL4WS9Z";
 
@@ -35,6 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </noscript>
       {children}
+      <PageMotion />
       <ContentRefresh />
     </>
   );
