@@ -97,6 +97,7 @@ export default async function SlugPage({ params }: PageProps) {
     footerMadeWith: settings.footerMadeWith,
     footerLocation: settings.footerLocation,
     footerHeart: settings.footerHeart,
+    footerMomentImages: settings.footerMomentImages,
   };
 
   if (category) {

@@ -519,8 +519,8 @@ export function homeSettingsPreview(base: HomeBodyProps, values: Values): HomeBo
   settings.homeHeroDecos = list(values, "homeHeroDecos");
   settings.homeHeroImage = strOrNull(values, "homeHeroImage");
   settings.homeHeroImageAlt = strOrNull(values, "homeHeroImageAlt");
-  settings.homeExpImage = strOrNull(values, "homeExpImage");
-  settings.homeExpImageAlt = strOrNull(values, "homeExpImageAlt");
+  settings.homeExpImages = list(values, "homeExpImages");
+  settings.homeExpImageAlts = list(values, "homeExpImageAlts");
   settings.homeStatementPhoto = strOrNull(values, "homeStatementPhoto");
   settings.homeStatementPhotoAlt = strOrNull(values, "homeStatementPhotoAlt");
   settings.homeWhyImage = strOrNull(values, "homeWhyImage");

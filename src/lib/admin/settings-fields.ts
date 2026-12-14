@@ -5,8 +5,8 @@ import { flattenSections, type FieldSection } from "./sections";
  * Spec form untuk halaman Pengaturan.
  *
  * Halaman ini menampung kolom `SiteSettings` yang bukan isi halaman mana pun:
- * identitas situs, kontak/sosial, teks footer, dan tombol WhatsApp yang tampil
- * di seluruh situs. Editor Beranda sengaja tidak memuat field di sini supaya
+ * identitas situs, kontak/sosial, teks dan foto footer, dan tombol WhatsApp
+ * yang tampil di seluruh situs. Editor Beranda sengaja tidak memuat field di sini supaya
  * pengaturan global tidak tertukar dengan isi beranda. Satu pengecualian adalah
  * stiker hero `/private-trip-banyuwangi`, karena halaman gabungan itu tidak
  * punya editor sendiri.
@@ -95,6 +95,21 @@ export const settingsSections: FieldSection[] = [
         label: "Teks lokasi",
         width: "third",
         placeholder: "in Banyuwangi",
+      },
+    ],
+  },
+  {
+    id: "footer-moments",
+    title: "Foto Footer (Mobile)",
+    help: "Tiga foto momen yang tampil di footer versi mobile. Kosong = foto bawaan.",
+    fields: [
+      {
+        kind: "image",
+        name: "footerMomentImages",
+        label: "Foto momen",
+        multiple: true,
+        width: "full",
+        help: "Pilih hingga tiga foto. Urutannya mengikuti urutan pilihan.",
       },
     ],
   },

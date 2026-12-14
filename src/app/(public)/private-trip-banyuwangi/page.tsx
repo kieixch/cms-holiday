@@ -97,6 +97,7 @@ export default async function PrivateListingPage() {
     footerMadeWith: settings.footerMadeWith,
     footerLocation: settings.footerLocation,
     footerHeart: settings.footerHeart,
+    footerMomentImages: settings.footerMomentImages,
   };
 
   return (

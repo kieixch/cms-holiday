@@ -321,6 +321,8 @@ export type SiteSettingsOut = {
   footerMadeWith: string;
   footerLocation: string;
   footerHeart: string;
+  /** Foto momen footer mobile; ditulis hanya kalau terisi. */
+  footerMomentImages?: string[];
   homeHeroBadges: string[];
   homeHeroTitle: string;
   homeHeroAccent: string;
@@ -416,6 +418,10 @@ export type SiteSettingsOut = {
   homeHeroImage?: string | null;
   /** Alt foto latar hero beranda; ditulis hanya kalau terisi. */
   homeHeroImageAlt?: string | null;
+  /** Foto carousel pengalaman; ditulis hanya kalau terisi. */
+  homeExpImages?: string[];
+  /** Alt tiap foto carousel pengalaman; ditulis hanya kalau terisi. */
+  homeExpImageAlts?: string[];
 };
 
 /** Isi file `content/content.json`. */

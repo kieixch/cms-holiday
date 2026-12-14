@@ -35,6 +35,7 @@ const SETTINGS_KEYS = [
   "footerMadeWith",
   "footerHeart",
   "footerLocation",
+  "footerMomentImages",
   "privateHeroSticker",
   "waNumber",
   "waGreeting",

@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 /**
  * Pengaturan global, plus isi halaman yang tidak punya editor sendiri.
  *
- * Mencakup identitas situs, kontak/sosial, teks footer, dan tombol WhatsApp
- * yang muncul di seluruh situs, serta stiker hero `/private-trip-banyuwangi`.
+ * Mencakup identitas situs, kontak/sosial, teks dan foto footer, dan tombol
+ * WhatsApp yang muncul di seluruh situs, serta stiker hero `/private-trip-banyuwangi`.
  * Tanpa halaman ini, bagian tersebut hanya ada hard-coded di komponen dan
  * mustahil disunting dari panel.
  */
@@ -38,6 +38,7 @@ export default async function SettingsPage({
     footerMadeWith: settings.footerMadeWith,
     footerHeart: settings.footerHeart,
     footerLocation: settings.footerLocation,
+    footerMomentImages: settings.footerMomentImages,
     privateHeroSticker: settings.privateHeroSticker,
     waNumber: settings.waNumber,
     waGreeting: settings.waGreeting,
@@ -70,8 +71,9 @@ export default async function SettingsPage({
       />
 
       <p className="admin-hint">
-        Identitas, kontak, dan teks footer tampil di seluruh halaman publik. Tombol melayang
-        juga tampil di setiap halaman; <strong>link rotator</strong> hanya menggantikan tujuannya.
+        Identitas, kontak, teks, dan foto footer tampil di seluruh halaman publik. Foto momen
+        footer hanya muncul di layar mobile. Tombol melayang juga tampil di setiap halaman;
+        <strong>link rotator</strong> hanya menggantikan tujuannya.
         Tombol WhatsApp di hero, kartu paket, dan banner Ajakan Booking memakai link rotatornya
         sendiri di halaman masing-masing.
       </p>

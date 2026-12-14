@@ -1,7 +1,14 @@
 import Image from "next/image";
 
 import { LogoImage } from "./logo";
+import { imageUnoptimized } from "@/lib/media";
 import { mailtoHref, safeHref } from "@/lib/wa";
+
+const DEFAULT_FOOTER_MOMENTS = [
+  "/v3/design/footer-moment-1.webp",
+  "/v3/design/footer-moment-2.webp",
+  "/v3/design/footer-moment-3.webp",
+];
 
 function InstagramIcon() {
   return (
@@ -59,6 +66,7 @@ export type SiteFooterData = {
   footerMadeWith: string;
   footerLocation: string;
   footerHeart: string;
+  footerMomentImages: string[];
 };
 
 /**
@@ -82,6 +90,10 @@ export function SiteFooter({
   const headingLines = data.footerHeading.split(/\r?\n/).filter(Boolean);
   const instagramHandle = data.instagram.match(/instagram\.com\/([^/?#]+)/i)?.[1];
   const [copyrightMain, ...copyrightRest] = data.copyrightText.split(/\s+\/\s+/);
+  const footerMoments =
+    data.footerMomentImages.length > 0
+      ? data.footerMomentImages.slice(0, 3)
+      : DEFAULT_FOOTER_MOMENTS;
 
   return (
     <footer className="site-footer">
@@ -157,33 +169,18 @@ export function SiteFooter({
         <div className="footer-moments">
           <span className="footer-moments__title">TRIP MOMENTS</span>
           <div className="footer-moments__grid">
-            <span>
-              <Image
-                src="/v3/design/footer-moment-1.webp"
-                alt=""
-                width={216}
-                height={208}
-                sizes="108px"
-              />
-            </span>
-            <span>
-              <Image
-                src="/v3/design/footer-moment-2.webp"
-                alt=""
-                width={216}
-                height={208}
-                sizes="108px"
-              />
-            </span>
-            <span>
-              <Image
-                src="/v3/design/footer-moment-3.webp"
-                alt=""
-                width={216}
-                height={208}
-                sizes="108px"
-              />
-            </span>
+            {footerMoments.map((src, index) => (
+              <span key={`${src}-${index}`}>
+                <Image
+                  src={src}
+                  alt=""
+                  width={216}
+                  height={208}
+                  sizes="108px"
+                  unoptimized={imageUnoptimized(src)}
+                />
+              </span>
+            ))}
           </div>
         </div>
         <div className="footer-bottom">

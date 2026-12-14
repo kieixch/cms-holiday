@@ -110,8 +110,8 @@ export type HomeSettings = {
   homeExpTitle: string;
   homeExpAccent: string;
   homeExpDesc: string;
-  homeExpImage: string | null;
-  homeExpImageAlt: string | null;
+  homeExpImages: string[];
+  homeExpImageAlts: string[];
   homeExpPrimaryLabel: string;
   homeExpPrimaryAnchor: string;
   homeExpSecondaryLabel: string;
@@ -258,20 +258,28 @@ export function HomeBody({
     : favorites[0]?.cardImage
       ? { src: favorites[0].cardImage, alt: favorites[0].cardImageAlt ?? "" }
       : undefined;
-  const experienceSlides = [
-    {
-      src: settings.homeExpImage || "/v3/design/experience.webp",
-      alt: settings.homeExpImageAlt || "Trip experience Holiday Banyuwangi",
-    },
-    {
-      src: "/v3/gallery-4.webp",
-      alt: "Sunset trip bareng squad",
-    },
-    {
-      src: "/v3/ijen.webp",
-      alt: "Kawah Ijen Holiday Banyuwangi",
-    },
-  ];
+  const experienceSlides =
+    settings.homeExpImages.length > 0
+      ? settings.homeExpImages.map((src, index) => ({
+          src,
+          alt:
+            settings.homeExpImageAlts[index]?.trim() ||
+            "Trip experience Holiday Banyuwangi",
+        }))
+      : [
+          {
+            src: "/v3/design/experience.webp",
+            alt: "Trip experience Holiday Banyuwangi",
+          },
+          {
+            src: "/v3/gallery-4.webp",
+            alt: "Sunset trip bareng squad",
+          },
+          {
+            src: "/v3/ijen.webp",
+            alt: "Kawah Ijen Holiday Banyuwangi",
+          },
+        ];
   const statementMedia = settings.homeStatementPhoto
     ? { src: settings.homeStatementPhoto, alt: settings.homeStatementPhotoAlt ?? "" }
     : favorites[2]?.cardImage

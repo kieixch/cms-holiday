@@ -307,6 +307,9 @@ export async function buildContentFile(): Promise<ContentFile> {
     footerMadeWith: settingsRow.footerMadeWith,
     footerLocation: settingsRow.footerLocation,
     footerHeart: settingsRow.footerHeart,
+    ...(settingsRow.footerMomentImages.length > 0
+      ? { footerMomentImages: settingsRow.footerMomentImages }
+      : {}),
     homeHeroBadges: settingsRow.homeHeroBadges,
     homeHeroTitle: settingsRow.homeHeroTitle,
     homeHeroAccent: settingsRow.homeHeroAccent,
@@ -317,6 +320,12 @@ export async function buildContentFile(): Promise<ContentFile> {
     ...(settingsRow.    homeHeroWaLink ? { homeHeroWaLink: settingsRow.homeHeroWaLink } : {}),
     ...(settingsRow.homeHeroImage ? { homeHeroImage: settingsRow.homeHeroImage } : {}),
     ...(settingsRow.homeHeroImageAlt ? { homeHeroImageAlt: settingsRow.homeHeroImageAlt } : {}),
+    ...(settingsRow.homeExpImages.length > 0
+      ? { homeExpImages: settingsRow.homeExpImages }
+      : {}),
+    ...(settingsRow.homeExpImageAlts.length > 0
+      ? { homeExpImageAlts: settingsRow.homeExpImageAlts }
+      : {}),
     homeHeroSecondaryLabel: settingsRow.homeHeroSecondaryLabel,
     homeHeroSecondaryAnchor: settingsRow.homeHeroSecondaryAnchor,
     homeTypesTag: settingsRow.homeTypesTag,

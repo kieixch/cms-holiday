@@ -68,6 +68,7 @@ export default async function HomePage() {
         footerMadeWith: settings.footerMadeWith,
         footerLocation: settings.footerLocation,
         footerHeart: settings.footerHeart,
+        footerMomentImages: settings.footerMomentImages,
       }}
     >
       <JsonLd data={organizationGraph(settings)} />

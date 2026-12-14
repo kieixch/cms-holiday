@@ -104,6 +104,7 @@ export async function previewShell(variant: ShellData["variant"]): Promise<Shell
       footerMadeWith: settings?.footerMadeWith ?? "",
       footerLocation: settings?.footerLocation ?? "",
       footerHeart: settings?.footerHeart ?? "",
+      footerMomentImages: settings?.footerMomentImages ?? [],
     },
   };
 }
@@ -641,8 +642,8 @@ export async function homePreviewBase(): Promise<PreviewBase<HomeBodyProps> | nu
         homeExpTitle: settings.homeExpTitle,
         homeExpAccent: settings.homeExpAccent,
         homeExpDesc: settings.homeExpDesc,
-        homeExpImage: settings.homeExpImage,
-        homeExpImageAlt: settings.homeExpImageAlt,
+        homeExpImages: settings.homeExpImages,
+        homeExpImageAlts: settings.homeExpImageAlts,
         homeExpPrimaryLabel: settings.homeExpPrimaryLabel,
         homeExpPrimaryAnchor: settings.homeExpPrimaryAnchor,
         homeExpSecondaryLabel: settings.homeExpSecondaryLabel,

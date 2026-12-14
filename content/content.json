@@ -30,6 +30,16 @@
     "homeHeroPrimaryLabel": "TANYA VIA WHATSAPP",
     "homeHeroImage": "/v3/design/hero.webp",
     "homeHeroImageAlt": "Kawah Ijen Holiday Banyuwangi",
+    "homeExpImages": [
+      "/v3/design/experience.webp",
+      "/v3/gallery-4.webp",
+      "/v3/ijen.webp"
+    ],
+    "homeExpImageAlts": [
+      "Trip Holiday Banyuwangi",
+      "Sunset trip bareng squad",
+      "Kawah Ijen Holiday Banyuwangi"
+    ],
     "homeHeroSecondaryLabel": "LIHAT PILIHAN TRIP",
     "homeHeroSecondaryAnchor": "#tipe-trip",
     "homeTypesTag": "02 / PILIH TRIP",

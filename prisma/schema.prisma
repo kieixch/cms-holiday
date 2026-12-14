@@ -64,6 +64,9 @@ model SiteSettings {
   footerLocation String @default("in Banyuwangi")
   footerHeart    String @default("🌴")
 
+  /// Foto momen di footer versi mobile. Kosong = tiga foto bawaan.
+  footerMomentImages String[] @default([])
+
   // Hero beranda
   homeHeroBadges          String[]
   homeHeroTitle           String   @default("Jelajahi Keindahan")
@@ -89,8 +92,10 @@ model SiteSettings {
   homeExpTitle           String  @default("TRIP SERU. VIBES LOKAL.")
   homeExpAccent          String  @default("SQUAD-FRIENDLY.")
   homeExpDesc            String  @default("Berburu blue fire Kawah Ijen sebelum subuh. Kejar sunrise di savana Baluran. Foto-foto di Djawatan dan pulang bawa cerita yang nggak habis.")
-  homeExpImage           String?
-  homeExpImageAlt        String?
+  /// Foto carousel pengalaman. Kosong = tiga foto bawaan.
+  homeExpImages          String[] @default([])
+  /// Alt tiap foto, urutannya sama dengan homeExpImages.
+  homeExpImageAlts       String[] @default([])
   homeExpPrimaryLabel    String  @default("GAS BOOKING")
   homeExpPrimaryAnchor   String  @default("")
   homeExpSecondaryLabel  String  @default("LIHAT RUTE")
