@@ -124,6 +124,8 @@ export function organizationGraph(settings: SeoSettings) {
         "@id": organizationId,
         name: settings.siteName || "Holiday Banyuwangi",
         url: absoluteUrl("/"),
+        logo: absoluteUrl("/icon.png"),
+        image: absoluteUrl("/icon.png"),
         email: settings.email,
         description:
           "Penyelenggara open trip dan private trip di Banyuwangi: Kawah Ijen, Pulau Merah, Baluran, Djawatan, dan destinasi timur Banyuwangi lainnya.",

@@ -25,6 +25,16 @@ import type { BioLinkPageData, BioPackage, BioSchedule } from "../src/lib/bio";
 import { prisma } from "../src/lib/db";
 
 const DATA_DIR = resolve(process.cwd(), "..", "data html", "menu");
+const CONTENT_FILE = resolve(process.cwd(), "content", "content.json");
+const BRAND_LOGO = "/v3/logo-holiday-banyuwangi.png";
+
+function galleryFromContent(slug: string): BioLinkPageData["gallery"] | null {
+  const content = JSON.parse(readFileSync(CONTENT_FILE, "utf8")) as {
+    pages?: { slug?: string; bio?: { gallery?: BioLinkPageData["gallery"] } }[];
+  };
+  const gallery = content.pages?.find((page) => page.slug === slug)?.bio?.gallery;
+  return Array.isArray(gallery) && gallery.length > 0 ? gallery : null;
+}
 
 type Source = { slug: string; file: string };
 
@@ -157,8 +167,15 @@ function parseSource(source: Source): BioLinkPageData {
 
   const noteMatch = script.match(/hb-opennote">([^<]*)<\/div>/);
 
+  const sourceGallery = $(".hb-gal figure img")
+    .map((_, el) => ({
+      url: $(el).attr("src") ?? "",
+      alt: $(el).attr("alt") ?? "",
+    }))
+    .get();
+
   return {
-    logo: $("img.hb-logo").attr("src") ?? null,
+    logo: BRAND_LOGO,
     logoAlt: $("img.hb-logo").attr("alt") ?? "",
     brand: $(".hb-brand").first().text().trim(),
     tag: $(".hb-tag").first().text().trim(),
@@ -191,12 +208,7 @@ function parseSource(source: Source): BioLinkPageData {
     privateTripWaLink: "",
 
     galleryLabel: sectionLabels[2] ?? "",
-    gallery: $(".hb-gal figure img")
-      .map((_, el) => ({
-        url: $(el).attr("src") ?? "",
-        alt: $(el).attr("alt") ?? "",
-      }))
-      .get(),
+    gallery: galleryFromContent(source.slug) ?? sourceGallery,
 
     ctaTitle: $("a.hb-cta h3").first().text().trim(),
     ctaText: $("a.hb-cta p").first().text().trim(),

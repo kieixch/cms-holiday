@@ -10072,7 +10072,7 @@
       "scope": "sosmed",
       "bio": {
         "tag": "Explore More Banyuwangi",
-        "logo": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/cropped-Icon-Only-270x270.png",
+        "logo": "/v3/logo-holiday-banyuwangi.png",
         "brand": "Holiday Banyuwangi",
         "chips": [
           "🚐 Armada ber-AC",
@@ -10084,52 +10084,52 @@
         "ctaText": "Cerita aja rencanamu — berapa orang, berapa hari, budget berapa. Kami susunkan.",
         "gallery": [
           {
-            "alt": "Wisatawan di trip Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/potrait1-768x1150.webp"
-          },
-          {
-            "alt": "Kawah Ijen dan danau sulfur toska",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Ijen1.jpeg"
-          },
-          {
-            "alt": "Lanskap alam Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape3-1024x683.webp"
-          },
-          {
-            "alt": "Savana Bekol Taman Nasional Baluran",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Baluran1.jpeg"
-          },
-          {
             "alt": "Momen trip bersama Holiday Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/potrait2-768x1151.webp"
+            "url": "/v3/gallery-1.webp"
           },
           {
-            "alt": "Air jernih toska di Green Island",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/GreenIsland2.jpeg"
+            "alt": "Kawah Ijen dan danau kawah toska",
+            "url": "/v3/ijen.webp"
           },
           {
-            "alt": "Pulau Tabuhan Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Tabuhan1.jpeg"
+            "alt": "Trip di Hutan Djawatan",
+            "url": "/v3/gallery-2.webp"
           },
           {
-            "alt": "Pemandangan destinasi Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape4-1024x683.webp"
+            "alt": "Jeep trip di Savana Baluran",
+            "url": "/v3/baluran.webp"
           },
           {
-            "alt": "Sunset di Pulau Merah",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/PulauMerah2.jpg"
+            "alt": "Pulau Menjangan dan Tabuhan",
+            "url": "/v3/gallery-3.webp"
           },
           {
-            "alt": "Snorkeling di Pulau Menjangan",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Menjangan3.jpeg"
+            "alt": "Green Island Banyuwangi",
+            "url": "/v3/green-island.webp"
           },
           {
-            "alt": "Pantai Wedi Ireng",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/WediIreng1.jpg"
+            "alt": "Sunset trip di pantai Banyuwangi",
+            "url": "/v3/gallery-4.webp"
+          },
+          {
+            "alt": "Momen sunrise di Kawah Ijen",
+            "url": "/v3/gallery-5.webp"
+          },
+          {
+            "alt": "Hutan Djawatan Banyuwangi",
+            "url": "/v3/djawatan.webp"
+          },
+          {
+            "alt": "Open trip jeep Banyuwangi",
+            "url": "/v3/hero-open-trip.webp"
+          },
+          {
+            "alt": "Pulau Menjangan Banyuwangi",
+            "url": "/v3/menjangan.webp"
           },
           {
             "alt": "Trip Banyuwangi bersama Holiday Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape5-1024x684.webp"
+            "url": "/v3/hero-detail.webp"
           }
         ],
         "logoAlt": "Holiday Banyuwangi",
@@ -11664,7 +11664,7 @@
       "scope": "sosmed",
       "bio": {
         "tag": "Explore More Banyuwangi",
-        "logo": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/cropped-Icon-Only-270x270.png",
+        "logo": "/v3/logo-holiday-banyuwangi.png",
         "brand": "Holiday Banyuwangi",
         "chips": [
           "🚐 Armada ber-AC",
@@ -11676,52 +11676,52 @@
         "ctaText": "Cerita aja rencanamu — berapa orang, berapa hari, budget berapa. Kami susunkan.",
         "gallery": [
           {
-            "alt": "Wisatawan di trip Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/potrait1-768x1150.webp"
-          },
-          {
-            "alt": "Kawah Ijen dan danau sulfur toska",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Ijen1.jpeg"
-          },
-          {
-            "alt": "Lanskap alam Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape3-1024x683.webp"
-          },
-          {
-            "alt": "Savana Bekol Taman Nasional Baluran",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Baluran1.jpeg"
-          },
-          {
             "alt": "Momen trip bersama Holiday Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/potrait2-768x1151.webp"
+            "url": "/v3/gallery-1.webp"
           },
           {
-            "alt": "Air jernih toska di Green Island",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/GreenIsland2.jpeg"
+            "alt": "Kawah Ijen dan danau kawah toska",
+            "url": "/v3/ijen.webp"
           },
           {
-            "alt": "Pulau Tabuhan Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Tabuhan1.jpeg"
+            "alt": "Trip di Hutan Djawatan",
+            "url": "/v3/gallery-2.webp"
           },
           {
-            "alt": "Pemandangan destinasi Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape4-1024x683.webp"
+            "alt": "Jeep trip di Savana Baluran",
+            "url": "/v3/baluran.webp"
           },
           {
-            "alt": "Sunset di Pulau Merah",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/PulauMerah2.jpg"
+            "alt": "Pulau Menjangan dan Tabuhan",
+            "url": "/v3/gallery-3.webp"
           },
           {
-            "alt": "Snorkeling di Pulau Menjangan",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/Menjangan3.jpeg"
+            "alt": "Green Island Banyuwangi",
+            "url": "/v3/green-island.webp"
           },
           {
-            "alt": "Pantai Wedi Ireng",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/WediIreng1.jpg"
+            "alt": "Sunset trip di pantai Banyuwangi",
+            "url": "/v3/gallery-4.webp"
+          },
+          {
+            "alt": "Momen sunrise di Kawah Ijen",
+            "url": "/v3/gallery-5.webp"
+          },
+          {
+            "alt": "Hutan Djawatan Banyuwangi",
+            "url": "/v3/djawatan.webp"
+          },
+          {
+            "alt": "Open trip jeep Banyuwangi",
+            "url": "/v3/hero-open-trip.webp"
+          },
+          {
+            "alt": "Pulau Menjangan Banyuwangi",
+            "url": "/v3/menjangan.webp"
           },
           {
             "alt": "Trip Banyuwangi bersama Holiday Banyuwangi",
-            "url": "https://holidaybanyuwangi.com/wp-content/uploads/2026/06/landscape5-1024x684.webp"
+            "url": "/v3/hero-detail.webp"
           }
         ],
         "logoAlt": "Holiday Banyuwangi",

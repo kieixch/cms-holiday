@@ -86,7 +86,7 @@ export function BioLinkPage({
 
   return (
     <>
-      <div className="hbgl-bio" ref={rootRef} style={inPreview ? { position: "relative", overflow: "hidden" } : undefined}>
+      <div className="hbgl-bio hbgl-bio--v3" ref={rootRef} style={inPreview ? { position: "relative", overflow: "hidden" } : undefined}>
         <div
           className="hbgl-bio__back"
           dangerouslySetInnerHTML={{ __html: BACK_HOME_BUTTON_HTML }}
@@ -96,7 +96,7 @@ export function BioLinkPage({
             "hero",
             <div className="hb-hero">
               {data.logo ? (
-                <img className="hb-logo" src={bioImageSrc(data.logo, 256)} alt={data.logoAlt || data.brand} />
+                <img className="hb-logo" src={bioImageSrc(data.logo, 640)} alt={data.logoAlt || data.brand} />
               ) : null}
               <div className="hb-brand">{data.brand}</div>
               {data.tag ? <div className="hb-tag">{data.tag}</div> : null}
@@ -271,7 +271,7 @@ export function BioLinkPage({
       {mounted && pkg && portalTarget
         ? createPortal(
             <div
-              className={`hbgl-bioportal on${shown ? " show" : ""}`}
+              className={`hbgl-bioportal hbgl-bioportal--v3 on${shown ? " show" : ""}`}
               role="dialog"
               aria-modal={!inPreview}
               aria-label={pkg.name}

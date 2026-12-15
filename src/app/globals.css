@@ -19,6 +19,7 @@
 @import "../styles/green-palette.css";
 @import "../styles/v3.css";
 @import "../styles/v3-pages.css";
+@import "../styles/bio-v3.css";
 
 /* Gambar opsional pada kartu tipe trip di beranda.
    Hanya dirender kalau `Category.cardImage` diisi, jadi halaman yang tidak
