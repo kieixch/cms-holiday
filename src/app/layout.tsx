@@ -71,6 +71,15 @@ export const metadata: Metadata = {
     "open trip Banyuwangi",
   ],
   applicationName: "Holiday Banyuwangi",
+  icons: {
+    icon: [
+      { url: "/brand/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/brand/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/brand/favicon-144x144.png", sizes: "144x144", type: "image/png" },
+    ],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   // Default OG/Twitter untuk semua halaman; route yang punya halaman detail
   // menimpa `title`/`description`/`url`-nya sendiri di generateMetadata
   // (ingat: merge metadata Next bersifat shallow — lihat `pageOpenGraph`).
