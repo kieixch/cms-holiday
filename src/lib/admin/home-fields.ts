@@ -278,7 +278,7 @@ export const homeSections: FieldSection[] = [
   {
     id: "instagram",
     title: "Feed Instagram",
-    help: "Grid mengambil postingan terbaru dari Instagram lewat Meta Graph API dan menyimpannya otomatis — isi `IG_USER_ID` + `IG_ACCESS_TOKEN` di .env. Tanpa keduanya, kepala seksi dan baris brand tetap tampil, hanya grid dan tombolnya yang absen.",
+    help: "Menampilkan postingan Instagram terbaru secara otomatis di beranda. Jika akun Instagram belum terhubung, grid dan tombolnya tidak ditampilkan.",
     fields: [
       sectionToggle("homeIgEnabled"),
       { kind: "text", name: "homeIgTag", label: "Tag", width: "half" },
